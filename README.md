@@ -1,1 +1,67 @@
 # agente-swa
+
+Agente de estudio para la materia **Arquitectura de Software** (Especialización/Maestría en Ingeniería de Software, PUJ — II semestre 2026), construido sobre [Claude Code](https://claude.com/claude-code).
+
+Convierte las diapositivas del curso a un formato que Claude puede leer (texto + imágenes + transcripción de diagramas y tablas) y define un tutor con comandos para practicar y para acompañar el proyecto final.
+
+> Repositorio privado: contiene material del curso. No hacerlo público.
+
+## Uso
+
+```bash
+cd agente-swa
+claude
+```
+
+El rol de tutor y las reglas se cargan solos desde `CLAUDE.md`.
+
+| Comando | Para qué |
+|---|---|
+| `/parcial [temas] [n]` | Simulacro de parcial calificado sobre 5,0, con retroalimentación y diapositiva de referencia |
+| `/kahoot [n] [segundos] [temas]` | Abre el quiz estilo Kahoot en el navegador |
+| `/flashcards [temas] [n]` | Repaso con tarjetas (o exportación a Anki) |
+| `/asistente-de-arquitectura [revisar\|ayudar\|comite\|estado]` | Acompañamiento y evaluación del proyecto final (caso TradeWind Pay) |
+| `/actualizar-material` | Incorpora diapositivas nuevas o modificadas |
+
+En `temas` se puede usar `debiles` para priorizar lo que más cuesta según `progreso/progreso.md`.
+
+## Kahoot
+
+Abre `kahoot/index.html` con doble clic (no necesita servidor) o usa `/kahoot`. En la pantalla inicial se elige el número de preguntas (por defecto 30), los segundos por pregunta (por defecto 20) y los temas. También acepta parámetros por URL: `index.html?n=30&t=20&temas=4-disponibilidad,5-seguridad`.
+
+Al terminar:
+- **Copiar resultado para Claude** → pegarlo en Claude Code para actualizar el progreso.
+- **Repetir las falladas**.
+- **Descargar CSV para Kahoot** → para importarlo en kahoot.com.
+
+Las preguntas están en `kahoot/banco.json`; `/kahoot generar` agrega más. Después de editarlo: `python3 scripts/kahoot_banco.py`.
+
+## Estructura
+
+```
+agente-swa/
+├── CLAUDE.md               rol de tutor y reglas
+├── GUIA-MANTENIMIENTO.md   cómo agregar material nuevo (con prompts listos)
+├── resources/              PDF originales del curso — NO está en git (ver abajo)
+├── material/               generado: texto por diapositiva + imágenes
+├── transcripciones/        descripción de diagramas y tablas (editable)
+├── kahoot/                 app del quiz + banco de preguntas
+├── progreso/               progreso de estudio y bitácora del proyecto
+├── salidas/                parciales y CSV de Anki exportados
+├── scripts/                convertir.py y kahoot_banco.py
+└── .claude/skills/         los comandos
+```
+
+## Diapositivas originales (`resources/`)
+
+Los PDF no se versionan; están respaldados en **Google Drive**. Al clonar en otro equipo, descarga la carpeta y ponla en `agente-swa/resources/` con la estructura `<NN-modulo>/<NN-mazo>.pdf`.
+
+Solo hace falta para reconvertir o agregar diapositivas: para estudiar basta con lo que ya está en `material/`.
+
+## Requisitos
+
+- [Claude Code](https://claude.com/claude-code)
+- Python 3 y `poppler-utils` (`pdftotext`, `pdftoppm`, `pdfimages`, `pdfinfo`) para convertir diapositivas
+- `/asistente-de-arquitectura` espera la carpeta del proyecto en `../course-project/` (al lado de `agente-swa/`)
+
+Para agregar o actualizar material, ver [`GUIA-MANTENIMIENTO.md`](GUIA-MANTENIMIENTO.md).
