@@ -67,7 +67,7 @@ def limpiar(t):
 
 pdfs = sorted(SRC.glob("*/*.pdf"), key=lambda p: nfc(str(p)))
 if not pdfs:
-    sys.exit(f"No hay PDF en {SRC}/<modulo>/. Descarga la carpeta resources/ desde Drive "
+    sys.exit(f"No hay PDF en {SRC}/<modulo>/. Descarga la carpeta resources/ desde Proton Drive "
              "(ver GUIA-MANTENIMIENTO.md). No se modificó nada.")
 
 manifiesto = json.loads(MANIFIESTO.read_text(encoding="utf-8")) if MANIFIESTO.exists() else {}

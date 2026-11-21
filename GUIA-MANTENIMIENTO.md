@@ -13,7 +13,7 @@ claude
 swa/
 ├── course-project/             ← enunciado y caso del proyecto final (lo lee /asistente-de-arquitectura)
 └── agente-swa/
-    ├── resources/              ← DIAPOSITIVAS FUENTE (aquí pones los PDF; respaldo en Drive)
+    ├── resources/              ← DIAPOSITIVAS FUENTE (aquí pones los PDF; se descargan de Proton Drive)
     │   └── <NN-modulo>/<NN-mazo>.pdf
     ├── CLAUDE.md               ← rol de tutor y reglas (se carga solo)
     ├── GUIA-MANTENIMIENTO.md   ← este archivo
@@ -26,7 +26,7 @@ swa/
     └── .claude/skills/         ← /parcial /kahoot /flashcards /asistente-de-arquitectura /actualizar-material
 ```
 
-Si clonas el agente en otro computador y `resources/` no está, descarga la carpeta desde Drive y ponla dentro de `agente-swa/` con la misma estructura. Solo hace falta para reconvertir o agregar diapositivas: el agente funciona con lo que ya está en `material/`.
+Si clonas el agente en otro computador y `resources/` no está, descárgala desde Proton Drive (https://drive.proton.me/urls/YMW4MW2FJM#qtCVXY6mXIga, con contraseña; pasos en el `README.md`) y ponla dentro de `agente-swa/` con la misma estructura. Cuando agregues o cambies PDF, súbelos también a esa carpeta de Proton. Solo hace falta para reconvertir o agregar diapositivas: el agente funciona con lo que ya está en `material/`.
 
 **Regla clave:** `material/` se regenera desde `resources/` + `transcripciones/`. Si quieres corregir algo de una diapositiva visual, edita `transcripciones/<mazo>.md` y vuelve a convertir; no edites `material/`.
 

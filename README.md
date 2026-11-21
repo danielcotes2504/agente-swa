@@ -54,9 +54,23 @@ agente-swa/
 
 ## Diapositivas originales (`resources/`)
 
-Los PDF no se versionan; están respaldados en **Google Drive**. Al clonar en otro equipo, descarga la carpeta y ponla en `agente-swa/resources/` con la estructura `<NN-modulo>/<NN-mazo>.pdf`.
+Los PDF no se versionan. Están en una carpeta compartida de **Proton Drive** protegida con contraseña (pídela al dueño del repo):
 
-Solo hace falta para reconvertir o agregar diapositivas: para estudiar basta con lo que ya está en `material/`.
+**https://drive.proton.me/urls/YMW4MW2FJM#qtCVXY6mXIga**
+
+Pasos al clonar en otro equipo:
+1. Abre el enlace en el navegador, ingresa la contraseña y descarga la carpeta.
+2. Descomprímela y déjala como `agente-swa/resources/`, con esta estructura:
+   ```
+   resources/
+   ├── 1-fundamentos/1-fundamentos.pdf, 2-fundamentos.pdf
+   ├── 2-atributos-de-calidad/1-caracteristicas-de-arquitectura.pdf … 6-desplegabilidad.pdf
+   └── 3-tecnicas-de-arquitectura/1-asr.pdf … 4-decisiones-de-arquitectura.pdf
+   ```
+   Si la descarga trae una carpeta intermedia (p. ej. `resources/resources/…`), sube un nivel su contenido.
+3. Comprueba que todo cuadre: `python3 scripts/convertir.py`. No debe regenerar imágenes ni mostrar avisos ⚠, porque los PDF se comparan por contenido con `material/.fuentes.json`.
+
+Solo hace falta para reconvertir o agregar diapositivas: para estudiar basta con lo que ya está en `material/`. Si agregas o cambias PDF, súbelos también a la carpeta de Proton para que los demás los tengan.
 
 ## Requisitos
 
