@@ -26,13 +26,20 @@ swa/
     └── .claude/skills/         ← /parcial /kahoot /flashcards /asistente-de-arquitectura /actualizar-material
 ```
 
-Si clonas el agente en otro computador y `resources/` no está, descárgala desde Proton Drive (https://drive.proton.me/urls/YMW4MW2FJM#qtCVXY6mXIga, con contraseña; pasos en el `README.md`) y ponla dentro de `agente-swa/` con la misma estructura. Cuando agregues o cambies PDF, súbelos también a esa carpeta de Proton. Solo hace falta para reconvertir o agregar diapositivas: el agente funciona con lo que ya está en `material/`.
+**¿Necesito `resources/` completa?** No. El script trabaja con los PDF que haya:
+- Los mazos cuyo PDF **no** está en este equipo se conservan tal cual (y se les reaplican las transcripciones, por si corregiste alguna).
+- Para **agregar** un mazo nuevo basta con poner solo ese PDF.
+- Para **actualizar** un mazo existente basta con poner solo la versión nueva de ese PDF.
+- Si quieres la carpeta completa: Proton Drive https://drive.proton.me/urls/YMW4MW2FJM#qtCVXY6mXIga (con contraseña; pasos en el `README.md`).
+
+Cuando agregues o cambies PDF, súbelos también a esa carpeta de Proton para que los demás equipos los tengan.
 
 **Regla clave:** `material/` se regenera desde `resources/` + `transcripciones/`. Si quieres corregir algo de una diapositiva visual, edita `transcripciones/<mazo>.md` y vuelve a convertir; no edites `material/`.
 
 ## Caso 1: nuevas diapositivas (lo más común)
 
-1. Copia el PDF a `resources/`, en la carpeta del módulo, respetando la numeración:
+0. Haz `git pull` para partir de la última versión del agente.
+1. Copia el PDF a `resources/` (no necesitas los demás PDF), en la carpeta del módulo, respetando la numeración:
    - mazo nuevo de un módulo existente → `resources/3-tecnicas-de-arquitectura/5-<nombre>.pdf`
    - módulo nuevo → `resources/4-<nombre-modulo>/1-<nombre>.pdf`
    - nombres en minúscula, con guiones y sin espacios.
@@ -43,14 +50,16 @@ Si clonas el agente en otro computador y `resources/` no está, descárgala desd
    ```
    Convierte, transcribe los diagramas nuevos, actualiza el índice, el `CLAUDE.md` y el progreso.
 3. Revisa el reporte final. Si quieres, abre `transcripciones/<mazo>.md` para validar las descripciones.
+4. Guarda y comparte: pídele a Claude el commit (o `git add -A && git commit -m "Agregar <mazo>"`), haz `git push` y sube el PDF a la carpeta de Proton.
 
 **Prompt alternativo** (si prefieres pedirlo con tus palabras):
 > Agregué `resources/<modulo>/<archivo>.pdf`. Incorpóralo al agente siguiendo `GUIA-MANTENIMIENTO.md`: convierte, transcribe las diapositivas visuales con contenido, actualiza el índice, los módulos del CLAUDE.md y agrega el tema al progreso.
 
 ## Caso 2: el profesor actualizó un PDF que ya existía
 
-1. Reemplaza el PDF en `resources/` con **el mismo nombre**.
-2. Ejecuta `/actualizar-material`. El script detecta el cambio, regenera las imágenes y avisa si la numeración de las transcripciones pudo moverse.
+1. Reemplaza (o pon) el PDF en `resources/` con **el mismo nombre** que el anterior.
+2. Ejecuta `/actualizar-material`. El script compara el contenido con `material/.fuentes.json`, regenera las imágenes de ese mazo y avisa (⚠) si ya tenía transcripciones, porque la numeración pudo moverse.
+3. Commit + `git push`, y reemplaza también el PDF en Proton.
 
 **Prompt:**
 > Reemplacé `resources/<modulo>/<archivo>.pdf` por una versión nueva. Actualízalo: regenera, revisa que las transcripciones existentes sigan apuntando a la diapositiva correcta y transcribe lo nuevo.
@@ -102,7 +111,7 @@ Si agregas archivos nuevos al proyecto (diagramas, ADRs, documento final), menci
 cd ~/Documents/study/puj/swa/agente-swa
 python3 scripts/convertir.py
 ```
-Requiere `poppler-utils` (`pdftotext`, `pdftoppm`, `pdfimages`, `pdfinfo`). Esto convierte, pero **no transcribe** los diagramas nuevos: para eso usa `/actualizar-material`.
+Requiere Python 3 y `poppler-utils` (`pdftotext`, `pdftoppm`, `pdfimages`, `pdfinfo`; en Linux `sudo apt install poppler-utils`, en Mac `brew install poppler`). Es seguro ejecutarlo siempre: solo regenera imágenes de PDF nuevos o cambiados y nunca toca `transcripciones/`. Convierte, pero **no transcribe** los diagramas nuevos: para eso usa `/actualizar-material`.
 
 ## Respaldo
 

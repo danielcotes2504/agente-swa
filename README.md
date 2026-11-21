@@ -70,7 +70,16 @@ Pasos al clonar en otro equipo:
    Si la descarga trae una carpeta intermedia (p. ej. `resources/resources/…`), sube un nivel su contenido.
 3. Comprueba que todo cuadre: `python3 scripts/convertir.py`. No debe regenerar imágenes ni mostrar avisos ⚠, porque los PDF se comparan por contenido con `material/.fuentes.json`.
 
-Solo hace falta para reconvertir o agregar diapositivas: para estudiar basta con lo que ya está en `material/`. Si agregas o cambias PDF, súbelos también a la carpeta de Proton para que los demás los tengan.
+Para estudiar no hace falta: basta con lo que ya está en `material/`. Y para agregar material nuevo tampoco necesitas la carpeta completa (ver abajo). Si agregas o cambias PDF, súbelos también a la carpeta de Proton para que los demás los tengan.
+
+## Cuando el profesor sube material nuevo
+
+1. `git pull`.
+2. Copia el PDF nuevo (o la versión actualizada de uno existente, con el mismo nombre) en `resources/<NN-modulo>/<NN-mazo>.pdf`. No necesitas tener los demás PDF.
+3. En Claude Code: `/actualizar-material`. Convierte el PDF, transcribe sus diagramas y tablas, actualiza el índice, el `CLAUDE.md`, el progreso y agrega preguntas al Kahoot.
+4. Commit + `git push`, y sube el PDF a la carpeta de Proton.
+
+Sin Claude, `python3 scripts/convertir.py` hace solo la conversión (texto + imágenes), sin transcribir. Más casos (corregir una transcripción, material que no son diapositivas, temario del parcial…) en [`GUIA-MANTENIMIENTO.md`](GUIA-MANTENIMIENTO.md).
 
 ## Requisitos
 

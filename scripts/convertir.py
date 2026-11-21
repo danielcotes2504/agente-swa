@@ -65,13 +65,32 @@ def limpiar(t):
     t = re.sub(r"\n{3,}", "\n\n", t)
     return t
 
-pdfs = sorted(SRC.glob("*/*.pdf"), key=lambda p: nfc(str(p)))
-if not pdfs:
-    sys.exit(f"No hay PDF en {SRC}/<modulo>/. Descarga la carpeta resources/ desde Proton Drive "
-             "(ver GUIA-MANTENIMIENTO.md). No se modificó nada.")
+MARCA_VISUAL = "\n**Contenido visual (transcrito de la imagen):**\n"
 
+def reaplicar_transcripciones(md_path, trans):
+    """Para mazos sin PDF local: actualiza los bloques "Contenido visual" del .md
+    existente con transcripciones/<mazo>.md, sin tocar el texto extraído."""
+    secciones = md_path.read_text(encoding="utf-8").split("\n---\n")
+    for i, sec in enumerate(secciones):
+        m = re.search(r"^## Diapositiva (\d+)", sec, flags=re.M)
+        if not m:
+            continue
+        base = sec.split(MARCA_VISUAL)[0].rstrip("\n") + "\n"
+        num = int(m.group(1))
+        if num in trans:
+            base += MARCA_VISUAL + "\n" + trans[num] + "\n"
+        secciones[i] = base + ("\n" if i < len(secciones) - 1 else "")
+    md_path.write_text("\n---\n".join(secciones), encoding="utf-8")
+    return md_path.read_text(encoding="utf-8").count("[VISUAL]")
+
+pdfs = sorted(SRC.glob("*/*.pdf"), key=lambda p: nfc(str(p)))
 manifiesto = json.loads(MANIFIESTO.read_text(encoding="utf-8")) if MANIFIESTO.exists() else {}
-indice = ["# Índice del material\n"]
+if not pdfs and not manifiesto:
+    sys.exit(f"No hay PDF en {SRC}/<modulo>/ ni material previo. Descarga resources/ desde Proton Drive "
+             "(ver README.md). No se modificó nada.")
+
+lineas_indice = {}
+procesados = set()
 for pdf in pdfs:
     modulo, deck = nfc(pdf.parent.name), nfc(pdf.stem)
     dest = OUT / modulo
@@ -111,8 +130,27 @@ for pdf in pdfs:
             md.append(trans[p])
         md.append("")
     (dest / f"{deck}.md").write_text("\n".join(md), encoding="utf-8")
-    indice.append(f"- `{modulo}/{deck}.md` — {n} diapositivas, {len(visuales)} visuales, {len(trans)} transcritas")
+    procesados.add(deck)
+    lineas_indice[(modulo, deck)] = f"- `{modulo}/{deck}.md` — {n} diapositivas, {len(visuales)} visuales, {len(trans)} transcritas"
     print(f"{modulo}/{deck}: {n} págs, {len(visuales)} visuales, {len(trans)} transcritas")
 
+# Mazos ya convertidos cuyo PDF no está en este equipo: se conservan y se les
+# reaplican las transcripciones (por si se corrigió alguna).
+sin_pdf = []
+for deck, info in manifiesto.items():
+    if deck in procesados:
+        continue
+    md_path = OUT / info["modulo"] / f"{deck}.md"
+    if not md_path.exists():
+        continue
+    trans = transcripciones(deck)
+    visuales = reaplicar_transcripciones(md_path, trans)
+    lineas_indice[(info["modulo"], deck)] = (f"- `{info['modulo']}/{deck}.md` — {info['paginas']} diapositivas, "
+                                             f"{visuales} visuales, {len(trans)} transcritas")
+    sin_pdf.append(deck)
+if sin_pdf:
+    print(f"Sin PDF local (se conservan, transcripciones reaplicadas): {len(sin_pdf)} mazo(s)")
+
+indice = ["# Índice del material\n"] + [lineas_indice[k] for k in sorted(lineas_indice)]
 (OUT / "INDICE.md").write_text("\n".join(indice) + "\n", encoding="utf-8")
 MANIFIESTO.write_text(json.dumps(manifiesto, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")

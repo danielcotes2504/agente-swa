@@ -14,6 +14,7 @@ Las diapositivas fuente están en `resources/<NN-modulo>/<NN-mazo>.pdf`. Sigue e
 - Lista `resources/*/*.pdf` y compáralo con `material/*/*.md`.
 - **Nuevo:** PDF sin `.md`. **Modificado:** el script lo detecta solo comparando el hash del PDF con el guardado en `material/.fuentes.json` (no usa fechas, así que bajar los PDF de Drive no cuenta como cambio).
 - Si el usuario indicó un mazo en los argumentos, enfócate en ese.
+- Es normal que `resources/` tenga **solo** el PDF nuevo: el script conserva los mazos sin PDF local. No le pidas al usuario descargar la carpeta completa.
 - Si hay archivos que no son PDF (PPTX, DOCX), conviértelos primero a PDF dentro de la misma carpeta con `soffice --headless --convert-to pdf --outdir <carpeta> <archivo>`, y avísale al usuario.
 
 ## 2. Convertir
@@ -44,4 +45,6 @@ Para cada mazo nuevo o modificado:
 - `.claude/skills/asistente-de-arquitectura/SKILL.md` → si el material nuevo cubre una sección del proyecto (p. ej. **matriz de riesgos** o evaluación de arquitectura/ATAM), actualiza la tabla "Sección → Material del curso".
 
 ## 5. Reporte
+Al final recuérdale: commit + `git push`, y subir el PDF a la carpeta de Proton Drive (enlace en el `README.md`).
+
 Resume: mazos nuevos/modificados, número de diapositivas, cuántas visuales se transcribieron y cuáles se saltaron, y los archivos del agente que cambiaron. Sugiere un `/parcial` o `/flashcards` del tema nuevo.
