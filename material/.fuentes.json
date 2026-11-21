@@ -1,0 +1,74 @@
+{
+ "1-asr": {
+  "archivo": "1-asr.pdf",
+  "modulo": "3-tecnicas-de-arquitectura",
+  "paginas": 36,
+  "sha256": "13eb9c31c90aad7ebea3c8d4d725244b3bd0bd7a5000cea93f0037afd634c4cb"
+ },
+ "1-caracteristicas-de-arquitectura": {
+  "archivo": "1-caracteristicas-de-arquitectura.pdf",
+  "modulo": "2-atributos-de-calidad",
+  "paginas": 32,
+  "sha256": "619fb815c77b76c068764e6f0764c9e249830fae6f2664116140bf5a56be17b8"
+ },
+ "1-fundamentos": {
+  "archivo": "1-fundamentos.pdf",
+  "modulo": "1-fundamentos",
+  "paginas": 27,
+  "sha256": "c8550b6b7164300a5e980705803ab354af8b9f735572e881adc5d531ef6095f2"
+ },
+ "2-diseño-add": {
+  "archivo": "2-diseño-add.pdf",
+  "modulo": "3-tecnicas-de-arquitectura",
+  "paginas": 26,
+  "sha256": "05810fad34b60363d34430ff08fdc586baaa7dff90f9a6a4256db76df9e94007"
+ },
+ "2-escenarios-de-atributos-de-calidad": {
+  "archivo": "2-escenarios-de-atributos-de-calidad.pdf",
+  "modulo": "2-atributos-de-calidad",
+  "paginas": 14,
+  "sha256": "2bde2078878c38a60435877520566ccea651025a2f66fe3aebfd9dc8a7a5de89"
+ },
+ "2-fundamentos": {
+  "archivo": "2-fundamentos.pdf",
+  "modulo": "1-fundamentos",
+  "paginas": 33,
+  "sha256": "e58c2abc07dfb9a6bb28a2caa7507def012d80dee01af3a265cdcc42d52a8536"
+ },
+ "3-desempeno": {
+  "archivo": "3-desempeno.pdf",
+  "modulo": "2-atributos-de-calidad",
+  "paginas": 82,
+  "sha256": "47d9f3dd095e2844c779196de84b316e83bd1bda2924f1c61c88647b40fea20b"
+ },
+ "3-diagramacion": {
+  "archivo": "3-diagramacion.pdf",
+  "modulo": "3-tecnicas-de-arquitectura",
+  "paginas": 43,
+  "sha256": "a0afb0fae163d685e436de08d48df05e8fe9e92ab504de269cfac78124bc1b3e"
+ },
+ "4-decisiones-de-arquitectura": {
+  "archivo": "4-decisiones-de-arquitectura.pdf",
+  "modulo": "3-tecnicas-de-arquitectura",
+  "paginas": 38,
+  "sha256": "5a3c87d0e7436d1817a55cbc0686e11db8c6ea067f1878241b346bde9692b0dd"
+ },
+ "4-disponibilidad": {
+  "archivo": "4-disponibilidad.pdf",
+  "modulo": "2-atributos-de-calidad",
+  "paginas": 66,
+  "sha256": "7a8a1faf2e0884a33421ff2605ae1f5bd2e0699efecd51aae30e192d4de1d7f2"
+ },
+ "5-seguridad": {
+  "archivo": "5-seguridad.pdf",
+  "modulo": "2-atributos-de-calidad",
+  "paginas": 68,
+  "sha256": "046c46aebc68184f5ee205f1e6a0d01256e8d6000b9bc357d2f096f1f0f00fee"
+ },
+ "6-desplegabilidad": {
+  "archivo": "6-desplegabilidad.pdf",
+  "modulo": "2-atributos-de-calidad",
+  "paginas": 54,
+  "sha256": "0a7549cf389d203210cc55264825bec7a2f70e973e5c57e175e3f3e0df229c7b"
+ }
+}

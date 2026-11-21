@@ -11,15 +11,19 @@ Cada pregunta en banco.json:
 - "mazo" debe existir en material/.
 banco.js se genera: no lo edites a mano.
 """
-import json, sys
+import json, sys, unicodedata
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
 SRC = BASE / "kahoot" / "banco.json"
 OUT = BASE / "kahoot" / "banco.js"
 
-mazos = {md.stem: md.parent.name for md in (BASE / "material").glob("*/*.md")}
+nfc = lambda s: unicodedata.normalize("NFC", s)
+mazos = {nfc(md.stem): nfc(md.parent.name) for md in (BASE / "material").glob("*/*.md")}
 banco = json.loads(SRC.read_text(encoding="utf-8"))
+for q in banco:
+    if "mazo" in q:
+        q["mazo"] = nfc(q["mazo"])
 errores, vistas = [], set()
 for i, q in enumerate(banco, 1):
     donde = f"#{i} ({q.get('mazo', '?')})"

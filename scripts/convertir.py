@@ -13,13 +13,18 @@ en la diapositiva N como "Contenido visual". Esas transcripciones se escriben a
 mano/IA mirando el PNG y no se pierden al reconvertir.
 Las diapositivas con imágenes de contenido (no decorativas) o con poco texto
 se marcan como [VISUAL] para que el agente abra el PNG.
+
+Las imágenes solo se regeneran si el CONTENIDO del PDF cambió (hash SHA-256
+guardado en material/.fuentes.json), no por la fecha del archivo: así, bajar
+los PDF de Drive en otro equipo no obliga a regenerar todo.
 """
-import re, subprocess, collections
+import re, sys, json, hashlib, subprocess, collections, unicodedata
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
 SRC = BASE / "resources"
 OUT = BASE / "material"
+MANIFIESTO = OUT / ".fuentes.json"
 DPI = "80"          # 960x540pt -> ~1067x600 px, legible y liviano
 POCO_TEXTO = 25     # palabras por debajo de esto => probablemente visual
 
@@ -44,30 +49,50 @@ def transcripciones(deck):
     partes = re.split(r"^## (\d+)\s*$", f.read_text(encoding="utf-8"), flags=re.M)
     return {int(partes[i]): partes[i + 1].strip() for i in range(1, len(partes), 2)}
 
+def nfc(texto):
+    """Normaliza Unicode (la ñ puede venir descompuesta según el sistema o Drive)."""
+    return unicodedata.normalize("NFC", texto)
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for bloque in iter(lambda: f.read(1 << 20), b""):
+            h.update(bloque)
+    return h.hexdigest()
+
 def limpiar(t):
     t = t.replace("\f", "").strip()
     t = re.sub(r"\n{3,}", "\n\n", t)
     return t
 
+pdfs = sorted(SRC.glob("*/*.pdf"), key=lambda p: nfc(str(p)))
+if not pdfs:
+    sys.exit(f"No hay PDF en {SRC}/<modulo>/. Descarga la carpeta resources/ desde Drive "
+             "(ver GUIA-MANTENIMIENTO.md). No se modificó nada.")
+
+manifiesto = json.loads(MANIFIESTO.read_text(encoding="utf-8")) if MANIFIESTO.exists() else {}
 indice = ["# Índice del material\n"]
-for pdf in sorted(SRC.glob("*/*.pdf")):
-    modulo, deck = pdf.parent.name, pdf.stem
+for pdf in pdfs:
+    modulo, deck = nfc(pdf.parent.name), nfc(pdf.stem)
     dest = OUT / modulo
     imgdir = dest / "img" / deck
     imgdir.mkdir(parents=True, exist_ok=True)
     n = int(re.search(r"Pages:\s+(\d+)", run("pdfinfo", str(pdf))).group(1))
     con_img = paginas_con_imagen(pdf)
     pngs = sorted(imgdir.glob("p-*.png"))
-    desactualizado = len(pngs) != n or any(f.stat().st_mtime < pdf.stat().st_mtime for f in pngs)
-    if desactualizado:
+    huella = sha256(pdf)
+    anterior = manifiesto.get(deck, {}).get("sha256")
+    cambio = anterior is not None and anterior != huella
+    if cambio or len(pngs) != n:
         for f in pngs:
             f.unlink()
         run("pdftoppm", "-png", "-r", DPI, str(pdf), str(imgdir / "p"))
-        if (BASE / "transcripciones" / f"{deck}.md").exists() and pngs:
+        if cambio and (BASE / "transcripciones" / f"{deck}.md").exists():
             print(f"  ⚠ {deck}: el PDF cambió y ya tenía transcripciones; revisa que la numeración siga coincidiendo")
+    manifiesto[deck] = {"modulo": modulo, "archivo": nfc(pdf.name), "paginas": n, "sha256": huella}
     # pdftoppm nombra p-01.png o p-001.png según n; normalizamos a 2-3 dígitos
     ancho = len(str(n))
-    md = [f"# {deck}\n", f"Fuente: `resources/{modulo}/{pdf.name}` · {n} diapositivas\n"]
+    md = [f"# {deck}\n", f"Fuente: `resources/{modulo}/{nfc(pdf.name)}` · {n} diapositivas\n"]
     visuales = []
     trans = transcripciones(deck)
     for p in range(1, n + 1):
@@ -90,3 +115,4 @@ for pdf in sorted(SRC.glob("*/*.pdf")):
     print(f"{modulo}/{deck}: {n} págs, {len(visuales)} visuales, {len(trans)} transcritas")
 
 (OUT / "INDICE.md").write_text("\n".join(indice) + "\n", encoding="utf-8")
+MANIFIESTO.write_text(json.dumps(manifiesto, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")

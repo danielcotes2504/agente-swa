@@ -12,7 +12,7 @@ Las diapositivas fuente están en `resources/<NN-modulo>/<NN-mazo>.pdf`. Sigue e
 
 ## 1. Detectar qué es nuevo o cambió
 - Lista `resources/*/*.pdf` y compáralo con `material/*/*.md`.
-- **Nuevo:** PDF sin `.md`. **Modificado:** PDF más reciente que su imagen `material/<modulo>/img/<mazo>/p-01.png`.
+- **Nuevo:** PDF sin `.md`. **Modificado:** el script lo detecta solo comparando el hash del PDF con el guardado en `material/.fuentes.json` (no usa fechas, así que bajar los PDF de Drive no cuenta como cambio).
 - Si el usuario indicó un mazo en los argumentos, enfócate en ese.
 - Si hay archivos que no son PDF (PPTX, DOCX), conviértelos primero a PDF dentro de la misma carpeta con `soffice --headless --convert-to pdf --outdir <carpeta> <archivo>`, y avísale al usuario.
 
