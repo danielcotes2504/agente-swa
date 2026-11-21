@@ -1,0 +1,7 @@
+# Diapositivas originales del curso (respaldo en Drive; ver GUIA-MANTENIMIENTO.md)
+resources/
+
+# Sistema / editores
+.DS_Store
+*.swp
+__pycache__/

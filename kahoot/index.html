@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz SWA · modo Kahoot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- Configuración -->
+    <section id="pantalla-config" class="pantalla activa">
+      <header class="cabecera">
+        <h1>Quiz SWA</h1>
+        <p class="sub">Arquitectura de Software · PUJ</p>
+      </header>
+
+      <form id="form-config" class="tarjeta">
+        <div class="fila">
+          <label for="n-preguntas">Preguntas</label>
+          <input id="n-preguntas" type="number" min="1" value="30">
+          <span class="ayuda" id="disponibles"></span>
+        </div>
+        <div class="fila">
+          <label for="segundos">Segundos por pregunta</label>
+          <input id="segundos" type="number" min="5" max="240" value="20">
+          <span class="ayuda">5 a 240</span>
+        </div>
+
+        <fieldset class="temas">
+          <legend>Temas
+            <button type="button" class="enlace" id="todos-temas">todos</button> ·
+            <button type="button" class="enlace" id="ningun-tema">ninguno</button>
+          </legend>
+          <div id="lista-temas"></div>
+        </fieldset>
+
+        <div class="fila opciones-extra">
+          <label><input type="checkbox" id="mezclar-opciones" checked> Mezclar el orden de las opciones</label>
+          <label><input type="checkbox" id="solo-falladas"> Solo las que fallé la última vez <span class="ayuda" id="n-falladas"></span></label>
+        </div>
+
+        <button type="submit" class="boton grande" id="boton-empezar">Empezar</button>
+        <p class="atajos">Atajos: <kbd>1</kbd>–<kbd>4</kbd> o <kbd>A</kbd>–<kbd>D</kbd> para responder · <kbd>Enter</kbd> para continuar</p>
+      </form>
+    </section>
+
+    <!-- Pregunta -->
+    <section id="pantalla-pregunta" class="pantalla">
+      <div class="barra-superior">
+        <span id="progreso-pregunta">1 / 30</span>
+        <span id="tema-pregunta" class="chip"></span>
+        <span id="marcador">0 pts</span>
+      </div>
+      <h2 id="texto-pregunta" class="pregunta"></h2>
+      <div class="zona-tiempo">
+        <div class="reloj" id="reloj">20</div>
+        <div class="barra-tiempo"><div id="relleno-tiempo"></div></div>
+        <div class="racha" id="racha"></div>
+      </div>
+      <div id="opciones" class="opciones"></div>
+    </section>
+
+    <!-- Resultado de la pregunta -->
+    <section id="pantalla-feedback" class="pantalla">
+      <div id="banner" class="banner"></div>
+      <div class="tarjeta feedback">
+        <p id="fb-pregunta" class="fb-pregunta"></p>
+        <p class="fb-correcta">Respuesta correcta: <strong id="fb-correcta"></strong></p>
+        <p id="fb-explicacion"></p>
+        <p class="ref" id="fb-ref"></p>
+      </div>
+      <button class="boton grande" id="boton-siguiente">Siguiente</button>
+    </section>
+
+    <!-- Final -->
+    <section id="pantalla-final" class="pantalla">
+      <header class="cabecera">
+        <h1>Resultado</h1>
+      </header>
+      <div class="podio">
+        <div class="stat"><span id="final-puntaje">0</span><small>puntos</small></div>
+        <div class="stat"><span id="final-aciertos">0/0</span><small>aciertos</small></div>
+        <div class="stat"><span id="final-racha">0</span><small>mejor racha</small></div>
+        <div class="stat"><span id="final-tiempo">0 s</span><small>tiempo medio</small></div>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Por tema</h3>
+        <div id="por-tema"></div>
+      </div>
+
+      <div class="tarjeta" id="bloque-falladas">
+        <h3>Para repasar</h3>
+        <ol id="lista-falladas"></ol>
+      </div>
+
+      <div class="acciones">
+        <button class="boton" id="boton-repetir">Jugar otra vez</button>
+        <button class="boton secundario" id="boton-falladas">Repetir las falladas</button>
+        <button class="boton secundario" id="boton-copiar">Copiar resultado para Claude</button>
+        <button class="boton secundario" id="boton-csv">Descargar CSV para Kahoot</button>
+      </div>
+      <p class="ayuda centrado" id="msg-copiado"></p>
+    </section>
+
+  </main>
+
+  <script src="banco.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
