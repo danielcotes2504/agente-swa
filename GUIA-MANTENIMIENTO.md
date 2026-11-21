@@ -103,9 +103,9 @@ Los archivos del proyecto viven en `../course-project/`. Cuando escribas o cambi
 
 Si agregas archivos nuevos al proyecto (diagramas, ADRs, documento final), menciónalos:
 
-> Agregué los ADR en `../course-project/tradewind-pay/adr/`. /asistente-de-arquitectura revisar 6
+> Agregué los ADR en `../course-project/wallpay/adr/`. /asistente-de-arquitectura revisar 6
 
-Cada sección del documento vive en `../course-project/tradewind-pay/NN-<seccion>.md`; el índice y el estado están en su `README.md`.
+Cada sección del documento vive en `../course-project/wallpay/NN-<seccion>.md`; el índice y el estado están en su `README.md`.
 
 ## Reconvertir todo manualmente (sin Claude)
 

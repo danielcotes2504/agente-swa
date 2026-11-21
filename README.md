@@ -20,7 +20,7 @@ El rol de tutor y las reglas se cargan solos desde `CLAUDE.md`.
 | `/parcial [temas] [n]` | Simulacro de parcial calificado sobre 5,0, con retroalimentación y diapositiva de referencia |
 | `/kahoot [n] [segundos] [temas]` | Abre el quiz estilo Kahoot en el navegador |
 | `/flashcards [temas] [n]` | Repaso con tarjetas (o exportación a Anki) |
-| `/asistente-de-arquitectura [revisar\|ayudar\|comite\|estado]` | Acompañamiento y evaluación del proyecto final (caso TradeWind Pay) |
+| `/asistente-de-arquitectura [revisar\|ayudar\|comite\|estado]` | Acompañamiento y evaluación del proyecto final (caso WallPay) |
 | `/actualizar-material` | Incorpora diapositivas nuevas o modificadas |
 
 En `temas` se puede usar `debiles` para priorizar lo que más cuesta según `progreso/progreso.md`.
