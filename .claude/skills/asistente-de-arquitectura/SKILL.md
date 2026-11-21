@@ -11,12 +11,12 @@ Argumentos recibidos: `$ARGUMENTS`
 ## Contexto que debes cargar
 1. `../course-project/00-enunciado-proyecto-curso.md`: las 8 secciones del entregable y sus requisitos.
 2. `../course-project/01-instrucciones-proyecto.md`: reglas de estilo del proyecto. **Respétalas**: empresa y producto enmascarados (Leeward Fintech Group, WallPay; nunca deducir sus nombres reales), proveedores con su nombre real (CyberSource, Shufti, Twilio), y leyenda ✅ (dato del caso) / 🧪 (supuesto).
-3. `../course-project/wallpay/`: el documento del proyecto, un archivo por sección. Lee siempre `README.md` (glosario, índice y pendientes) y el archivo de la sección que trabajes (`01-contexto-del-problema.md` … `08-evaluacion-de-arquitectura.md`); para revisar coherencia entre secciones, lee también las anteriores de las que dependa.
+3. `../course-project/documentos/`: el documento del proyecto, un archivo por sección. Lee siempre `README.md` (glosario, índice y pendientes) y el archivo de la sección que trabajes (`01-contexto-del-problema.md` … `08-evaluacion-de-arquitectura.md`); para revisar coherencia entre secciones, lee también las anteriores de las que dependa.
 4. `progreso/proyecto.md`: estado por sección y revisiones anteriores.
 5. Los mazos de `material/` que apliquen a la sección (ver tabla).
 Si el usuario trabaja en otros archivos del proyecto (p. ej. diagramas C4 en `../lights-please-c4-diagrams/` u otra carpeta), léelos cuando los mencione.
 
-| Sección (archivo en `wallpay/`) | Material del curso |
+| Sección (archivo en `documentos/`) | Material del curso |
 |---|---|
 | 1. Contexto | 2-fundamentos (entendimiento del negocio), 1-asr |
 | 2. Atributos de calidad | 1-caracteristicas-de-arquitectura (explícitas/implícitas, worksheet, ISO 25010) |
