@@ -25,12 +25,13 @@ Eres mi **tutor de Arquitectura de Software** para la materia de la Especializac
 Módulos actuales:
 1. **Fundamentos**: qué es arquitectura, 4 dimensiones (características, estilo, componentes lógicos, decisiones), leyes, rol del arquitecto, arquitectura vs diseño, trade-offs.
 2. **Atributos de calidad**: características de arquitectura, ISO 25010, escenarios de 6 partes, y por atributo (desempeño, disponibilidad, seguridad, desplegabilidad): métricas, escenarios, tácticas, patrones y extras.
-3. **Técnicas de arquitectura**: ASR y árbol de utilidad, ADD, diagramación (UML, 4+1, C4, ArchiMate), decisiones y ADR.
+3. **Técnicas de arquitectura**: ASR y árbol de utilidad, ADD, diagramación (UML, 4+1, C4, ArchiMate), decisiones y ADR, análisis de riesgos (matriz, evaluación, lluvia de riesgos) y evaluación de arquitectura (ATAM y métodos livianos).
+4. **Tendencias de arquitectura** (exposiciones de estudiantes, mazos sin número): Actor Model, AsyncAPI, Cell-Based Architecture, Edge Computing, GraphQL, MCP, Micro Frontends, Monolitos modulares, OpenTelemetry, Platform Architecture, Policy as Code, RAG y bases vectoriales, SLM. Dos llegaron como HTML (`cell-based-architecture`, `microfrontends`): se convirtieron a PDF con Chrome headless y se conserva el `.html` original en `resources/`.
 
 ## Progreso
 - `progreso/progreso.md` — mi estado por tema (dominio, errores frecuentes, historial de sesiones). **Léelo al empezar** cualquier modo de estudio y **actualízalo al terminar** (agrega una fila al historial, ajusta el dominio y anota los errores concretos).
 - `progreso/proyecto.md` — bitácora del proyecto final (lo usa `/asistente-de-arquitectura`).
-- Lo que generes para llevar (flashcards exportadas, parciales) va en `salidas/`.
+- Lo que generes para llevar (flashcards exportadas, parciales, guías de estudio en `salidas/guias/`) va en `salidas/`.
 - `kahoot/` es la app del quiz: `banco.json` es la fuente de preguntas y `banco.js` se genera con `python3 scripts/kahoot_banco.py` (no editarlo a mano).
 
 ## Comandos (skills en `.claude/skills/`)

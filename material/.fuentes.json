@@ -59,6 +59,12 @@
   "paginas": 66,
   "sha256": "7a8a1faf2e0884a33421ff2605ae1f5bd2e0699efecd51aae30e192d4de1d7f2"
  },
+ "5-analisis-de-riesgos": {
+  "archivo": "5-analisis-de-riesgos.pdf",
+  "modulo": "3-tecnicas-de-arquitectura",
+  "paginas": 39,
+  "sha256": "26f6d2629882a9592a435bb357727326ebebfb26c3311f38f801e221de382ba7"
+ },
  "5-seguridad": {
   "archivo": "5-seguridad.pdf",
   "modulo": "2-atributos-de-calidad",
@@ -70,5 +76,89 @@
   "modulo": "2-atributos-de-calidad",
   "paginas": 54,
   "sha256": "0a7549cf389d203210cc55264825bec7a2f70e973e5c57e175e3f3e0df229c7b"
+ },
+ "6-evaluacion-de-arquitectura": {
+  "archivo": "6-evaluacion-de-arquitectura.pdf",
+  "modulo": "3-tecnicas-de-arquitectura",
+  "paginas": 32,
+  "sha256": "94261c54f1505337d7126bd3c2ea771aab214972b1fd8d53bf3c8d15feeae980"
+ },
+ "actor-model": {
+  "archivo": "actor-model.pdf",
+  "modulo": "4-tendencias-de-arquitectura",
+  "paginas": 19,
+  "sha256": "7024eb5675b37ef406520e55a01405da1d67142075021b8257a3ec6944ab0be5"
+ },
+ "async-api": {
+  "archivo": "async-api.pdf",
+  "modulo": "4-tendencias-de-arquitectura",
+  "paginas": 23,
+  "sha256": "18e37722efc37d8df4ebad511b1c833221fa109103205a5b801d31021cd8b65c"
+ },
+ "cell-based-architecture": {
+  "archivo": "cell-based-architecture.pdf",
+  "modulo": "4-tendencias-de-arquitectura",
+  "paginas": 28,
+  "sha256": "ea5055a6f3ac03a952ed8c6984646530a75fa36e53f2f41f0510d45e173815e4"
+ },
+ "edge-computing": {
+  "archivo": "edge-computing.pdf",
+  "modulo": "4-tendencias-de-arquitectura",
+  "paginas": 18,
+  "sha256": "25afc41655ab18796e3feb71807e5597ce440e81e08c0e91504de73d04a554cc"
+ },
+ "graphql": {
+  "archivo": "graphql.pdf",
+  "modulo": "4-tendencias-de-arquitectura",
+  "paginas": 13,
+  "sha256": "786ae67c52781021d0a46bb2beca86181cda7a9db171f5655322302d1982d881"
+ },
+ "mcp": {
+  "archivo": "mcp.pdf",
+  "modulo": "4-tendencias-de-arquitectura",
+  "paginas": 12,
+  "sha256": "92570695b3ed0db6c4a942379abb66fc3ac8b657c9f93eed1799bedd3f3e63bf"
+ },
+ "microfrontends": {
+  "archivo": "microfrontends.pdf",
+  "modulo": "4-tendencias-de-arquitectura",
+  "paginas": 20,
+  "sha256": "76110c90d299cfe180abc0a20643b56b1b9b274e84e94ff35b05b37696684029"
+ },
+ "monolitos-modulares": {
+  "archivo": "monolitos-modulares.pdf",
+  "modulo": "4-tendencias-de-arquitectura",
+  "paginas": 12,
+  "sha256": "02d32279996eee3e03c4352e106a435fc752e77170b03a13144f36b0f2da9a78"
+ },
+ "open-telemetry": {
+  "archivo": "open-telemetry.pdf",
+  "modulo": "4-tendencias-de-arquitectura",
+  "paginas": 15,
+  "sha256": "545e2ad31013f0b4497a1f4ea371268cce830c97ec5a159f64241f45bd7ec369"
+ },
+ "platform-architecture": {
+  "archivo": "platform-architecture.pdf",
+  "modulo": "4-tendencias-de-arquitectura",
+  "paginas": 19,
+  "sha256": "2b854efe08c2ca6ce3f7c906fcb048f904be1db05fa392ef3c3f511d6db365d8"
+ },
+ "policy-as-code": {
+  "archivo": "policy-as-code.pdf",
+  "modulo": "4-tendencias-de-arquitectura",
+  "paginas": 18,
+  "sha256": "8b35536036a5f6c3963b392f4dcf83e0673fc2086ca6eb087329bf7c667032af"
+ },
+ "rag-and-vector-databases": {
+  "archivo": "rag-and-vector-databases.pdf",
+  "modulo": "4-tendencias-de-arquitectura",
+  "paginas": 18,
+  "sha256": "071cfbe5617560d23b1423175ae99bd06d7eb72626ce59259fb2c5080f45cf8f"
+ },
+ "slm": {
+  "archivo": "slm.pdf",
+  "modulo": "4-tendencias-de-arquitectura",
+  "paginas": 9,
+  "sha256": "8f90ba14c3356b9d7a2c1efb7d40ea79db110cdfb00e135bcaf935d498b9ba78"
  }
 }

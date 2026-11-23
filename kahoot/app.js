@@ -15,6 +15,23 @@
     "1-fundamentos": "1. Fundamentos",
     "2-atributos-de-calidad": "2. Atributos de calidad",
     "3-tecnicas-de-arquitectura": "3. Técnicas de arquitectura",
+    "4-tendencias-de-arquitectura": "4. Tendencias de arquitectura",
+  };
+  // Nombres legibles para mazos sin numeración o con siglas.
+  const NOMBRES_MAZO = {
+    "actor-model": "Actor Model",
+    "async-api": "AsyncAPI",
+    "cell-based-architecture": "Cell-Based Architecture",
+    "edge-computing": "Edge Computing",
+    "graphql": "GraphQL",
+    "mcp": "MCP (Model Context Protocol)",
+    "microfrontends": "Micro Frontends",
+    "monolitos-modulares": "Monolitos modulares",
+    "open-telemetry": "OpenTelemetry",
+    "platform-architecture": "Platform Architecture",
+    "policy-as-code": "Policy as Code",
+    "rag-and-vector-databases": "RAG y bases de datos vectoriales",
+    "slm": "SLM (Small Language Models)",
   };
 
   const $ = (id) => document.getElementById(id);
@@ -37,6 +54,7 @@
     return a;
   };
   const nombreMazo = (m) => {
+    if (NOMBRES_MAZO[m]) return NOMBRES_MAZO[m];
     const [, num, resto] = m.match(/^(\d+)-(.*)$/) || [, "", m];
     const texto = resto.replace(/-/g, " ");
     return `${num ? num + " · " : ""}${texto.charAt(0).toUpperCase()}${texto.slice(1)}`;

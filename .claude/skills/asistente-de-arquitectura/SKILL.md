@@ -24,8 +24,9 @@ Si el usuario trabaja en otros archivos del proyecto (p. ej. diagramas C4 en `..
 | 4. Tácticas y patrones | árboles de tácticas y patrones de 3-desempeno, 4-disponibilidad, 5-seguridad, 6-desplegabilidad |
 | 5. Diseño ADD + C4 | 2-diseño-add, 1-asr (drivers, árbol de utilidad), 3-diagramacion (C4) |
 | 6. ADR | 4-decisiones-de-arquitectura |
-| 7. Riesgos | _No hay diapositivas sobre la matriz de riesgos todavía._ Usa los riesgos y trade-offs del material y dilo explícitamente; si el usuario agrega material de riesgos, úsalo |
-| 8. Presentación | Todo lo anterior + comité de arquitectura |
+| 7. Riesgos | 5-analisis-de-riesgos (matriz P×I 1–9, evaluación de riesgos filtrada, registro vivo, lluvia de riesgos, estrategias evitar/mitigar/transferir/aceptar, fitness functions) |
+| 8. Presentación | Todo lo anterior + comité de arquitectura; 6-evaluacion-de-arquitectura (ATAM: drivers, árbol de utilidad, riesgos/no-riesgos, sensibilidad, trade-offs, temas de riesgo) para simular la evaluación |
+| Tendencias (opcional) | 4-tendencias-de-arquitectura (cell-based, actor model, AsyncAPI, OpenTelemetry, policy as code, platform architecture…) solo si encajan con un driver del caso |
 
 ## Modos
 

@@ -1679,5 +1679,2345 @@ window.BANCO_PREGUNTAS = [
   "explicacion": "Luego se revisa en reunión de equipo: Accepted, Rejected o con puntos de acción.",
   "id": 112,
   "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "5-analisis-de-riesgos",
+  "diap": 11,
+  "pregunta": "En la matriz de riesgos, impacto alto (3) y probabilidad baja (1) dan un riesgo…",
+  "opciones": [
+   "Bajo (1)",
+   "Medio (3)",
+   "Alto (6)",
+   "Alto (9)"
+  ],
+  "correcta": 1,
+  "explicacion": "3 × 1 = 3: los valores 3–4 son riesgo medio (amarillo).",
+  "id": 113,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "5-analisis-de-riesgos",
+  "diap": 11,
+  "pregunta": "¿Qué rango de la matriz de riesgos se considera riesgo ALTO?",
+  "opciones": [
+   "3 a 4",
+   "5 a 9",
+   "6 a 9",
+   "4 a 9"
+  ],
+  "correcta": 2,
+  "explicacion": "1–2 bajo (verde), 3–4 medio (amarillo), 6–9 alto (rojo). El 5 no existe en la matriz.",
+  "id": 114,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "5-analisis-de-riesgos",
+  "diap": 6,
+  "pregunta": "\"La BD se satura todos los días 15 y 30\" es un ejemplo de…",
+  "opciones": [
+   "Riesgo",
+   "Deuda técnica",
+   "No-riesgo",
+   "Problema (issue)"
+  ],
+  "correcta": 3,
+  "explicacion": "Ya ocurre (probabilidad = 1): es un problema y se resuelve, no se 'mitiga'.",
+  "id": 115,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "5-analisis-de-riesgos",
+  "diap": 7,
+  "pregunta": "En ATAM, un punto de sensibilidad que afecta 2+ atributos en direcciones opuestas es un…",
+  "opciones": [
+   "Punto de trade-off",
+   "Tema de riesgo",
+   "No-riesgo",
+   "Riesgo"
+  ],
+  "correcta": 0,
+  "explicacion": "Ej.: cifrar cada mensaje sube seguridad y baja rendimiento.",
+  "id": 116,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "5-analisis-de-riesgos",
+  "diap": 9,
+  "pregunta": "Contratar un SLA o un servicio gestionado es la estrategia de tratamiento…",
+  "opciones": [
+   "Evitar",
+   "Mitigar",
+   "Transferir",
+   "Aceptar"
+  ],
+  "correcta": 2,
+  "explicacion": "Transferir traslada la consecuencia financiera; la responsabilidad no se transfiere.",
+  "id": 117,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "5-analisis-de-riesgos",
+  "diap": 9,
+  "pregunta": "Aceptar un riesgo de forma consciente debe quedar…",
+  "opciones": [
+   "Solo en el acta de la reunión",
+   "En un ADR con dueño y disparador de revisión",
+   "En el backlog de bugs",
+   "En el SLA del proveedor"
+  ],
+  "correcta": 1,
+  "explicacion": "Aceptar es una decisión: se documenta en un ADR con dueño y disparador.",
+  "id": 118,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "5-analisis-de-riesgos",
+  "diap": 23,
+  "pregunta": "En la lluvia de riesgos, ¿qué actividad es SIEMPRE individual?",
+  "opciones": [
+   "Consenso",
+   "Mitigación",
+   "Identificación",
+   "Priorización"
+  ],
+  "correcta": 2,
+  "explicacion": "Identificar en silencio evita que unos participantes sesguen a otros.",
+  "id": 119,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "5-analisis-de-riesgos",
+  "diap": 17,
+  "pregunta": "¿Para qué se filtra una evaluación de riesgos al presentarla?",
+  "opciones": [
+   "Para ocultar riesgos al negocio",
+   "Para mejorar la relación señal-ruido",
+   "Porque la matriz no admite totales",
+   "Para recalcular la probabilidad"
+  ],
+  "correcta": 1,
+  "explicacion": "Mostrar solo lo relevante (p. ej. riesgos altos) da una imagen clara del estado.",
+  "id": 120,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "5-analisis-de-riesgos",
+  "diap": 5,
+  "pregunta": "Según el material, el apetito de riesgo (cuánto riesgo se acepta) lo define…",
+  "opciones": [
+   "El arquitecto",
+   "El equipo de QA",
+   "El proveedor cloud",
+   "El negocio"
+  ],
+  "correcta": 3,
+  "explicacion": "Exposición ≈ P × I; el apetito lo define el negocio, no el arquitecto.",
+  "id": 121,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "5-analisis-de-riesgos",
+  "diap": 31,
+  "pregunta": "¿Qué convierte una mitigación en una prueba automatizada del pipeline?",
+  "opciones": [
+   "Una fitness function",
+   "Un pre-mortem",
+   "Un tema de riesgo",
+   "La matriz de riesgos"
+  ],
+  "correcta": 0,
+  "explicacion": "Ej.: regla ArchUnit, p95 en prueba de carga, verificación de cifrado.",
+  "id": 122,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "5-analisis-de-riesgos",
+  "diap": 37,
+  "pregunta": "Antipatrón: riesgo sin dueño ni fecha de revisión, así que nadie actúa.",
+  "opciones": [
+   "Teatro de riesgos",
+   "Todo es 'medio'",
+   "Riesgo huérfano",
+   "Problemas disfrazados"
+  ],
+  "correcta": 2,
+  "explicacion": "Cada riesgo necesita dueño, disparador y fecha de revisión.",
+  "id": 123,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "5-analisis-de-riesgos",
+  "diap": 30,
+  "pregunta": "¿Quién propuso la técnica de risk storming en 4 pasos (dibujar, identificar, converger, revisar)?",
+  "opciones": [
+   "Rick Kazman",
+   "Simon Brown",
+   "Michael Nygard",
+   "Neal Ford"
+  ],
+  "correcta": 1,
+  "explicacion": "Simon Brown (riskstorming.com), sobre diagramas C4.",
+  "id": 124,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "6-evaluacion-de-arquitectura",
+  "diap": 12,
+  "pregunta": "¿Cuántas fases tiene ATAM?",
+  "opciones": [
+   "3",
+   "9",
+   "6",
+   "4 (0 a 3)"
+  ],
+  "correcta": 3,
+  "explicacion": "Fase 0 preparación, 1 y 2 evaluación, 3 seguimiento. Los 9 son pasos, no fases.",
+  "id": 125,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "6-evaluacion-de-arquitectura",
+  "diap": 13,
+  "pregunta": "En ATAM, ¿en qué paso se genera el árbol de utilidad?",
+  "opciones": [
+   "Paso 5",
+   "Paso 2",
+   "Paso 7",
+   "Paso 9"
+  ],
+  "correcta": 0,
+  "explicacion": "Paso 5: escenarios concretos y priorizados. El 7 es lluvia y votación de escenarios.",
+  "id": 126,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "6-evaluacion-de-arquitectura",
+  "diap": 13,
+  "pregunta": "Los pasos 7 a 9 de ATAM (Fase 2) se distinguen porque…",
+  "opciones": [
+   "Los hace solo el líder evaluador",
+   "Se suman los stakeholders ampliados",
+   "Se escribe el código del prototipo",
+   "Se calcula el costo-beneficio"
+  ],
+  "correcta": 1,
+  "explicacion": "Fase 2 agrega stakeholders: lluvia/votación de escenarios, nuevo análisis, resultados.",
+  "id": 127,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "6-evaluacion-de-arquitectura",
+  "diap": 14,
+  "pregunta": "En el árbol de utilidad, ¿qué escenarios se atienden primero?",
+  "opciones": [
+   "Los (B,A)",
+   "Los (M,M)",
+   "Los (A,A)",
+   "Los de costo"
+  ],
+  "correcta": 2,
+  "explicacion": "(Importancia para el negocio, Dificultad técnica): primero los (A,A).",
+  "id": 128,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "6-evaluacion-de-arquitectura",
+  "diap": 10,
+  "pregunta": "Agrupar riesgos por causa común y ligarlos a un objetivo de negocio produce un…",
+  "opciones": [
+   "Tema de riesgo",
+   "Punto de sensibilidad",
+   "No-riesgo",
+   "Escenario general"
+  ],
+  "correcta": 0,
+  "explicacion": "Tres temas de riesgo ligados al negocio dicen qué hacer; 60 riesgos sueltos, no.",
+  "id": 129,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "6-evaluacion-de-arquitectura",
+  "diap": 18,
+  "pregunta": "Método del SEI para decidir en qué mitigaciones invertir, tras un ATAM:",
+  "opciones": [
+   "SAAM",
+   "ARID",
+   "CBAM",
+   "QAW"
+  ],
+  "correcta": 2,
+  "explicacion": "CBAM = Cost Benefit Analysis Method: costo-beneficio de estrategias.",
+  "id": 130,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "6-evaluacion-de-arquitectura",
+  "diap": 18,
+  "pregunta": "¿Qué método sirve para elicitar escenarios cuando aún no hay arquitectura?",
+  "opciones": [
+   "ARID",
+   "QAW / Mini-QAW",
+   "TARA",
+   "ATAM"
+  ],
+  "correcta": 1,
+  "explicacion": "QAW (1 día) o Mini-QAW (2–4 h): arrancar con requisitos medibles.",
+  "id": 131,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "6-evaluacion-de-arquitectura",
+  "diap": 18,
+  "pregunta": "Validar una API antes de publicarla con revisores que usan el diseño intermedio:",
+  "opciones": [
+   "ARID",
+   "DCAR",
+   "PBAR",
+   "SAAM"
+  ],
+  "correcta": 0,
+  "explicacion": "ARID: Active Reviews for Intermediate Designs.",
+  "id": 132,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "6-evaluacion-de-arquitectura",
+  "diap": 11,
+  "pregunta": "Las pruebas de carga, el caos y las fitness functions pertenecen a la familia de…",
+  "opciones": [
+   "Cuestionamiento",
+   "Elicitación",
+   "Escenarios",
+   "Medición"
+  ],
+  "correcta": 3,
+  "explicacion": "Medición obtiene números; cuestionamiento razona con preguntas (ATAM, DCAR…).",
+  "id": 133,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "6-evaluacion-de-arquitectura",
+  "diap": 19,
+  "pregunta": "Método liviano en el que el propio equipo se autoevalúa en ½ jornada con un catálogo de riesgos:",
+  "opciones": [
+   "TARA",
+   "LASR",
+   "CBAM",
+   "Well-Architected"
+  ],
+  "correcta": 1,
+  "explicacion": "LASR (Toth y Zörner, 2025). TARA es revisión industrial con 1 evaluador.",
+  "id": 134,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "6-evaluacion-de-arquitectura",
+  "diap": 23,
+  "pregunta": "Antipatrón 'HiPPO' en una evaluación:",
+  "opciones": [
+   "Decide la opinión del mejor pagado",
+   "Se evalúa después de producción",
+   "Todo 'sí' sin evidencia",
+   "Se juzga la elegancia o la moda"
+  ],
+  "correcta": 0,
+  "explicacion": "Corrección: votación y escritura individual.",
+  "id": 135,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "6-evaluacion-de-arquitectura",
+  "diap": 25,
+  "pregunta": "¿En qué sección de MADR 4.0 se declara la fitness function de cada decisión?",
+  "opciones": [
+   "Consequences",
+   "Context",
+   "Confirmation",
+   "Status"
+  ],
+  "correcta": 2,
+  "explicacion": "Confirmation: cómo se verificará que la decisión se cumple.",
+  "id": 136,
+  "modulo": "3-tecnicas-de-arquitectura"
+ },
+ {
+  "mazo": "actor-model",
+  "diap": 6,
+  "pregunta": "¿Cómo se comunica un actor con otros actores?",
+  "opciones": [
+   "Memoria compartida con locks",
+   "Solo con mensajes asíncronos",
+   "Llamadas síncronas RPC",
+   "Variables globales atómicas"
+  ],
+  "correcta": 1,
+  "explicacion": "Estado privado + buzón; nada se comparte.",
+  "id": 137,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "actor-model",
+  "diap": 6,
+  "pregunta": "¿Por qué dentro de un actor no hacen falta locks?",
+  "opciones": [
+   "Procesa un mensaje a la vez",
+   "Usa transacciones ACID",
+   "El runtime bloquea la memoria",
+   "Solo corre en un núcleo"
+  ],
+  "correcta": 0,
+  "explicacion": "Dentro del actor no hay concurrencia: el buzón FIFO se procesa de a uno.",
+  "id": 138,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "actor-model",
+  "diap": 7,
+  "pregunta": "¿Cuál NO es una de las 3 cosas que un actor puede hacer al recibir un mensaje?",
+  "opciones": [
+   "Enviar mensajes",
+   "Crear actores",
+   "Cambiar su comportamiento",
+   "Leer el estado de otro actor"
+  ],
+  "correcta": 3,
+  "explicacion": "Los axiomas de Hewitt: enviar, crear, cambiar comportamiento.",
+  "id": 139,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "actor-model",
+  "diap": 9,
+  "pregunta": "Filosofía de Erlang en la que la recuperación de fallas vive en el supervisor:",
+  "opciones": [
+   "Fail fast",
+   "Let it crash",
+   "Retry forever",
+   "Circuit breaker"
+  ],
+  "correcta": 1,
+  "explicacion": "El actor no se defiende con try/catch por todas partes; decide el supervisor.",
+  "id": 140,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "actor-model",
+  "diap": 9,
+  "pregunta": "Estrategia de supervisión que crea una instancia nueva con el estado recuperado:",
+  "opciones": [
+   "Resume",
+   "Stop",
+   "Restart",
+   "Escalate"
+  ],
+  "correcta": 2,
+  "explicacion": "Resume ignora el mensaje; Stop detiene; Escalate pasa el problema al padre.",
+  "id": 141,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "actor-model",
+  "diap": 8,
+  "pregunta": "¿Qué garantía de entrega tienen por defecto los mensajes entre actores?",
+  "opciones": [
+   "Exactly-once",
+   "At-least-once",
+   "Ordenada global",
+   "At-most-once"
+  ],
+  "correcta": 3,
+  "explicacion": "Un mensaje puede perderse: hacen falta acuses e idempotencia.",
+  "id": 142,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "actor-model",
+  "diap": 8,
+  "pregunta": "En Orleans y Dapr, los actores que 'siempre existen' y el runtime activa se llaman…",
+  "opciones": [
+   "Actores virtuales",
+   "Actores supervisores",
+   "Actores efímeros",
+   "Actores calientes"
+  ],
+  "correcta": 0,
+  "explicacion": "Orleans (usado en Halo) popularizó los actores virtuales.",
+  "id": 143,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "actor-model",
+  "diap": 4,
+  "pregunta": "¿Quién formuló el Actor Model en 1973?",
+  "opciones": [
+   "Joe Armstrong",
+   "Jonas Bonér",
+   "Carl Hewitt",
+   "Gul Agha"
+  ],
+  "correcta": 2,
+  "explicacion": "Hewitt, Bishop y Steiger. Agha formalizó la semántica en 1986.",
+  "id": 144,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "actor-model",
+  "diap": 13,
+  "pregunta": "Mitigación propuesta para buzones sin límite que disparan latencia y memoria:",
+  "opciones": [
+   "Backpressure y buzones acotados",
+   "Más hilos por actor",
+   "Locks finos",
+   "Ask en vez de Tell"
+  ],
+  "correcta": 0,
+  "explicacion": "Akka Streams; en la PoC la p50 bajó de 240 a 0,09 ms con backpressure.",
+  "id": 145,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "actor-model",
+  "diap": 10,
+  "pregunta": "¿Cuándo NO conviene usar el Actor Model según el material?",
+  "opciones": [
+   "Subastas con mucha concurrencia",
+   "IoT con un actor por dispositivo",
+   "CRUD simple sobre una BD",
+   "Chat y presencia en tiempo real"
+  ],
+  "correcta": 2,
+  "explicacion": "En CRUD simple agrega complejidad sin beneficio.",
+  "id": 146,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "actor-model",
+  "diap": 18,
+  "pregunta": "Conclusión de la PoC: el mayor aporte del Actor Model es al atributo…",
+  "opciones": [
+   "Disponibilidad",
+   "Seguridad",
+   "Modificabilidad",
+   "Usabilidad"
+  ],
+  "correcta": 0,
+  "explicacion": "Supervisión + event sourcing: detectar, recuperar y reintroducir.",
+  "id": 147,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "async-api",
+  "diap": 3,
+  "pregunta": "AsyncAPI es para las APIs asíncronas lo que ___ es para REST.",
+  "opciones": [
+   "GraphQL",
+   "OpenAPI",
+   "gRPC",
+   "JSON Schema"
+  ],
+  "correcta": 1,
+  "explicacion": "Se diseñó como 'hermana' de OpenAPI: misma filosofía, mismo JSON Schema.",
+  "id": 148,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "async-api",
+  "diap": 6,
+  "pregunta": "¿Qué ES AsyncAPI?",
+  "opciones": [
+   "Un broker de mensajes",
+   "Un runtime que valida eventos",
+   "Un documento YAML/JSON que describe mensajes",
+   "Un framework de mensajería"
+  ],
+  "correcta": 2,
+  "explicacion": "Es una descripción; lo que hace por ti lo hacen las herramientas que la leen.",
+  "id": 149,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "async-api",
+  "diap": 4,
+  "pregunta": "En contract-first…",
+  "opciones": [
+   "Se pacta el contrato antes de programar",
+   "El contrato se genera del código",
+   "No hay contrato",
+   "Solo el consumidor define el contrato"
+  ],
+  "correcta": 0,
+  "explicacion": "Productor y consumidor avanzan en paralelo; code-first describe lo que se hizo.",
+  "id": 150,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "async-api",
+  "diap": 8,
+  "pregunta": "En AsyncAPI v3, publish/subscribe se reemplazó por…",
+  "opciones": [
+   "produce / consume",
+   "emit / listen",
+   "push / pull",
+   "send / receive"
+  ],
+  "correcta": 3,
+  "explicacion": "Siempre desde la perspectiva de la aplicación descrita: elimina la ambigüedad.",
+  "id": 151,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "async-api",
+  "diap": 7,
+  "pregunta": "¿Qué sección del documento indica la dirección real del topic o la cola?",
+  "opciones": [
+   "servers",
+   "operations",
+   "channels",
+   "components"
+  ],
+  "correcta": 2,
+  "explicacion": "channels = el dónde; operations = send/receive; messages = el sobre y payload.",
+  "id": 152,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "async-api",
+  "diap": 9,
+  "pregunta": "¿Dónde aísla AsyncAPI los detalles propios de cada protocolo (qos MQTT, particiones Kafka)?",
+  "opciones": [
+   "En bindings",
+   "En info",
+   "En traits",
+   "En el payload"
+  ],
+  "correcta": 0,
+  "explicacion": "Los bindings dan precisión a cambio de portabilidad.",
+  "id": 153,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "async-api",
+  "diap": 13,
+  "pregunta": "Según el material, el riesgo número uno de AsyncAPI es…",
+  "opciones": [
+   "Vendor lock-in",
+   "Spec drift",
+   "Latencia del broker",
+   "Costo de licencias"
+  ],
+  "correcta": 1,
+  "explicacion": "El YAML se desactualiza respecto al código si no se valida en CI.",
+  "id": 154,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "async-api",
+  "diap": 13,
+  "pregunta": "AsyncAPI frente a un Schema Registry:",
+  "opciones": [
+   "Lo reemplaza",
+   "Es lo mismo",
+   "Lo complementa, no lo reemplaza",
+   "Lo hace innecesario en Kafka"
+  ],
+  "correcta": 2,
+  "explicacion": "Detecta el cambio incompatible, pero no gestiona versiones conviviendo en producción.",
+  "id": 155,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "async-api",
+  "diap": 17,
+  "pregunta": "Según la conclusión, el valor principal de AsyncAPI es…",
+  "opciones": [
+   "Documentación bonita",
+   "Ejecutar los eventos",
+   "Reemplazar el broker",
+   "Detectar cambios incompatibles antes de producción"
+  ],
+  "correcta": 3,
+  "explicacion": "Y solo funciona si se integra en el pipeline.",
+  "id": 156,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "async-api",
+  "diap": 7,
+  "pregunta": "Identificador que viaja en las cabeceras de todos los eventos de una transacción:",
+  "opciones": [
+   "correlationId",
+   "messageId",
+   "traceparent",
+   "operationId"
+  ],
+  "correcta": 0,
+  "explicacion": "Habilita la trazabilidad distribuida.",
+  "id": 157,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "cell-based-architecture",
+  "diap": 3,
+  "pregunta": "¿Qué busca limitar principalmente la arquitectura basada en celdas?",
+  "opciones": [
+   "La latencia",
+   "El blast radius de una falla",
+   "El costo de nube",
+   "El acoplamiento de código"
+  ],
+  "correcta": 1,
+  "explicacion": "Que un fallo afecte a una fracción de clientes, no al 100%.",
+  "id": 158,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "cell-based-architecture",
+  "diap": 5,
+  "pregunta": "Patrón precursor de cell-based, con la metáfora naval de Nygard (Release It!):",
+  "opciones": [
+   "Sharding",
+   "Circuit breaker",
+   "Bulkhead",
+   "Strangler fig"
+  ],
+  "correcta": 2,
+  "explicacion": "Bulkhead aísla pools en un proceso; la celda aísla todo el stack.",
+  "id": 159,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "cell-based-architecture",
+  "diap": 9,
+  "pregunta": "Una celda es…",
+  "opciones": [
+   "Una réplica completa: cómputo, datos y dependencias",
+   "Un pool de hilos",
+   "Un microservicio",
+   "Una zona de disponibilidad"
+  ],
+  "correcta": 0,
+  "explicacion": "Shared-nothing, con estado particionado por una partition key.",
+  "id": 160,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "cell-based-architecture",
+  "diap": 10,
+  "pregunta": "¿Qué componente crea y gestiona las celdas?",
+  "opciones": [
+   "El cell router",
+   "Cada celda",
+   "El balanceador",
+   "El control plane"
+  ],
+  "correcta": 3,
+  "explicacion": "El router solo enruta; el control plane crea y gestiona.",
+  "id": 161,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "cell-based-architecture",
+  "diap": 13,
+  "pregunta": "¿Por qué con ruteo estático el router no es un SPOF?",
+  "opciones": [
+   "Está replicado en cada celda",
+   "El cliente cachea su celda con TTL",
+   "Usa consistencia fuerte",
+   "No guarda estado"
+  ],
+  "correcta": 1,
+  "explicacion": "Se pregunta la celda una vez; si el router cae, el tráfico establecido no se entera.",
+  "id": 162,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "cell-based-architecture",
+  "diap": 9,
+  "pregunta": "Ejemplos de partition key en cell-based:",
+  "opciones": [
+   "customer_id, tenant_id",
+   "timestamp, region",
+   "request_id, trace_id",
+   "IP del cliente"
+  ],
+  "correcta": 0,
+  "explicacion": "Se necesita una partition key natural para repartir clientes.",
+  "id": 163,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "cell-based-architecture",
+  "diap": 14,
+  "pregunta": "¿Cuándo NO conviene cell-based?",
+  "opciones": [
+   "Multi-tenant con partition key natural",
+   "RTO muy bajo",
+   "Sistema pequeño o de bajo tráfico",
+   "Costo de falla total inaceptable"
+  ],
+  "correcta": 2,
+  "explicacion": "Se justifica por escala y criticidad, no por defecto.",
+  "id": 164,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "cell-based-architecture",
+  "diap": 17,
+  "pregunta": "Trade-off: un cliente 'ballena' en una celda causa…",
+  "opciones": [
+   "Desbalance de carga",
+   "Menos despliegues",
+   "Pérdida de datos",
+   "Mayor aislamiento"
+  ],
+  "correcta": 0,
+  "explicacion": "Si la partition key no distribuye parejo, una celda se sobrecarga.",
+  "id": 165,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "cell-based-architecture",
+  "diap": 16,
+  "pregunta": "Con 10 celdas y una caída, ¿qué impacto aproximado se espera?",
+  "opciones": [
+   "100%",
+   "50%",
+   "~10%",
+   "0%"
+  ],
+  "correcta": 2,
+  "explicacion": "1 de 10 celdas ≈ 10% de los clientes afectados.",
+  "id": 166,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "cell-based-architecture",
+  "diap": 8,
+  "pregunta": "Paper de AWS (NSDI '20) que da fundamento académico a las celdas:",
+  "opciones": [
+   "Release It!",
+   "Millions of Tiny Databases",
+   "Dynamo",
+   "Spanner"
+  ],
+  "correcta": 1,
+  "explicacion": "Brooker, Chen y Ping: Physalia, control plane de EBS.",
+  "id": 167,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "cell-based-architecture",
+  "diap": 20,
+  "pregunta": "Tras su incidente de 2021, Slack organizó sus celdas por…",
+  "opciones": [
+   "Cliente",
+   "Región",
+   "Equipo",
+   "Availability Zone"
+  ],
+  "correcta": 3,
+  "explicacion": "Puede sacar tráfico de una AZ con granularidad del 1% en segundos.",
+  "id": 168,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "edge-computing",
+  "diap": 2,
+  "pregunta": "Edge computing significa…",
+  "opciones": [
+   "Procesar cerca de donde se generan o usan los datos",
+   "Mover todo a la nube",
+   "Usar solo CDN",
+   "Ejecutar en el navegador"
+  ],
+  "correcta": 0,
+  "explicacion": "Cerca del dato (cámara, planta) o del usuario (nodo del proveedor).",
+  "id": 169,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "edge-computing",
+  "diap": 5,
+  "pregunta": "¿Qué concepto destaca la coordinación de nodos distribuidos (gateways, nodos intermedios)?",
+  "opciones": [
+   "Cloud",
+   "MEC",
+   "Fog",
+   "Cloudlet"
+  ],
+  "correcta": 2,
+  "explicacion": "Fog (Cisco, 2012). MEC = cómputo en la red de acceso móvil.",
+  "id": 170,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "edge-computing",
+  "diap": 3,
+  "pregunta": "¿Quién propuso los cloudlets (2009)?",
+  "opciones": [
+   "Cisco",
+   "M. Satyanarayanan",
+   "ETSI",
+   "Cloudflare"
+  ],
+  "correcta": 1,
+  "explicacion": "Cloudlet: pequeño centro de cómputo cercano al usuario móvil.",
+  "id": 171,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "edge-computing",
+  "diap": 7,
+  "pregunta": "Si una operación consulta repetidamente una base central, su ubicación candidata es…",
+  "opciones": [
+   "El dispositivo",
+   "La CDN",
+   "El edge, sin sincronizar",
+   "Próxima a esa base de datos"
+  ],
+  "correcta": 3,
+  "explicacion": "La latencia depende del recorrido completo: la ubicación de los datos importa.",
+  "id": 172,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "edge-computing",
+  "diap": 13,
+  "pregunta": "Clasificar imágenes (tarea intensiva) en Serverledge favoreció…",
+  "opciones": [
+   "Cloud con más cómputo",
+   "El nodo edge local",
+   "El navegador",
+   "Un isolate V8"
+  ],
+  "correcta": 0,
+  "explicacion": "Más cerca no siempre termina antes; validar JSON sí favorece lo local.",
+  "id": 173,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "edge-computing",
+  "diap": 8,
+  "pregunta": "Cloudflare Workers ejecuta código en…",
+  "opciones": [
+   "Contenedores Docker",
+   "Máquinas virtuales",
+   "Isolates V8",
+   "Wasmtime"
+  ],
+  "correcta": 2,
+  "explicacion": "Serverledge usa contenedores; FunLess, WebAssembly.",
+  "id": 174,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "edge-computing",
+  "diap": 11,
+  "pregunta": "Trade-off de 'menor exposición de datos' en el edge:",
+  "opciones": [
+   "Más latencia",
+   "Más nodos, accesos y secretos que proteger",
+   "Menos observabilidad",
+   "Mayor costo de red"
+  ],
+  "correcta": 1,
+  "explicacion": "Cada beneficio tiene un costo o condición.",
+  "id": 175,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "edge-computing",
+  "diap": 15,
+  "pregunta": "Un cierre contable con escrituras coordinadas en una base central se ejecutaría…",
+  "opciones": [
+   "En el edge",
+   "En la CDN",
+   "En el dispositivo",
+   "Cerca de la base central"
+  ],
+  "correcta": 3,
+  "explicacion": "Las escrituras coordinadas y la consistencia condicionan la ubicación.",
+  "id": 176,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "edge-computing",
+  "diap": 17,
+  "pregunta": "Resultado de la PoC Workers vs Render: la mediana bajó entre…",
+  "opciones": [
+   "5% y 10%",
+   "27% y 38%",
+   "50% y 60%",
+   "80% y 90%"
+  ],
+  "correcta": 1,
+  "explicacion": "27,39 % a 38,35 % menos en la p50, sin errores.",
+  "id": 177,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "edge-computing",
+  "diap": 18,
+  "pregunta": "Conclusión del mazo: la ubicación del cómputo se elige con…",
+  "opciones": [
+   "Requisitos y mediciones",
+   "La moda del mercado",
+   "El proveedor más barato",
+   "Siempre lo más cerca"
+  ],
+  "correcta": 0,
+  "explicacion": "Acercar ayuda; las dependencias condicionan.",
+  "id": 178,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "graphql",
+  "diap": 3,
+  "pregunta": "¿Cuántos endpoints expone normalmente una API GraphQL?",
+  "opciones": [
+   "Uno por recurso",
+   "Uno por versión",
+   "Uno solo (/graphql)",
+   "Uno por tipo del schema"
+  ],
+  "correcta": 2,
+  "explicacion": "Un único endpoint para toda la API.",
+  "id": 179,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "graphql",
+  "diap": 4,
+  "pregunta": "¿Qué empresa creó GraphQL en 2012?",
+  "opciones": [
+   "Facebook",
+   "GitHub",
+   "Netflix",
+   "Google"
+  ],
+  "correcta": 0,
+  "explicacion": "Para su app móvil, que hacía demasiadas peticiones REST.",
+  "id": 180,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "graphql",
+  "diap": 5,
+  "pregunta": "Funciones que conectan cada campo del schema con las fuentes de datos reales:",
+  "opciones": [
+   "Introspección",
+   "Resolvers",
+   "Mutations",
+   "Directivas"
+  ],
+  "correcta": 1,
+  "explicacion": "Los 4 pilares: esquema y tipos, consultas declarativas, resolvers, introspección.",
+  "id": 181,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "graphql",
+  "diap": 5,
+  "pregunta": "Capacidad de GraphQL de consultar su propio esquema (autocompletado, herramientas):",
+  "opciones": [
+   "Federation",
+   "Resolvers",
+   "Batching",
+   "Introspección"
+  ],
+  "correcta": 3,
+  "explicacion": "La API se autodescribe.",
+  "id": 182,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "graphql",
+  "diap": 10,
+  "pregunta": "Problema típico de REST que GraphQL evita:",
+  "opciones": [
+   "Caché HTTP",
+   "Over-fetching y under-fetching",
+   "Tipado fuerte",
+   "Un solo endpoint"
+  ],
+  "correcta": 1,
+  "explicacion": "El cliente elige exactamente los campos que necesita.",
+  "id": 183,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "graphql",
+  "diap": 8,
+  "pregunta": "Desventaja de GraphQL según el material:",
+  "opciones": [
+   "Caché HTTP más compleja y problema N+1",
+   "No admite relaciones",
+   "Requiere versionar /v1, /v2",
+   "Sin tipado"
+  ],
+  "correcta": 0,
+  "explicacion": "Además: curva de aprendizaje, consultas profundas costosas, overhead.",
+  "id": 184,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "graphql",
+  "diap": 12,
+  "pregunta": "¿Cuándo es preferible REST frente a GraphQL?",
+  "opciones": [
+   "Muchos datos anidados",
+   "Clientes con necesidades distintas",
+   "CRUD simple y caché HTTP importante",
+   "Redes lentas"
+  ],
+  "correcta": 2,
+  "explicacion": "REST: recursos simples, caché nativa, menor complejidad.",
+  "id": 185,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "graphql",
+  "diap": 10,
+  "pregunta": "¿Cómo evoluciona habitualmente una API GraphQL?",
+  "opciones": [
+   "Con /v1 y /v2",
+   "Con un endpoint nuevo",
+   "Duplicando el schema",
+   "Evolucionando el esquema, sin versionar"
+  ],
+  "correcta": 3,
+  "explicacion": "REST suele versionar en la URL; GraphQL evoluciona el schema.",
+  "id": 186,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "graphql",
+  "diap": 11,
+  "pregunta": "Para un autor y sus libros, REST usó 2 peticiones; GraphQL usó…",
+  "opciones": [
+   "1",
+   "2",
+   "3",
+   "Depende del resolver"
+  ],
+  "correcta": 0,
+  "explicacion": "Relaciones anidadas en una sola petición.",
+  "id": 187,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "graphql",
+  "diap": 4,
+  "pregunta": "¿Desde 2018 quién gobierna GraphQL?",
+  "opciones": [
+   "Meta",
+   "La GraphQL Foundation",
+   "Apollo",
+   "La CNCF"
+  ],
+  "correcta": 1,
+  "explicacion": "Facebook lo cedió para asegurar gobernanza neutral.",
+  "id": 188,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "mcp",
+  "diap": 2,
+  "pregunta": "Analogía con la que se presenta MCP:",
+  "opciones": [
+   "El TCP/IP de los agentes",
+   "El USB-C para la IA",
+   "El REST de los LLM",
+   "El Docker de los modelos"
+  ],
+  "correcta": 1,
+  "explicacion": "Una interfaz única universal para conectar asistentes con herramientas.",
+  "id": 189,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "mcp",
+  "diap": 3,
+  "pregunta": "Con 3 asistentes y 3 herramientas, ¿cuántas integraciones hay con MCP?",
+  "opciones": [
+   "9",
+   "3",
+   "1",
+   "6"
+  ],
+  "correcta": 3,
+  "explicacion": "Sin estándar son N×M = 9; con MCP, N+M = 6.",
+  "id": 190,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "mcp",
+  "diap": 4,
+  "pregunta": "Componente MCP que mantiene una relación 1:1 con un servidor específico:",
+  "opciones": [
+   "MCP Client",
+   "MCP Host",
+   "MCP Server",
+   "MCP Gateway"
+  ],
+  "correcta": 0,
+  "explicacion": "El Host (p. ej. Claude Desktop, VS Code) orquesta varios clientes.",
+  "id": 191,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "mcp",
+  "diap": 5,
+  "pregunta": "¿Qué estándar de mensajería usa MCP?",
+  "opciones": [
+   "gRPC",
+   "GraphQL",
+   "JSON-RPC 2.0",
+   "SOAP"
+  ],
+  "correcta": 2,
+  "explicacion": "Con transportes stdio (local) y Streamable HTTP (remoto).",
+  "id": 192,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "mcp",
+  "diap": 6,
+  "pregunta": "Primitiva MCP de datos contextuales de solo lectura (p. ej. el README de un repo):",
+  "opciones": [
+   "Tools",
+   "Resources",
+   "Prompts",
+   "Elicitation"
+  ],
+  "correcta": 1,
+  "explicacion": "Tools ejecutan acciones; Prompts son plantillas; Elicitation pide validación al usuario.",
+  "id": 193,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "mcp",
+  "diap": 9,
+  "pregunta": "Diferencia MCP vs A2A:",
+  "opciones": [
+   "MCP conecta agente-herramienta; A2A coordina agente-agente",
+   "Son lo mismo",
+   "A2A conecta herramientas; MCP coordina agentes",
+   "MCP es propietario; A2A es abierto"
+  ],
+  "correcta": 0,
+  "explicacion": "A2A: negociación, delegación y colaboración entre IAs.",
+  "id": 194,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "mcp",
+  "diap": 7,
+  "pregunta": "Cambio de la especificación 2026-07-28 de MCP:",
+  "opciones": [
+   "De JSON-RPC a gRPC",
+   "De stdio a WebSockets",
+   "De abierto a propietario",
+   "De conexión stateful a mensajería stateless"
+  ],
+  "correcta": 3,
+  "explicacion": "Metadatos en cada petición (_meta): escalamiento horizontal transparente.",
+  "id": 195,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "mcp",
+  "diap": 10,
+  "pregunta": "Riesgo de seguridad de MCP mencionado en los trade-offs:",
+  "opciones": [
+   "SQL injection",
+   "Tool poisoning y suplantación",
+   "XSS",
+   "Clickjacking"
+  ],
+  "correcta": 1,
+  "explicacion": "Además, ~120 ms de overhead por llamada.",
+  "id": 196,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "mcp",
+  "diap": 11,
+  "pregunta": "En la PoC, al cambiar de Llama 3.1 8B a Claude, ¿qué cambió?",
+  "opciones": [
+   "El servidor MCP",
+   "El protocolo",
+   "Solo el cliente del Host",
+   "El transporte"
+  ],
+  "correcta": 2,
+  "explicacion": "Portabilidad: independiente del modelo de IA subyacente.",
+  "id": 197,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "mcp",
+  "diap": 2,
+  "pregunta": "¿Quién gobierna hoy MCP?",
+  "opciones": [
+   "Agentic AI Foundation (Linux Foundation)",
+   "Anthropic en exclusiva",
+   "OpenAI",
+   "W3C"
+  ],
+  "correcta": 0,
+  "explicacion": "Creado por Anthropic y transferido como estándar abierto.",
+  "id": 198,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "microfrontends",
+  "diap": 3,
+  "pregunta": "Micro Frontends divide una aplicación en…",
+  "opciones": [
+   "Componentes React separados",
+   "Unidades funcionales independientes desplegables",
+   "Capas técnicas",
+   "Páginas estáticas"
+  ],
+  "correcta": 1,
+  "explicacion": "No son simplemente componentes React separados.",
+  "id": 199,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "microfrontends",
+  "diap": 5,
+  "pregunta": "Pieza que orquesta la experiencia final, el enrutamiento y los layouts globales:",
+  "opciones": [
+   "Remote",
+   "Event bus",
+   "Shared dependencies",
+   "Shell / Host"
+  ],
+  "correcta": 3,
+  "explicacion": "Los remotes implementan los dominios funcionales.",
+  "id": 200,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "microfrontends",
+  "diap": 6,
+  "pregunta": "En integración dinámica (runtime), el Shell…",
+  "opciones": [
+   "Descarga los remotes en tiempo de ejecución",
+   "Compila los remotes en build-time",
+   "Copia el código fuente",
+   "Usa iframes obligatoriamente"
+  ],
+  "correcta": 0,
+  "explicacion": "En la PoC con @module-federation/vite.",
+  "id": 201,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "microfrontends",
+  "diap": 7,
+  "pregunta": "¿Cómo comparten información los MFE sin dependencia directa en la PoC?",
+  "opciones": [
+   "Imports cruzados",
+   "Una BD compartida",
+   "Un event bus",
+   "Variables globales"
+  ],
+  "correcta": 2,
+  "explicacion": "Eventos como MOTOR_TASK_SELECTED y EEG_WINDOW_READY.",
+  "id": 202,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "microfrontends",
+  "diap": 8,
+  "pregunta": "Frase clave del mazo sobre la complejidad en Micro Frontends:",
+  "opciones": [
+   "La elimina",
+   "No la elimina, la redistribuye",
+   "La duplica",
+   "La traslada al backend"
+  ],
+  "correcta": 1,
+  "explicacion": "Gana autonomía y despliegue independiente; cuesta integración y gobernanza.",
+  "id": 203,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "microfrontends",
+  "diap": 10,
+  "pregunta": "¿Quién introdujo públicamente el término 'micro frontends' (Technology Radar, 2016)?",
+  "opciones": [
+   "ThoughtWorks",
+   "Zalando",
+   "Single-spa",
+   "Spotify"
+  ],
+  "correcta": 0,
+  "explicacion": "Cam Jackson dio la definición moderna en 2019.",
+  "id": 204,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "microfrontends",
+  "diap": 10,
+  "pregunta": "Creador de Module Federation:",
+  "opciones": [
+   "Cam Jackson",
+   "Luca Mezzalira",
+   "Joel Denning",
+   "Zackary Jackson"
+  ],
+  "correcta": 3,
+  "explicacion": "Facilitó compartir módulos entre builds independientes en runtime.",
+  "id": 205,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "microfrontends",
+  "diap": 5,
+  "pregunta": "En la anatomía de MFE, la definición estricta de props, tipos y eventos son los…",
+  "opciones": [
+   "Remotes",
+   "Contracts",
+   "Layouts",
+   "Shared dependencies"
+  ],
+  "correcta": 1,
+  "explicacion": "Shared dependencies = librerías comunes compartidas en runtime.",
+  "id": 206,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "microfrontends",
+  "diap": 19,
+  "pregunta": "Prueba de tolerancia a fallos en la PoC:",
+  "opciones": [
+   "El fallo de un remote no tumba toda la app",
+   "El Shell se reinicia solo",
+   "Todos los MFE fallan juntos",
+   "Se recompila el bundle"
+  ],
+  "correcta": 0,
+  "explicacion": "Aislamiento de fallos: un remote caído ≠ caída total.",
+  "id": 207,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "microfrontends",
+  "diap": 4,
+  "pregunta": "Característica del frontend monolítico frente a MFE:",
+  "opciones": [
+   "Despliegues separados",
+   "Límites funcionales definidos",
+   "Un único ciclo de despliegue",
+   "Aplicaciones independientes"
+  ],
+  "correcta": 2,
+  "explicacion": "El monolito: un proyecto, alto acoplamiento potencial, un despliegue.",
+  "id": 208,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "monolitos-modulares",
+  "diap": 3,
+  "pregunta": "Diferencia clave entre monolito tradicional y modular:",
+  "opciones": [
+   "El modular tiene varias unidades de despliegue",
+   "El modular se organiza por áreas de negocio",
+   "El tradicional usa DDD",
+   "El modular no tiene BD"
+  ],
+  "correcta": 1,
+  "explicacion": "El tradicional se organiza por capas técnicas.",
+  "id": 209,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "monolitos-modulares",
+  "diap": 5,
+  "pregunta": "¿Cuántas unidades de despliegue tiene un monolito modular?",
+  "opciones": [
+   "Una",
+   "Una por módulo",
+   "Una por dominio y subdominio",
+   "Depende del equipo"
+  ],
+  "correcta": 0,
+  "explicacion": "Despliegue único, partición por dominios, módulos autocontenidos, límites claros.",
+  "id": 210,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "monolitos-modulares",
+  "diap": 7,
+  "pregunta": "Riesgo del patrón de interacción peer-to-peer entre módulos:",
+  "opciones": [
+   "Lógica concentrada",
+   "Un punto único de falla",
+   "Erosión de límites por acoplamiento",
+   "Latencia de red"
+  ],
+  "correcta": 2,
+  "explicacion": "Con mediador, el riesgo es que todos dependan del mediador.",
+  "id": 211,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "monolitos-modulares",
+  "diap": 7,
+  "pregunta": "Riesgo del patrón mediador entre módulos:",
+  "opciones": [
+   "Erosión de límites",
+   "Duplicación de datos",
+   "Despliegues separados",
+   "Lógica concentrada en el mediador"
+  ],
+  "correcta": 3,
+  "explicacion": "Todos terminan dependiendo del mediador.",
+  "id": 212,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "monolitos-modulares",
+  "diap": 8,
+  "pregunta": "Topología de datos con mayor independencia y mayor complejidad:",
+  "opciones": [
+   "Datos por módulo",
+   "Base compartida",
+   "Caché global",
+   "Un solo esquema"
+  ],
+  "correcta": 0,
+  "explicacion": "La base compartida es la opción frecuente y simple.",
+  "id": 213,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "monolitos-modulares",
+  "diap": 9,
+  "pregunta": "Trade-off del monolito modular:",
+  "opciones": [
+   "Escala cada módulo por separado",
+   "No permite escalar módulos de forma independiente",
+   "Alta tolerancia a fallos",
+   "Costo de infra alto"
+  ],
+  "correcta": 1,
+  "explicacion": "Una falla grave puede afectar toda la aplicación.",
+  "id": 214,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "monolitos-modulares",
+  "diap": 10,
+  "pregunta": "¿Cuándo NO usar un monolito modular?",
+  "opciones": [
+   "Tiempo y presupuesto limitados",
+   "Equipos de dominio",
+   "Dirección arquitectónica incierta",
+   "Alta escalabilidad o elasticidad"
+  ],
+  "correcta": 3,
+  "explicacion": "Tampoco con alto nivel de tolerancia a fallos.",
+  "id": 215,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "monolitos-modulares",
+  "diap": 2,
+  "pregunta": "¿Quién escribió en 1972 sobre los criterios para descomponer sistemas en módulos?",
+  "opciones": [
+   "Eric Evans",
+   "David Parnas",
+   "Simon Brown",
+   "Martin Fowler"
+  ],
+  "correcta": 1,
+  "explicacion": "On the Criteria To Be Used in Decomposing Systems into Modules (CACM).",
+  "id": 216,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "monolitos-modulares",
+  "diap": 9,
+  "pregunta": "Según el mazo, el monolito modular puede servir como…",
+  "opciones": [
+   "Reemplazo definitivo de microservicios",
+   "Estilo solo para startups",
+   "Puente hacia microservicios",
+   "Alternativa a DDD"
+  ],
+  "correcta": 2,
+  "explicacion": "Evolución: puente hacia microservicios.",
+  "id": 217,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "monolitos-modulares",
+  "diap": 11,
+  "pregunta": "En el caso práctico 'Flujo Tarjetas', ¿cómo se comunican cards y card-fulfillment?",
+  "opciones": [
+   "Eventos de dominio",
+   "BD compartida",
+   "Llamadas HTTP",
+   "Archivos"
+  ],
+  "correcta": 0,
+  "explicacion": "PhysicalCardRequested y ActivationCodeGenerated.",
+  "id": 218,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "open-telemetry",
+  "diap": 2,
+  "pregunta": "Las tres señales de OpenTelemetry son…",
+  "opciones": [
+   "Alerts, dashboards, SLOs",
+   "Traces, metrics, logs",
+   "CPU, memoria, red",
+   "Spans, samples, sinks"
+  ],
+  "correcta": 1,
+  "explicacion": "Traces: recorrido; metrics: mediciones; logs: eventos.",
+  "id": 219,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "open-telemetry",
+  "diap": 2,
+  "pregunta": "¿OpenTelemetry es un backend de observabilidad?",
+  "opciones": [
+   "Sí, reemplaza a Jaeger",
+   "Sí, almacena y visualiza",
+   "No: recopila, procesa y exporta telemetría",
+   "Solo para métricas"
+  ],
+  "correcta": 2,
+  "explicacion": "Envía datos a distintos backends (Prometheus, Jaeger, Elastic…).",
+  "id": 220,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "open-telemetry",
+  "diap": 3,
+  "pregunta": "OpenTelemetry nació en 2019 de la fusión de…",
+  "opciones": [
+   "OpenTracing y OpenCensus",
+   "Jaeger y Zipkin",
+   "Prometheus y Grafana",
+   "Elastic y Kibana"
+  ],
+  "correcta": 0,
+  "explicacion": "Bajo la CNCF.",
+  "id": 221,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "open-telemetry",
+  "diap": 5,
+  "pregunta": "Operación individual dentro de un trace, con duración y atributos:",
+  "opciones": [
+   "Context",
+   "Sample",
+   "Metric",
+   "Span"
+  ],
+  "correcta": 3,
+  "explicacion": "Un trace es el recorrido completo; un span, una operación.",
+  "id": 222,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "open-telemetry",
+  "diap": 5,
+  "pregunta": "Concepto que controla cuánto dato de telemetría se recopila o conserva:",
+  "opciones": [
+   "Instrumentación",
+   "Sampling",
+   "Contexto",
+   "Exporter"
+  ],
+  "correcta": 1,
+  "explicacion": "Menos sampling = más información y mayor costo.",
+  "id": 223,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "open-telemetry",
+  "diap": 7,
+  "pregunta": "Componente de OTel que recibe, procesa, filtra y exporta telemetría:",
+  "opciones": [
+   "API",
+   "SDK",
+   "Collector",
+   "Backend"
+  ],
+  "correcta": 2,
+  "explicacion": "Aplicación → API/SDK → Collector → Backend.",
+  "id": 224,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "open-telemetry",
+  "diap": 8,
+  "pregunta": "Beneficio de OTel frente a vendor lock-in:",
+  "opciones": [
+   "Instrumentas una vez y cambias de backend",
+   "Incluye su propio backend",
+   "Elimina la necesidad de logs",
+   "Solo funciona con un proveedor"
+  ],
+  "correcta": 0,
+  "explicacion": "Estándar neutral.",
+  "id": 225,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "open-telemetry",
+  "diap": 14,
+  "pregunta": "La pregunta '¿por qué está ocurriendo este comportamiento?' corresponde a…",
+  "opciones": [
+   "Monitoring",
+   "Alerting",
+   "Logging",
+   "Observability"
+  ],
+  "correcta": 3,
+  "explicacion": "Monitoring: ¿funciona dentro de lo esperado?",
+  "id": 226,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "open-telemetry",
+  "diap": 13,
+  "pregunta": "Trade-off de 'más instrumentación' en OTel:",
+  "opciones": [
+   "Menos visibilidad",
+   "Más overhead",
+   "Menos almacenamiento",
+   "Menos infraestructura"
+  ],
+  "correcta": 1,
+  "explicacion": "Mayor visibilidad a cambio de más overhead.",
+  "id": 227,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "open-telemetry",
+  "diap": 6,
+  "pregunta": "'¿Qué pasó con esta solicitud?' se responde principalmente con…",
+  "opciones": [
+   "Traces",
+   "Metrics",
+   "Logs",
+   "Health checks"
+  ],
+  "correcta": 0,
+  "explicacion": "Permiten seguir el recorrido y localizar latencias.",
+  "id": 228,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "platform-architecture",
+  "diap": 2,
+  "pregunta": "Beneficio de Platform Architecture para quien crea un servicio:",
+  "opciones": [
+   "Escribe su propia seguridad",
+   "Elige su stack libremente",
+   "Solo escribe lógica de negocio",
+   "No necesita despliegue"
+  ],
+  "correcta": 2,
+  "explicacion": "Menos carga cognitiva: lo transversal vive en la plataforma.",
+  "id": 229,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "platform-architecture",
+  "diap": 3,
+  "pregunta": "Patrón de Chris Richardson: librería con lo transversal (logs, métricas, errores):",
+  "opciones": [
+   "Microservice Chassis",
+   "Sidecar",
+   "Service mesh",
+   "Strangler fig"
+  ],
+  "correcta": 0,
+  "explicacion": "En la PoC, el chasis en Node.js/Express.",
+  "id": 230,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "platform-architecture",
+  "diap": 3,
+  "pregunta": "Libro de Skelton y Pais: la plataforma reduce la carga cognitiva de los equipos.",
+  "opciones": [
+   "Accelerate",
+   "Release It!",
+   "Building Microservices",
+   "Team Topologies"
+  ],
+  "correcta": 3,
+  "explicacion": "Team Topologies, 2019.",
+  "id": 231,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "platform-architecture",
+  "diap": 5,
+  "pregunta": "¿Cuál NO es una de las 4 propiedades de Platform Architecture?",
+  "opciones": [
+   "Simplicidad",
+   "Elasticidad",
+   "Mantenibilidad",
+   "Evolutividad"
+  ],
+  "correcta": 1,
+  "explicacion": "Son simplicidad, resiliencia, mantenibilidad y evolutividad.",
+  "id": 232,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "platform-architecture",
+  "diap": 12,
+  "pregunta": "Trade-off del API Gateway único (ADR 0001):",
+  "opciones": [
+   "Seguridad distinta por servicio",
+   "Punto único de falla y un salto extra",
+   "Más código en cada servicio",
+   "Sin rate limiting"
+  ],
+  "correcta": 1,
+  "explicacion": "Mitigación: réplicas y balanceador.",
+  "id": 233,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "platform-architecture",
+  "diap": 13,
+  "pregunta": "Trade-off del chasis compartido (ADR 0002):",
+  "opciones": [
+   "Un cambio incompatible afecta a todos",
+   "Cada servicio tarda días en crearse",
+   "No hay métricas",
+   "Mayor libertad de stack"
+  ],
+  "correcta": 0,
+  "explicacion": "Mitigación: versionado semántico y CI.",
+  "id": 234,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "platform-architecture",
+  "diap": 2,
+  "pregunta": "En la PoC, los timeouts del gateway bajaron la espera con users caído de…",
+  "opciones": [
+   "5 s a 1 s",
+   "30 s a 10 s",
+   "75 s a ~4 s",
+   "120 s a 60 s"
+  ],
+  "correcta": 2,
+  "explicacion": "504 en ~4 s en lugar de esperar 75 s.",
+  "id": 235,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "platform-architecture",
+  "diap": 17,
+  "pregunta": "Regla práctica: una función entra a la plataforma cuando…",
+  "opciones": [
+   "Es nueva y experimental",
+   "Varía mucho entre servicios",
+   "La pide un solo equipo",
+   "Su reutilización es alta y su variabilidad baja"
+  ],
+  "correcta": 3,
+  "explicacion": "No conviene con 1–2 servicios o producto en exploración.",
+  "id": 236,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "platform-architecture",
+  "diap": 19,
+  "pregunta": "Conclusión: Platform Architecture cambia ___ por ___.",
+  "opciones": [
+   "Flexibilidad por consistencia",
+   "Consistencia por flexibilidad",
+   "Costo por velocidad",
+   "Seguridad por rendimiento"
+  ],
+  "correcta": 0,
+  "explicacion": "Separar plataforma de aplicaciones.",
+  "id": 237,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "platform-architecture",
+  "diap": 7,
+  "pregunta": "Portal interno de desarrolladores liberado por Spotify en 2020:",
+  "opciones": [
+   "Zuul",
+   "Backstage",
+   "Kong",
+   "Envoy"
+  ],
+  "correcta": 1,
+  "explicacion": "Zuul es el gateway de Netflix; Kong, el gateway de la PoC.",
+  "id": 238,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "policy-as-code",
+  "diap": 2,
+  "pregunta": "Policy as Code expresa una regla en un formato que…",
+  "opciones": [
+   "Solo un humano interpreta",
+   "Un motor puede evaluar y convertir en decisión",
+   "Se guarda en un PDF",
+   "Reemplaza al sistema que aplica"
+  ],
+  "correcta": 1,
+  "explicacion": "La regla se vuelve una condición evaluable.",
+  "id": 239,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "policy-as-code",
+  "diap": 7,
+  "pregunta": "En Policy as Code, el componente que analiza la entrada y responde es el…",
+  "opciones": [
+   "PEP",
+   "Policy gate",
+   "PDP",
+   "Pipeline"
+  ],
+  "correcta": 2,
+  "explicacion": "PDP = motor de decisión; PEP = punto de aplicación que permite o bloquea.",
+  "id": 240,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "policy-as-code",
+  "diap": 3,
+  "pregunta": "Frase clave sobre los roles en Policy as Code:",
+  "opciones": [
+   "El motor decide; el sistema ejecuta la decisión",
+   "El motor decide y ejecuta",
+   "El sistema decide; el motor registra",
+   "El responsable ejecuta cada caso"
+  ],
+  "correcta": 0,
+  "explicacion": "API, Kubernetes, pipeline o aplicación aplican el resultado.",
+  "id": 241,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "policy-as-code",
+  "diap": 5,
+  "pregunta": "¿En qué lenguaje se escriben las reglas de OPA?",
+  "opciones": [
+   "HCL",
+   "CEL",
+   "YAML",
+   "Rego"
+  ],
+  "correcta": 3,
+  "explicacion": "Kyverno usa YAML/CEL; Sentinel es de HashiCorp.",
+  "id": 242,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "policy-as-code",
+  "diap": 5,
+  "pregunta": "Las tres decisiones que devuelve OPA en la PoC:",
+  "opciones": [
+   "ALLOW, WARNING, DENY",
+   "PASS, FAIL, SKIP",
+   "OK, RETRY, ABORT",
+   "GRANT, AUDIT, REVOKE"
+  ],
+  "correcta": 0,
+  "explicacion": "Permitir, advertir, bloquear.",
+  "id": 243,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "policy-as-code",
+  "diap": 9,
+  "pregunta": "Motor de políticas del ecosistema HashiCorp (Terraform, Vault):",
+  "opciones": [
+   "Kyverno",
+   "Cedar",
+   "Sentinel",
+   "Gatekeeper"
+  ],
+  "correcta": 2,
+  "explicacion": "Cedar y AWS Verified Permissions: autorización de aplicaciones.",
+  "id": 244,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "policy-as-code",
+  "diap": 7,
+  "pregunta": "'Shift left' en Policy as Code significa…",
+  "opciones": [
+   "Revisar seguridad antes del despliegue",
+   "Mover reglas al cliente",
+   "Aplicar políticas en producción",
+   "Delegar a otro equipo"
+  ],
+  "correcta": 0,
+  "explicacion": "Policy gate = control automático dentro del pipeline.",
+  "id": 245,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "policy-as-code",
+  "diap": 15,
+  "pregunta": "En la PoC, ¿qué pasa con SSH 22 abierto a 0.0.0.0/0?",
+  "opciones": [
+   "WARNING",
+   "Se ignora",
+   "Se corrige solo",
+   "DENY: detiene el workflow"
+  ],
+  "correcta": 3,
+  "explicacion": "WARNING (p. ej. nombre sin prefijo) queda visible pero no falla por sí solo.",
+  "id": 246,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "policy-as-code",
+  "diap": 10,
+  "pregunta": "Desventaja de Policy as Code según el material:",
+  "opciones": [
+   "Decisiones inconsistentes",
+   "Falsos positivos y exceso de alertas",
+   "Sin evidencia para auditoría",
+   "Cambios no trazables"
+  ],
+  "correcta": 1,
+  "explicacion": "También: curva de Rego, dependencia del formato de entrada, excepciones eternas.",
+  "id": 247,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "policy-as-code",
+  "diap": 4,
+  "pregunta": "Año en que OPA alcanzó el estado de proyecto graduado en la CNCF:",
+  "opciones": [
+   "2016",
+   "2018",
+   "2021",
+   "2024"
+  ],
+  "correcta": 2,
+  "explicacion": "Comienza en 2016, entra a CNCF en 2018, graduado en 2021.",
+  "id": 248,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "rag-and-vector-databases",
+  "diap": 4,
+  "pregunta": "¿Qué significa RAG?",
+  "opciones": [
+   "Retrieval-Augmented Generation",
+   "Random Access Graph",
+   "Reasoning And Grounding",
+   "Ranked Answer Generation"
+  ],
+  "correcta": 0,
+  "explicacion": "Retrieval busca, Augmented junta con la pregunta, Generation responde.",
+  "id": 249,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "rag-and-vector-databases",
+  "diap": 3,
+  "pregunta": "¿Qué problema resuelve RAG en un bot institucional?",
+  "opciones": [
+   "Reducir el tamaño del modelo",
+   "Usar datos privados y vigentes, evitando respuestas falsas",
+   "Eliminar el prompt",
+   "Entrenar el modelo desde cero"
+  ],
+  "correcta": 1,
+  "explicacion": "Respuestas acertadas con información interna y actualizada.",
+  "id": 250,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "rag-and-vector-databases",
+  "diap": 7,
+  "pregunta": "En la Fase 1 (indexación), ¿qué paso parte el texto en piezas pequeñas?",
+  "opciones": [
+   "Embedding",
+   "Retrieval",
+   "Chunking",
+   "Reranking"
+  ],
+  "correcta": 2,
+  "explicacion": "Documents → Chunking → Embedding → Vector Database.",
+  "id": 251,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "rag-and-vector-databases",
+  "diap": 7,
+  "pregunta": "En la Fase 2, la pregunta del usuario se convierte en vector…",
+  "opciones": [
+   "Con un modelo distinto al de los documentos",
+   "Solo si es larga",
+   "No se convierte",
+   "En el mismo espacio vectorial de los chunks"
+  ],
+  "correcta": 3,
+  "explicacion": "Así se pueden comparar por similitud.",
+  "id": 252,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "rag-and-vector-databases",
+  "diap": 13,
+  "pregunta": "¿Cuál NO es una medida de distancia entre vectores mencionada?",
+  "opciones": [
+   "Similitud coseno",
+   "Distancia de Levenshtein",
+   "Producto punto",
+   "Euclidiana"
+  ],
+  "correcta": 1,
+  "explicacion": "Levenshtein es distancia de edición entre cadenas, no entre vectores.",
+  "id": 253,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "rag-and-vector-databases",
+  "diap": 12,
+  "pregunta": "El resultado del retrieval en la Vector DB son los…",
+  "opciones": [
+   "Top K chunks",
+   "Pesos del modelo",
+   "Tokens de salida",
+   "Prompts del sistema"
+  ],
+  "correcta": 0,
+  "explicacion": "Los K fragmentos más similares a la pregunta.",
+  "id": 254,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "rag-and-vector-databases",
+  "diap": 15,
+  "pregunta": "En la etapa Augmentation, el prompt al LLM combina…",
+  "opciones": [
+   "Solo la pregunta",
+   "Solo los documentos",
+   "Top K chunks + instrucciones + pregunta",
+   "Los embeddings crudos"
+  ],
+  "correcta": 2,
+  "explicacion": "El LLM genera la respuesta grounded en ese contexto.",
+  "id": 255,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "rag-and-vector-databases",
+  "diap": 5,
+  "pregunta": "Paper de 2020 (Patrick Lewis) que dio origen al término RAG:",
+  "opciones": [
+   "Attention Is All You Need",
+   "Textbooks Are All You Need",
+   "Millions of Tiny Databases",
+   "RAG for Knowledge-Intensive NLP Tasks"
+  ],
+  "correcta": 3,
+  "explicacion": "FAISS (Facebook, 2017) es la búsqueda de similitud eficiente previa.",
+  "id": 256,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "rag-and-vector-databases",
+  "diap": 10,
+  "pregunta": "¿Cuál es un criterio para elegir el modelo de embedding según el material?",
+  "opciones": [
+   "Idioma del texto",
+   "Color de la interfaz",
+   "Número de usuarios",
+   "Versión de Python"
+  ],
+  "correcta": 0,
+  "explicacion": "También largo del texto, modalidad del dato, infraestructura y costos.",
+  "id": 257,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "rag-and-vector-databases",
+  "diap": 17,
+  "pregunta": "Trade-off: subir el Top-K da mayor recall pero…",
+  "opciones": [
+   "Elimina el ruido",
+   "Más ruido y contexto en el prompt",
+   "Menos contexto",
+   "Sin efecto"
+  ],
+  "correcta": 1,
+  "explicacion": "Top-K bajo da menos ruido pero puede perder información relevante.",
+  "id": 258,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "slm",
+  "diap": 2,
+  "pregunta": "Según el material, un SLM tiene menos de…",
+  "opciones": [
+   "1 mil millones de parámetros",
+   "100 millones de parámetros",
+   "10 mil millones de parámetros",
+   "100 mil millones de parámetros"
+  ],
+  "correcta": 2,
+  "explicacion": "Optimizado para hardware restringido o local.",
+  "id": 259,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "slm",
+  "diap": 2,
+  "pregunta": "Técnica que reduce la precisión de FP16 a INT8/INT4 (GGUF, GPTQ, AWQ):",
+  "opciones": [
+   "LoRA",
+   "Destilación",
+   "Curaduría sintética",
+   "Cuantización post-entrenamiento"
+  ],
+  "correcta": 3,
+  "explicacion": "Reduce la huella en VRAM un 60–70 %.",
+  "id": 260,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "slm",
+  "diap": 2,
+  "pregunta": "Técnica en que un LLM 'profesor' entrena a un SLM 'estudiante':",
+  "opciones": [
+   "Destilación de conocimiento",
+   "LoRA",
+   "Cuantización",
+   "RAG"
+  ],
+  "correcta": 0,
+  "explicacion": "Conserva rendimiento con menor tamaño.",
+  "id": 261,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "slm",
+  "diap": 2,
+  "pregunta": "LoRA permite fine-tuning en GPUs de consumo porque…",
+  "opciones": [
+   "Elimina capas del modelo",
+   "Congela el modelo base y entrena matrices pequeñas",
+   "Cuantiza a INT4",
+   "Usa datos sintéticos"
+  ],
+  "correcta": 1,
+  "explicacion": "Low-Rank Adaptation (Hu et al., 2021).",
+  "id": 262,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "slm",
+  "diap": 3,
+  "pregunta": "Modelo de 1.3B que mostró el valor de datos sintéticos curados (2023):",
+  "opciones": [
+   "LLaMA",
+   "Gemma",
+   "Phi-1",
+   "Mistral"
+  ],
+  "correcta": 2,
+  "explicacion": "'Textbooks Are All You Need'.",
+  "id": 263,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "slm",
+  "diap": 6,
+  "pregunta": "Trade-off de disponibilidad de un SLM local:",
+  "opciones": [
+   "Depende de APIs externas",
+   "Sin SLA externo y riesgo de Out of Memory local",
+   "Latencia de red alta",
+   "Costo por token"
+  ],
+  "correcta": 1,
+  "explicacion": "Ganancia: funciona 100% offline.",
+  "id": 264,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "slm",
+  "diap": 6,
+  "pregunta": "Trade-off de escalabilidad de un SLM local:",
+  "opciones": [
+   "No escala elásticamente ante picos (hardware cap)",
+   "Costo por token impredecible",
+   "Requiere internet",
+   "SLA del proveedor"
+  ],
+  "correcta": 0,
+  "explicacion": "Ganancia: costos fijos e infraestructura predecible.",
+  "id": 265,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "slm",
+  "diap": 6,
+  "pregunta": "Limitación de exactitud (accuracy) de un SLM que suele requerir…",
+  "opciones": [
+   "Más GPUs",
+   "Cuantización",
+   "Un API Gateway",
+   "Integración con RAG"
+  ],
+  "correcta": 3,
+  "explicacion": "Memoria paramétrica limitada.",
+  "id": 266,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "slm",
+  "diap": 4,
+  "pregunta": "Herramienta de Gerganov para inferencia optimizada en C++ (CPU/GPU):",
+  "opciones": [
+   "vLLM",
+   "llama.cpp",
+   "Ollama",
+   "Hugging Face"
+  ],
+  "correcta": 1,
+  "explicacion": "Ollama/vLLM: despliegue local y orquestación.",
+  "id": 267,
+  "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "slm",
+  "diap": 7,
+  "pregunta": "Caso real: SLM on-device de ~3B parámetros para tareas 100% locales:",
+  "opciones": [
+   "SoftBank",
+   "Bayer",
+   "Apple Intelligence",
+   "Infosys"
+  ],
+  "correcta": 2,
+  "explicacion": "SoftBank: manuales en iPhones; Bayer: E.L.Y. con Phi.",
+  "id": 268,
+  "modulo": "4-tendencias-de-arquitectura"
  }
 ];

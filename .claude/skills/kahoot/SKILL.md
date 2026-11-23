@@ -21,7 +21,7 @@ Ejemplos: `/kahoot` · `/kahoot 30 20` · `/kahoot 15 30 disponibilidad segurida
 2. Arma la URL con los parámetros que vengan (todos opcionales, la app recuerda la última configuración):
    - `n` = número de preguntas (el primer número; por defecto 30)
    - `t` = segundos por pregunta (el segundo número; 5–240, por defecto 20)
-   - `temas` = nombres de mazo exactos separados por coma (`4-disponibilidad,5-seguridad`). Traduce lo que diga el usuario ("disponibilidad", "módulo 2", "C4" → `3-diagramacion`). Con `debiles`, usa los mazos 🟥/🟨 de `progreso/progreso.md`.
+   - `temas` = nombres de mazo exactos separados por coma (`4-disponibilidad,5-seguridad`). Traduce lo que diga el usuario ("disponibilidad", "módulo 2", "C4" → `3-diagramacion`; "tendencias" o "módulo 4" → todos los mazos de `material/4-tendencias-de-arquitectura/`, que no llevan número: `actor-model,async-api,cell-based-architecture,…`). Con `debiles`, usa los mazos 🟥/🟨 de `progreso/progreso.md`.
 3. Ábrela: `xdg-open "file://$PWD/kahoot/index.html?n=30&t=20&temas=..."` (en segundo plano; no esperes a que se cierre).
 4. Dile al usuario en 2–3 líneas: qué se abrió, que puede cambiar preguntas, segundos y temas en la pantalla inicial, y que al final use **"Copiar resultado para Claude"** y lo pegue aquí para registrar su progreso.
 Si el banco tiene pocas preguntas de los temas pedidos (menos que `n`), avísale y ofrece `/kahoot generar`.
