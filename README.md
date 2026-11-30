@@ -4,7 +4,7 @@ Agente de estudio para la materia **Arquitectura de Software** (Especialización
 
 Convierte las diapositivas del curso a un formato que Claude puede leer (texto + imágenes + transcripción de diagramas y tablas) y define un tutor con comandos para practicar. También sirve como **fuente de contenido** para otros repos (p. ej. el del proyecto final), que leen `material/` y `salidas/guias/`.
 
-> Repositorio privado: contiene material del curso. No hacerlo público.
+> **Aviso:** este repositorio es público temporalmente para compartirlo con los compañeros del curso. Contiene material del curso (texto e imágenes de las diapositivas del profesor), así que **se volverá privado al finalizar el curso**. Si te sirve, haz tu propia copia antes de esa fecha.
 
 ## Uso
 
