@@ -20,7 +20,7 @@ swa/
     ├── scripts/convertir.py    ← PDF → Markdown + imágenes
     ├── transcripciones/        ← descripciones de diagramas/tablas (hechas por IA, editables)
     ├── material/               ← GENERADO: no editar a mano
-    ├── progreso/               ← progreso.md (estudio) y proyecto.md (proyecto final)
+    ├── progreso/               ← progreso.plantilla.md (versionada); progreso.md es local y no se publica
     ├── salidas/                ← parciales y CSV de Anki
     ├── kahoot/                 ← quiz en el navegador (index.html) + banco.json de preguntas
     └── .claude/skills/         ← /parcial /kahoot /flashcards /asistente-de-arquitectura /actualizar-material
@@ -117,4 +117,4 @@ Requiere Python 3 y `poppler-utils` (`pdftotext`, `pdftoppm`, `pdfimages`, `pdfi
 
 ## Respaldo
 
-Lo valioso y difícil de regenerar es `transcripciones/` y `progreso/`. Si haces respaldo o git, incluye esas carpetas; `material/` se puede regenerar.
+Lo valioso y difícil de regenerar es `transcripciones/` (en git) y tu `progreso/progreso.md` (fuera de git: respáldalo aparte); `material/` se puede regenerar. La bitácora del proyecto está en `../course-project/proyecto.md`.

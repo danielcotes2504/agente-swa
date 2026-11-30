@@ -46,7 +46,7 @@ agente-swa/
 ├── material/               generado: texto por diapositiva + imágenes
 ├── transcripciones/        descripción de diagramas y tablas (editable)
 ├── kahoot/                 app del quiz + banco de preguntas
-├── progreso/               progreso de estudio y bitácora del proyecto
+├── progreso/               plantilla del progreso (copia progreso.plantilla.md a progreso.md; no se versiona)
 ├── salidas/                parciales y CSV de Anki exportados
 ├── scripts/                convertir.py y kahoot_banco.py
 └── .claude/skills/         los comandos

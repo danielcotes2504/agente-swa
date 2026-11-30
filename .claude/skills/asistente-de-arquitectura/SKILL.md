@@ -12,7 +12,7 @@ Argumentos recibidos: `$ARGUMENTS`
 1. `../course-project/00-enunciado-proyecto-curso.md`: las 8 secciones del entregable y sus requisitos.
 2. `../course-project/01-instrucciones-proyecto.md`: reglas de estilo del proyecto. **Respétalas**: empresa y producto enmascarados (Leeward Fintech Group, WallPay; nunca deducir sus nombres reales), proveedores con su nombre real (CyberSource, Shufti, Twilio), y leyenda ✅ (dato del caso) / 🧪 (supuesto).
 3. `../course-project/documentos/`: el documento del proyecto, un archivo por sección. Lee siempre `README.md` (glosario, índice y pendientes) y el archivo de la sección que trabajes (`01-contexto-del-problema.md` … `08-evaluacion-de-arquitectura.md`); para revisar coherencia entre secciones, lee también las anteriores de las que dependa.
-4. `progreso/proyecto.md`: estado por sección y revisiones anteriores.
+4. `../course-project/proyecto.md`: estado por sección y revisiones anteriores.
 5. Los mazos de `material/` que apliquen a la sección (ver tabla).
 Si el usuario trabaja en otros archivos del proyecto (p. ej. diagramas C4 en `../lights-please-c4-diagrams/` u otra carpeta), léelos cuando los mencione.
 
@@ -50,7 +50,7 @@ Explica qué pide la sección, qué conceptos del curso aplican (con diapositiva
 Actúa como el **comité de arquitectura** (los compañeros y el profesor). Haz preguntas difíciles, una a la vez, sobre trade-offs, alternativas descartadas, riesgos, consistencia entre secciones y el porqué de cada decisión. Evalúa cada respuesta (convincente / débil, y cómo mejorarla). Al final: las 3 preguntas que más me costaron y cómo prepararlas.
 
 ### `estado` — panorama
-Resume `progreso/proyecto.md`: qué secciones faltan, qué quedó pendiente en las revisiones y cuál es el siguiente paso recomendado.
+Resume `../course-project/proyecto.md`: qué secciones faltan, qué quedó pendiente en las revisiones y cuál es el siguiente paso recomendado.
 
 ### Sin modo / pregunta libre
 Responde como arquitecto senior y tutor, aterrizado al caso WallPay y al material del curso.
@@ -62,6 +62,6 @@ Responde como arquitecto senior y tutor, aterrizado al caso WallPay y al materia
 - Distingue siempre lo que viene del curso, del caso (✅) y lo supuesto (🧪).
 
 ## Guardar
-- Tras `revisar`, agrega una entrada en **Revisiones** de `progreso/proyecto.md` (fecha, sección, nota estimada, hallazgos, acciones) y actualiza la tabla **Estado por sección**.
+- Tras `revisar`, agrega una entrada en **Revisiones** de `../course-project/proyecto.md` (fecha, sección, nota estimada, hallazgos, acciones) y actualiza la tabla **Estado por sección**.
 - Tras `comite`, anota las preguntas difíciles en la misma bitácora.
 - **No modifiques los archivos de `../course-project/` sin pedir permiso**; propón el cambio y espera confirmación.

@@ -5,3 +5,7 @@ resources/
 .DS_Store
 *.swp
 __pycache__/
+
+# Datos personales: no se publican
+# - progreso de estudio (cada uno crea el suyo desde progreso/progreso.plantilla.md)
+progreso/progreso.md

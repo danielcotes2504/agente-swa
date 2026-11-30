@@ -34,8 +34,8 @@ Módulos actuales:
 2. **1 hora de preguntas de caso estilo certificación AWS:** un caso con ejemplos de uso y 4–5 opciones; hay que escoger la opción **más adecuada** (puede haber varias válidas). Se practica con `/parcial … caso`.
 
 ## Progreso
-- `progreso/progreso.md` — mi estado por tema (dominio, errores frecuentes, historial de sesiones). **Léelo al empezar** cualquier modo de estudio y **actualízalo al terminar** (agrega una fila al historial, ajusta el dominio y anota los errores concretos).
-- `progreso/proyecto.md` — bitácora del proyecto final (lo usa `/asistente-de-arquitectura`).
+- `progreso/progreso.md` — mi estado por tema (dominio, errores frecuentes, historial de sesiones). **No se versiona** (está en `.gitignore`); si no existe, créalo copiando `progreso/progreso.plantilla.md` (y agrega ahí las filas de mazos nuevos también). **Léelo al empezar** cualquier modo de estudio y **actualízalo al terminar** (agrega una fila al historial, ajusta el dominio y anota los errores concretos).
+- `../course-project/proyecto.md` — bitácora del proyecto final (lo usa `/asistente-de-arquitectura`). Vive fuera de este repo para que no sea público.
 - Lo que generes para llevar (flashcards exportadas, parciales, guías de estudio en `salidas/guias/`) va en `salidas/`.
 - `kahoot/` es la app del quiz: `banco.json` es la fuente de preguntas y `banco.js` se genera con `python3 scripts/kahoot_banco.py` (no editarlo a mano).
 
