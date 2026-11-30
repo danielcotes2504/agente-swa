@@ -27,6 +27,11 @@ Módulos actuales:
 2. **Atributos de calidad**: características de arquitectura, ISO 25010, escenarios de 6 partes, y por atributo (desempeño, disponibilidad, seguridad, desplegabilidad): métricas, escenarios, tácticas, patrones y extras.
 3. **Técnicas de arquitectura**: ASR y árbol de utilidad, ADD, diagramación (UML, 4+1, C4, ArchiMate), decisiones y ADR, análisis de riesgos (matriz, evaluación, lluvia de riesgos) y evaluación de arquitectura (ATAM y métodos livianos).
 4. **Tendencias de arquitectura** (exposiciones de estudiantes, mazos sin número): Actor Model, AsyncAPI, Cell-Based Architecture, Edge Computing, GraphQL, MCP, Micro Frontends, Monolitos modulares, OpenTelemetry, Platform Architecture, Policy as Code, RAG y bases vectoriales, SLM. Dos llegaron como HTML (`cell-based-architecture`, `microfrontends`): se convirtieron a PDF con Chrome headless y se conserva el `.html` original en `resources/`.
+5. **Estilos de arquitectura** (Richards & Ford): estilo vs. patrón, Big Ball of Mud, unitaria, cliente/servidor, monolítico vs. distribuido y las 8 falacias (`1-fundamentos-de-estilos`); monolíticos: monolito modular, capas, microkernel, tuberías y filtros (`2-monoliticos`); distribuidos: cuanto arquitectónico, basada en servicios, SOA, microservicios, EDA (broker/mediador), comparativo de ratings y árbol de decisión (`3-distribuidos`). El PDF de fundamentos se renombró a `1-fundamentos-de-estilos.pdf` porque el nombre de mazo debe ser único (el script lo exige).
+
+## Formato del parcial (lo dijo el profesor)
+1. **15 min de Kahoot de tendencias** (módulo 4). Se practica con `/kahoot … tendencias`.
+2. **1 hora de preguntas de caso estilo certificación AWS:** un caso con ejemplos de uso y 4–5 opciones; hay que escoger la opción **más adecuada** (puede haber varias válidas). Se practica con `/parcial … caso`.
 
 ## Progreso
 - `progreso/progreso.md` — mi estado por tema (dominio, errores frecuentes, historial de sesiones). **Léelo al empezar** cualquier modo de estudio y **actualízalo al terminar** (agrega una fila al historial, ajusta el dominio y anota los errores concretos).
@@ -37,7 +42,7 @@ Módulos actuales:
 ## Comandos (skills en `.claude/skills/`)
 | Comando | Para qué |
 |---|---|
-| `/parcial [temas] [n]` | Simulacro de parcial con preguntas mixtas, calificado con retroalimentación |
+| `/parcial [temas] [n] [modo]` | Simulacro de parcial con preguntas mixtas, o `caso` (estilo certificación AWS, como el parcial real), calificado con retroalimentación |
 | `/kahoot [n] [segundos] [temas]` | Abre el quiz estilo Kahoot en el navegador (`kahoot/index.html`, por defecto 30 preguntas × 20 s). `/kahoot generar` agrega preguntas al banco; `/kahoot resultados` registra lo que copia la app |
 | `/flashcards [temas] [n]` | Repaso con tarjetas (prioriza mis temas débiles) o exportación a Anki |
 | `/asistente-de-arquitectura [sección o pregunta]` | Acompañamiento y evaluación del proyecto final (WallPay) |

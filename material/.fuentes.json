@@ -17,6 +17,12 @@
   "paginas": 27,
   "sha256": "c8550b6b7164300a5e980705803ab354af8b9f735572e881adc5d531ef6095f2"
  },
+ "1-fundamentos-de-estilos": {
+  "archivo": "1-fundamentos-de-estilos.pdf",
+  "modulo": "5-estilos-de-arquitectura",
+  "paginas": 31,
+  "sha256": "cb25ccfcaecffd794719c76d0ec84d905b1d26ef200cc02842eeb3918814924a"
+ },
  "2-diseño-add": {
   "archivo": "2-diseño-add.pdf",
   "modulo": "3-tecnicas-de-arquitectura",
@@ -35,6 +41,12 @@
   "paginas": 33,
   "sha256": "e58c2abc07dfb9a6bb28a2caa7507def012d80dee01af3a265cdcc42d52a8536"
  },
+ "2-monoliticos": {
+  "archivo": "2-monoliticos.pdf",
+  "modulo": "5-estilos-de-arquitectura",
+  "paginas": 37,
+  "sha256": "0884ad54a98d14393a5d49b2382610b38dabf269dc73982609688d90182206da"
+ },
  "3-desempeno": {
   "archivo": "3-desempeno.pdf",
   "modulo": "2-atributos-de-calidad",
@@ -46,6 +58,12 @@
   "modulo": "3-tecnicas-de-arquitectura",
   "paginas": 43,
   "sha256": "a0afb0fae163d685e436de08d48df05e8fe9e92ab504de269cfac78124bc1b3e"
+ },
+ "3-distribuidos": {
+  "archivo": "3-distribuidos.pdf",
+  "modulo": "5-estilos-de-arquitectura",
+  "paginas": 75,
+  "sha256": "098b0099420501b48cdabadbdf0f6bc813d7746d263885de7170bd269c8d15ff"
  },
  "4-decisiones-de-arquitectura": {
   "archivo": "4-decisiones-de-arquitectura.pdf",

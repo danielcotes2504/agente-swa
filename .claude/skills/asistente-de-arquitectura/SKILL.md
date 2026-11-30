@@ -22,7 +22,7 @@ Si el usuario trabaja en otros archivos del proyecto (p. ej. diagramas C4 en `..
 | 2. Atributos de calidad | 1-caracteristicas-de-arquitectura (explícitas/implícitas, worksheet, ISO 25010) |
 | 3. Escenarios | 2-escenarios-de-atributos-de-calidad + el mazo del atributo (escenario general y concreto) |
 | 4. Tácticas y patrones | árboles de tácticas y patrones de 3-desempeno, 4-disponibilidad, 5-seguridad, 6-desplegabilidad |
-| 5. Diseño ADD + C4 | 2-diseño-add, 1-asr (drivers, árbol de utilidad), 3-diagramacion (C4) |
+| 5. Diseño ADD + C4 | 2-diseño-add, 1-asr (drivers, árbol de utilidad), 3-diagramacion (C4); para elegir y justificar el estilo: 5-estilos-de-arquitectura (2-monoliticos, 3-distribuidos: ratings, cuantos, partición técnica vs. dominio, árbol de decisión de la diap. 71) |
 | 6. ADR | 4-decisiones-de-arquitectura |
 | 7. Riesgos | 5-analisis-de-riesgos (matriz P×I 1–9, evaluación de riesgos filtrada, registro vivo, lluvia de riesgos, estrategias evitar/mitigar/transferir/aceptar, fitness functions) |
 | 8. Presentación | Todo lo anterior + comité de arquitectura; 6-evaluacion-de-arquitectura (ATAM: drivers, árbol de utilidad, riesgos/no-riesgos, sensibilidad, trade-offs, temas de riesgo) para simular la evaluación |

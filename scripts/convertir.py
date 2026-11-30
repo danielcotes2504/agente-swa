@@ -89,6 +89,15 @@ if not pdfs and not manifiesto:
     sys.exit(f"No hay PDF en {SRC}/<modulo>/ ni material previo. Descarga resources/ desde Proton Drive "
              "(ver README.md). No se modificó nada.")
 
+# El nombre del mazo es la clave de transcripciones/, del manifiesto, del Kahoot
+# y de las citas "(mazo, diap. N)": debe ser único entre todos los módulos.
+duenos = {d: i["modulo"] for d, i in manifiesto.items()}
+for pdf in pdfs:
+    modulo, deck = nfc(pdf.parent.name), nfc(pdf.stem)
+    if duenos.setdefault(deck, modulo) != modulo:
+        sys.exit(f"El mazo '{deck}' ya existe en {duenos[deck]}/ y también está en {modulo}/. "
+                 f"Renombra resources/{modulo}/{nfc(pdf.name)} (p. ej. '{deck}-<tema>.pdf'). No se modificó nada.")
+
 lineas_indice = {}
 procesados = set()
 for pdf in pdfs:

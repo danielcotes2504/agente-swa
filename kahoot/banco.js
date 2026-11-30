@@ -4019,5 +4019,558 @@ window.BANCO_PREGUNTAS = [
   "explicacion": "SoftBank: manuales en iPhones; Bayer: E.L.Y. con Phi.",
   "id": 268,
   "modulo": "4-tendencias-de-arquitectura"
+ },
+ {
+  "mazo": "1-fundamentos-de-estilos",
+  "diap": 5,
+  "pregunta": "¿Qué diferencia a un estilo de un patrón de arquitectura?",
+  "opciones": [
+   "Son sinónimos exactos",
+   "El patrón es más general que el estilo",
+   "El estilo es la estructura general; el patrón resuelve algo puntual dentro",
+   "El estilo solo describe la base de datos"
+  ],
+  "correcta": 2,
+  "explicacion": "Estilo = organización general de UI, backend y datos; los patrones son estructuras de nivel inferior dentro de un estilo.",
+  "id": 269,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "1-fundamentos-de-estilos",
+  "diap": 6,
+  "pregunta": "En la jerarquía del curso, CQRS dentro de microservicios es un…",
+  "opciones": [
+   "Estilo de arquitectura",
+   "Patrón de diseño",
+   "Patrón de arquitectura",
+   "Cuanto arquitectónico"
+  ],
+  "correcta": 2,
+  "explicacion": "Estilo (Microservices) → patrón de arquitectura (CQRS, Event forward) → patrones de diseño (Builder, Factory…).",
+  "id": 270,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "1-fundamentos-de-estilos",
+  "diap": 9,
+  "pregunta": "¿Cómo se llama la ausencia de estructura arquitectónica perceptible?",
+  "opciones": [
+   "Big Ball of Mud",
+   "Arquitectura unitaria",
+   "Antipatrón sumidero",
+   "Monolito distribuido"
+  ],
+  "correcta": 0,
+  "explicacion": "Big Ball of Mud: antipatrón de Foote y Yoder (1997), código espagueti sin estructura.",
+  "id": 271,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "1-fundamentos-de-estilos",
+  "diap": 13,
+  "pregunta": "¿Dónde sobreviven hoy las arquitecturas unitarias?",
+  "opciones": [
+   "Aplicaciones web de alto tráfico",
+   "Plataformas SaaS multi-tenant",
+   "Sistemas basados en eventos",
+   "Sistemas embebidos y entornos muy restringidos"
+  ],
+  "correcta": 3,
+  "explicacion": "Existen pocas arquitecturas unitarias fuera de los sistemas embebidos y otros entornos muy restringidos.",
+  "id": 272,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "1-fundamentos-de-estilos",
+  "diap": 18,
+  "pregunta": "Clasificación de estilos: monolítico vs. distribuido según…",
+  "opciones": [
+   "Lenguaje de programación",
+   "Número de unidades de despliegue",
+   "Número de bases de datos",
+   "Tamaño del equipo"
+  ],
+  "correcta": 1,
+  "explicacion": "Monolítico = una sola unidad de despliegue; distribuido = varias unidades conectadas por protocolos remotos.",
+  "id": 273,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "1-fundamentos-de-estilos",
+  "diap": 20,
+  "pregunta": "¿Cuál de estos estilos es MONOLÍTICO?",
+  "opciones": [
+   "Microkernel",
+   "Basada en servicios",
+   "Basada en eventos",
+   "Basada en el espacio"
+  ],
+  "correcta": 0,
+  "explicacion": "Monolíticos: capas, pipeline, microkernel. Distribuidos: servicios, eventos, espacio, SOA, microservicios.",
+  "id": 274,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "1-fundamentos-de-estilos",
+  "diap": 21,
+  "pregunta": "¿Quién acuñó las falacias de la computación distribuida?",
+  "opciones": [
+   "Martin Fowler y James Lewis",
+   "L. Peter Deutsch y colegas de Sun (1994)",
+   "Richards y Ford",
+   "Foote y Yoder"
+  ],
+  "correcta": 1,
+  "explicacion": "L. Peter Deutsch y otros colegas de Sun Microsystems, 1994.",
+  "id": 275,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "1-fundamentos-de-estilos",
+  "diap": 28,
+  "pregunta": "La falacia 'el costo de transporte es cero' se refiere a…",
+  "opciones": [
+   "El dinero en hardware, gateways, firewalls y red",
+   "La latencia de cada llamada",
+   "El ancho de banda consumido",
+   "El costo de serializar JSON en CPU"
+  ],
+  "correcta": 0,
+  "explicacion": "No es latencia: es el costo real en dinero de la infraestructura extra que exige lo distribuido.",
+  "id": 276,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "1-fundamentos-de-estilos",
+  "diap": 25,
+  "pregunta": "Pasar de monolito a distribuido aumenta la superficie de ataque.",
+  "opciones": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correcta": 0,
+  "explicacion": "Falacia #4: cada endpoint de cada unidad desplegada debe protegerse; la superficie crece en magnitudes.",
+  "id": 277,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "1-fundamentos-de-estilos",
+  "diap": 24,
+  "pregunta": "¿Qué falacia agravan las APIs 'conversadoras' entre microservicios?",
+  "opciones": [
+   "Solo hay un administrador",
+   "La topología nunca cambia",
+   "El ancho de banda es infinito",
+   "La red es homogénea"
+  ],
+  "correcta": 2,
+  "explicacion": "Falacia #3: la comunicación entre servicios consume ancho de banda y afecta latencia y confiabilidad.",
+  "id": 278,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "2-monoliticos",
+  "diap": 5,
+  "pregunta": "¿Cuál es el cuanto arquitectónico de cualquier estilo monolítico?",
+  "opciones": [
+   "Uno por módulo",
+   "Uno por capa",
+   "Depende de la BD",
+   "1"
+  ],
+  "correcta": 3,
+  "explicacion": "Monolítico = una sola unidad de despliegue → quantum = 1: escala y falla como un todo.",
+  "id": 279,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "2-monoliticos",
+  "diap": 8,
+  "pregunta": "El monolito modular particiona el código por…",
+  "opciones": [
+   "Capa técnica",
+   "Dominio",
+   "Plugin",
+   "Filtro"
+  ],
+  "correcta": 1,
+  "explicacion": "Monolito modular = partición por dominio; capas = partición técnica.",
+  "id": 280,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "2-monoliticos",
+  "diap": 11,
+  "pregunta": "Regla de un módulo bien delimitado:",
+  "opciones": [
+   "Todos los módulos comparten tablas",
+   "Lo interno se importa libremente",
+   "Se permiten ciclos si son pocos",
+   "Sin JOIN contra esquemas de otros módulos"
+  ],
+  "correcta": 3,
+  "explicacion": "Datos propios: nada de JOIN entre esquemas; solo API pública; sin ciclos; un equipo dueño.",
+  "id": 281,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "2-monoliticos",
+  "diap": 15,
+  "pregunta": "¿Qué herramienta usa Shopify para verificar límites entre paquetes?",
+  "opciones": [
+   "Packwerk",
+   "Spring Modulith",
+   "ArchUnit",
+   "Tach"
+  ],
+  "correcta": 0,
+  "explicacion": "Shopify: Packwerk (Ruby). Spring Modulith/ArchUnit = Java, Tach = Python.",
+  "id": 282,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "2-monoliticos",
+  "diap": 22,
+  "pregunta": "Antipatrón: peticiones que cruzan capas sin lógica de negocio.",
+  "opciones": [
+   "Big Ball of Mud",
+   "Sumidero (sinkhole)",
+   "Monolito distribuido",
+   "Trampa de entidad"
+  ],
+  "correcta": 1,
+  "explicacion": "Sumidero: aceptable si ≤ 20 % de las peticiones (regla 80-20); si es mayor, abrir capas o cambiar de estilo.",
+  "id": 283,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "2-monoliticos",
+  "diap": 22,
+  "pregunta": "¿Qué significa que una capa sea CERRADA?",
+  "opciones": [
+   "La petición no puede saltarla",
+   "Ninguna otra capa puede llamarla",
+   "No tiene acceso a la BD",
+   "Solo se despliega una vez"
+  ],
+  "correcta": 0,
+  "explicacion": "Cerrada = no se puede omitir → aislamiento de capas. Abierta = se puede saltar (p. ej. servicios compartidos).",
+  "id": 284,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "2-monoliticos",
+  "diap": 25,
+  "pregunta": "Estilo ideal para aislar reglas por cliente, país o producto:",
+  "opciones": [
+   "Capas",
+   "Microkernel",
+   "Tuberías y filtros",
+   "Monolito modular"
+  ],
+  "correcta": 1,
+  "explicacion": "Microkernel: núcleo mínimo + plugins que aíslan la variación y el código volátil.",
+  "id": 285,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "2-monoliticos",
+  "diap": 27,
+  "pregunta": "En una arquitectura de asistente de IA con MCP, los servidores MCP son…",
+  "opciones": [
+   "El sistema central",
+   "El registro",
+   "Los filtros de un pipeline",
+   "Los plugins del microkernel"
+  ],
+  "correcta": 3,
+  "explicacion": "Host de IA = sistema central; servidores MCP = plugins; descubrimiento = registro; protocolo = contrato.",
+  "id": 286,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "2-monoliticos",
+  "diap": 30,
+  "pregunta": "En tuberías y filtros, el filtro que evalúa y enruta datos es el…",
+  "opciones": [
+   "Transformador",
+   "Productor",
+   "Tester",
+   "Consumidor"
+  ],
+  "correcta": 2,
+  "explicacion": "Productor (origen), Transformador (map), Tester (filter/enruta), Consumidor (destino).",
+  "id": 287,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "2-monoliticos",
+  "diap": 32,
+  "pregunta": "Prime Video bajó >90 % el costo de su monitor de video al…",
+  "opciones": [
+   "Migrar a microservicios",
+   "Unir etapas distribuidas en un solo proceso",
+   "Usar Kafka entre etapas",
+   "Agregar más Step Functions"
+  ],
+  "correcta": 1,
+  "explicacion": "Un pipeline lógico no exige un pipeline distribuido.",
+  "id": 288,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "2-monoliticos",
+  "diap": 34,
+  "pregunta": "De los monolíticos, ¿cuál tiene mejor modularidad y despliegue (★★★)?",
+  "opciones": [
+   "Capas",
+   "Monolito modular",
+   "Tuberías y filtros",
+   "Microkernel"
+  ],
+  "correcta": 3,
+  "explicacion": "Microkernel: ★★★ en modularidad, mantenibilidad, testabilidad, despliegue y evolución.",
+  "id": 289,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "3-distribuidos",
+  "diap": 7,
+  "pregunta": "Una BD compartida por todos los servicios deja el sistema en…",
+  "opciones": [
+   "Un cuanto por servicio",
+   "1 cuanto arquitectónico",
+   "Cero cuantos",
+   "Un cuanto por tabla"
+  ],
+  "correcta": 1,
+  "explicacion": "Una BD o UI compartida colapsa todo a 1 cuanto (acoplamiento estático).",
+  "id": 290,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "3-distribuidos",
+  "diap": 12,
+  "pregunta": "¿Cuántos servicios de dominio suele tener la arquitectura basada en servicios?",
+  "opciones": [
+   "4–12 (≈7)",
+   "1–3",
+   "20–50",
+   "Uno por entidad"
+  ],
+  "correcta": 0,
+  "explicacion": "Servicios de grano grueso: 4–12 por aplicación, ≈7 en promedio, típicamente 1 BD compartida.",
+  "id": 291,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "3-distribuidos",
+  "diap": 17,
+  "pregunta": "Ventaja de Basada en Servicios sobre microservicios:",
+  "opciones": [
+   "Mayor elasticidad",
+   "Transacciones ACID dentro del servicio",
+   "Un despliegue por entidad",
+   "Persistencia políglota"
+  ],
+  "correcta": 1,
+  "explicacion": "Grano grueso → ACID local y consistencia fuerte; microservicios → BASE y sagas.",
+  "id": 292,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "3-distribuidos",
+  "diap": 27,
+  "pregunta": "En SOA, ¿qué componente concentra la lógica y se vuelve cuello de botella?",
+  "opciones": [
+   "El API gateway",
+   "El sidecar",
+   "El broker de eventos",
+   "El ESB / motor de orquestación"
+  ],
+  "correcta": 3,
+  "explicacion": "Todas las solicitudes pasan por el ESB; el equipo del ESB se vuelve fuerza política y cuello de botella.",
+  "id": 293,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "3-distribuidos",
+  "diap": 31,
+  "pregunta": "Filosofía de microservicios frente a la reutilización:",
+  "opciones": [
+   "Maximizar la reutilización",
+   "Preferir duplicación al acoplamiento",
+   "Un modelo canónico compartido",
+   "Lógica en un ESB inteligente"
+  ],
+  "correcta": 1,
+  "explicacion": "SOA maximiza reutilización (acopla); microservicios prefieren duplicar: endpoints inteligentes, tuberías tontas.",
+  "id": 294,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "3-distribuidos",
+  "diap": 39,
+  "pregunta": "¿Cuál es un INTEGRADOR de granularidad (motivo para unir servicios)?",
+  "opciones": [
+   "Volatilidad del código",
+   "Transacciones de BD",
+   "Tolerancia a fallos",
+   "Seguridad"
+  ],
+  "correcta": 1,
+  "explicacion": "Integradores: transacciones, flujo/coreografía, código compartido, relaciones de datos. El resto son desintegradores.",
+  "id": 295,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "3-distribuidos",
+  "diap": 42,
+  "pregunta": "Monitoreo, logging y circuit breaker comunes en cada servicio se resuelven con…",
+  "opciones": [
+   "Sidecar / service mesh",
+   "Un ESB",
+   "Una librería de entidades",
+   "Un mediador de eventos"
+  ],
+  "correcta": 0,
+  "explicacion": "Reutilización operacional: sidecar mantenido por plataforma; los sidecars conectados forman el service mesh.",
+  "id": 296,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "3-distribuidos",
+  "diap": 46,
+  "pregunta": "Necesitar transacciones entre microservicios suele indicar…",
+  "opciones": [
+   "Granularidad excesiva",
+   "Falta de un ESB",
+   "Que falta Kafka",
+   "Que se requiere 2PC"
+  ],
+  "correcta": 0,
+  "explicacion": "Si es inevitable: saga con transacciones compensatorias.",
+  "id": 297,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "3-distribuidos",
+  "diap": 49,
+  "pregunta": "5 servicios síncronos en cadena al 99,9 % dan ≈…",
+  "opciones": [
+   "99,9 %",
+   "99,5 %",
+   "99,99 %",
+   "95 %"
+  ],
+  "correcta": 1,
+  "explicacion": "0,999^5 ≈ 0,995: las cadenas síncronas largas son un antipatrón.",
+  "id": 298,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "3-distribuidos",
+  "diap": 53,
+  "pregunta": "'AplicarPago' enviado a un único receptor es un…",
+  "opciones": [
+   "Evento de notificación",
+   "Comando",
+   "Evento de transferencia de estado",
+   "Event sourcing"
+  ],
+  "correcta": 1,
+  "explicacion": "Comando = 'haz esto', un receptor, alto acoplamiento. Evento = hecho en pasado, n suscriptores.",
+  "id": 299,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "3-distribuidos",
+  "diap": 59,
+  "pregunta": "Proceso de negocio con estado y manejo de errores controlado: topología…",
+  "opciones": [
+   "Broker",
+   "Mediador",
+   "Broadcast",
+   "Peer-to-peer"
+  ],
+  "correcta": 1,
+  "explicacion": "Mediador: control del flujo, errores y recuperabilidad. Broker: difusión y máximo rendimiento.",
+  "id": 300,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "3-distribuidos",
+  "diap": 56,
+  "pregunta": "Desventaja de la topología broker:",
+  "opciones": [
+   "Baja escalabilidad",
+   "Nadie conoce el estado global del flujo",
+   "Baja capacidad de respuesta",
+   "Alto acoplamiento entre procesadores"
+  ],
+  "correcta": 1,
+  "explicacion": "Broker: muy desacoplado y escalable, pero sin control del flujo ni manejo central de errores.",
+  "id": 301,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "3-distribuidos",
+  "diap": 70,
+  "pregunta": "Estilo distribuido MÁS caro ($$$$$) según el comparativo:",
+  "opciones": [
+   "SOA",
+   "EDA",
+   "Microservicios",
+   "Basada en servicios"
+  ],
+  "correcta": 2,
+  "explicacion": "Costo: SBA $$, EDA $$$, SOA $$$$, Microservicios $$$$$.",
+  "id": 302,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "3-distribuidos",
+  "diap": 70,
+  "pregunta": "¿Qué estilo tiene 5★ en capacidad de respuesta?",
+  "opciones": [
+   "Microservicios",
+   "SOA",
+   "EDA",
+   "Basada en servicios"
+  ],
+  "correcta": 2,
+  "explicacion": "EDA 5★ en respuesta, evolutividad y tolerancia a fallos; microservicios solo 2★ en respuesta.",
+  "id": 303,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "3-distribuidos",
+  "diap": 71,
+  "pregunta": "Dominios que NO necesitan desplegarse ni escalar por separado →",
+  "opciones": [
+   "Microservicios",
+   "Monolito modular",
+   "SOA",
+   "Basada en servicios"
+  ],
+  "correcta": 1,
+  "explicacion": "Árbol de decisión: sin necesidad de despliegue/escala separada → monolito modular.",
+  "id": 304,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "3-distribuidos",
+  "diap": 71,
+  "pregunta": "ACID entre dominios y presupuesto moderado →",
+  "opciones": [
+   "Microservicios",
+   "Basada en servicios",
+   "EDA con broker",
+   "SOA"
+  ],
+  "correcta": 1,
+  "explicacion": "Árbol de decisión: ACID entre dominios + presupuesto moderado → Basada en Servicios.",
+  "id": 305,
+  "modulo": "5-estilos-de-arquitectura"
  }
 ];

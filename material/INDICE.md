@@ -27,3 +27,6 @@
 - `4-tendencias-de-arquitectura/policy-as-code.md` — 18 diapositivas, 1 visuales, 0 transcritas
 - `4-tendencias-de-arquitectura/rag-and-vector-databases.md` — 18 diapositivas, 12 visuales, 4 transcritas
 - `4-tendencias-de-arquitectura/slm.md` — 9 diapositivas, 4 visuales, 0 transcritas
+- `5-estilos-de-arquitectura/1-fundamentos-de-estilos.md` — 31 diapositivas, 17 visuales, 4 transcritas
+- `5-estilos-de-arquitectura/2-monoliticos.md` — 37 diapositivas, 20 visuales, 13 transcritas
+- `5-estilos-de-arquitectura/3-distribuidos.md` — 75 diapositivas, 40 visuales, 32 transcritas

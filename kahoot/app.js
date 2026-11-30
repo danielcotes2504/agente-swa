@@ -16,6 +16,7 @@
     "2-atributos-de-calidad": "2. Atributos de calidad",
     "3-tecnicas-de-arquitectura": "3. Técnicas de arquitectura",
     "4-tendencias-de-arquitectura": "4. Tendencias de arquitectura",
+    "5-estilos-de-arquitectura": "5. Estilos de arquitectura",
   };
   // Nombres legibles para mazos sin numeración o con siglas.
   const NOMBRES_MAZO = {
