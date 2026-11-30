@@ -178,7 +178,7 @@ Para comprobar que una mitigación funciona: **fitness functions** (pruebas en e
 ---
 
 ## Preguntas tipo parcial para practicar
-1. Diferencia un riesgo de un problema y de una deuda técnica con un ejemplo de WallPay.
+1. Diferencia un riesgo de un problema y de una deuda técnica con un ejemplo de un sistema de pagos.
 2. Califica con la matriz: "la pasarela de pagos podría caerse en el pico; es probable y deja sin ventas". ¿Qué valor y qué color le corresponden? ¿Qué estrategia de tratamiento propones?
 3. ¿Por qué la identificación en la lluvia de riesgos es individual?
 4. Nombra las 4 fases y los 9 pasos de ATAM. ¿En cuál se construye el árbol de utilidad y en cuál entran los stakeholders ampliados?

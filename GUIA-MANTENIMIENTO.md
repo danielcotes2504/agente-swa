@@ -11,7 +11,7 @@ claude
 
 ```
 swa/
-├── course-project/             ← enunciado y caso del proyecto final (lo lee /asistente-de-arquitectura)
+├── course-project/             ← proyecto final (repo aparte): LEE este repo, nunca al revés
 └── agente-swa/
     ├── resources/              ← DIAPOSITIVAS FUENTE (aquí pones los PDF; se descargan de Proton Drive)
     │   └── <NN-modulo>/<NN-mazo>.pdf
@@ -23,7 +23,7 @@ swa/
     ├── progreso/               ← progreso.plantilla.md (versionada); progreso.md es local y no se publica
     ├── salidas/                ← parciales y CSV de Anki
     ├── kahoot/                 ← quiz en el navegador (index.html) + banco.json de preguntas
-    └── .claude/skills/         ← /parcial /kahoot /flashcards /asistente-de-arquitectura /actualizar-material
+    └── .claude/skills/         ← /parcial /kahoot /flashcards /actualizar-material
 ```
 
 **¿Necesito `resources/` completa?** No. El script trabaja con los PDF que haya:
@@ -95,17 +95,9 @@ Los comandos son archivos `SKILL.md` en `.claude/skills/<nombre>/`. Se pueden ed
 - **Corregir una pregunta:** edita `kahoot/banco.json` (o pídelo: *"La pregunta del Kahoot sobre <tema> está mal: <qué>. Corrígela en banco.json y regenera."*) y ejecuta `python3 scripts/kahoot_banco.py`.
 - **Llevarlo a Kahoot real:** al final de una partida, botón **"Descargar CSV para Kahoot"**; pega las filas en la plantilla de importación de Kahoot.
 
-## Caso 7: avances del proyecto final
+## Caso 7: proyecto final
 
-Los archivos del proyecto viven en `../course-project/`. Cuando escribas o cambies una sección:
-
-> /asistente-de-arquitectura revisar 3
-
-Si agregas archivos nuevos al proyecto (diagramas, ADRs, documento final), menciónalos:
-
-> Agregué los ADR en `../course-project/documentos/adr/`. /asistente-de-arquitectura revisar 6
-
-Cada sección del documento vive en `../course-project/documentos/NN-<seccion>.md`; el índice y el estado están en su `README.md`.
+El proyecto vive en `../course-project/`, con su propio `CLAUDE.md` y el skill `/asistente-de-arquitectura`. Ese repo **lee** `material/` y `salidas/guias/` de aquí como fuente de verdad. Abre Claude Code en `../course-project/` para trabajar el proyecto; aquí no se guarda nada de él.
 
 ## Reconvertir todo manualmente (sin Claude)
 
@@ -117,4 +109,4 @@ Requiere Python 3 y `poppler-utils` (`pdftotext`, `pdftoppm`, `pdfimages`, `pdfi
 
 ## Respaldo
 
-Lo valioso y difícil de regenerar es `transcripciones/` (en git) y tu `progreso/progreso.md` (fuera de git: respáldalo aparte); `material/` se puede regenerar. La bitácora del proyecto está en `../course-project/proyecto.md`.
+Lo valioso y difícil de regenerar es `transcripciones/` (en git) y tu `progreso/progreso.md` (fuera de git: respáldalo aparte); `material/` se puede regenerar.

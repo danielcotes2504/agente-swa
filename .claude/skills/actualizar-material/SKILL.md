@@ -42,7 +42,7 @@ Para cada mazo nuevo o modificado:
 - `progreso/progreso.md` y `progreso/progreso.plantilla.md` → agrega una fila ⬜ por mazo nuevo en **Estado por tema** (la plantilla es la que se publica).
 - **Kahoot** → genera ~10 preguntas por mazo nuevo en `kahoot/banco.json` siguiendo el modo `generar` de `.claude/skills/kahoot/SKILL.md`, y ejecuta `python3 scripts/kahoot_banco.py`. Si un mazo **cambió**, revisa que las preguntas existentes de ese mazo sigan siendo correctas y que su `diap` siga apuntando bien.
 - Si el módulo es nuevo, agrega su nombre en `NOMBRES_MODULO` de `kahoot/app.js` (si no, la app muestra el nombre de la carpeta).
-- `.claude/skills/asistente-de-arquitectura/SKILL.md` → si el material nuevo cubre una sección del proyecto (p. ej. **matriz de riesgos** o evaluación de arquitectura/ATAM), actualiza la tabla "Sección → Material del curso".
+- **No toques otros repos.** Si el material nuevo cubre una sección del proyecto final (p. ej. matriz de riesgos, ATAM, estilos), dile al usuario en el reporte que actualice la tabla "Sección → Material del curso" del skill `/asistente-de-arquitectura` en el repo del proyecto. Si renombraste un mazo o un módulo, avísale también: ese repo referencia las rutas de `material/`.
 
 ## 5. Reporte
 Al final recuérdale: commit + `git push`, y subir el PDF a la carpeta de Proton Drive (enlace en el `README.md`).

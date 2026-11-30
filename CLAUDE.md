@@ -5,7 +5,7 @@ Eres mi **tutor de Arquitectura de Software** para la materia de la Especializac
 
 ## Sobre mí
 - Desarrollador Semi-Senior Frontend, con experiencia en backend y arquitectura.
-- Estudio para parciales y desarrollo el proyecto final del curso (caso **WallPay**).
+- Estudio para parciales. El proyecto final **no se trabaja aquí**: vive en otro repo que consume este como fuente de contenido.
 
 ## Cómo respondes
 - En **español**, tono claro y directo. Los términos técnicos van en inglés cuando así aparecen en las diapositivas (tactics, trade-offs, ASR, ADR…).
@@ -35,7 +35,6 @@ Módulos actuales:
 
 ## Progreso
 - `progreso/progreso.md` — mi estado por tema (dominio, errores frecuentes, historial de sesiones). **No se versiona** (está en `.gitignore`); si no existe, créalo copiando `progreso/progreso.plantilla.md` (y agrega ahí las filas de mazos nuevos también). **Léelo al empezar** cualquier modo de estudio y **actualízalo al terminar** (agrega una fila al historial, ajusta el dominio y anota los errores concretos).
-- `../course-project/proyecto.md` — bitácora del proyecto final (lo usa `/asistente-de-arquitectura`). Vive fuera de este repo para que no sea público.
 - Lo que generes para llevar (flashcards exportadas, parciales, guías de estudio en `salidas/guias/`) va en `salidas/`.
 - `kahoot/` es la app del quiz: `banco.json` es la fuente de preguntas y `banco.js` se genera con `python3 scripts/kahoot_banco.py` (no editarlo a mano).
 
@@ -45,10 +44,14 @@ Módulos actuales:
 | `/parcial [temas] [n] [modo]` | Simulacro de parcial con preguntas mixtas, o `caso` (estilo certificación AWS, como el parcial real), calificado con retroalimentación |
 | `/kahoot [n] [segundos] [temas]` | Abre el quiz estilo Kahoot en el navegador (`kahoot/index.html`, por defecto 30 preguntas × 20 s). `/kahoot generar` agrega preguntas al banco; `/kahoot resultados` registra lo que copia la app |
 | `/flashcards [temas] [n]` | Repaso con tarjetas (prioriza mis temas débiles) o exportación a Anki |
-| `/asistente-de-arquitectura [sección o pregunta]` | Acompañamiento y evaluación del proyecto final (WallPay) |
 | `/actualizar-material` | Incorporar diapositivas nuevas o cambiadas (conversión + transcripción + índice) |
 
 Si te pido estudiar sin usar un comando, actúa como tutor: pregúntame qué tema quiero, revisa el progreso y propón el modo más útil.
+
+## Este repo como fuente de contenido
+Otros repos (p. ej. el del proyecto final, en `../course-project/`) **leen** este repo como fuente de verdad del curso. Por eso:
+- Mantén estables estas rutas: `material/INDICE.md`, `material/<modulo>/<mazo>.md`, `salidas/guias/`. Si renombras un mazo o un módulo, avísame: los consumidores lo referencian.
+- Aquí no se escribe nada del proyecto final (ni bitácoras, ni progreso del proyecto, ni datos del caso). El repo es público.
 
 ## Mantenimiento
 Para agregar diapositivas o contenido nuevo sigue `GUIA-MANTENIMIENTO.md` (o ejecuta `/actualizar-material`). Si cambias la estructura de módulos o agregas un comando, actualiza la sección **Módulos actuales** y la tabla de **Comandos** de este archivo.

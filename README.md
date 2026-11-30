@@ -2,7 +2,7 @@
 
 Agente de estudio para la materia **Arquitectura de Software** (Especialización/Maestría en Ingeniería de Software, PUJ — II semestre 2026), construido sobre [Claude Code](https://claude.com/claude-code).
 
-Convierte las diapositivas del curso a un formato que Claude puede leer (texto + imágenes + transcripción de diagramas y tablas) y define un tutor con comandos para practicar y para acompañar el proyecto final.
+Convierte las diapositivas del curso a un formato que Claude puede leer (texto + imágenes + transcripción de diagramas y tablas) y define un tutor con comandos para practicar. También sirve como **fuente de contenido** para otros repos (p. ej. el del proyecto final), que leen `material/` y `salidas/guias/`.
 
 > Repositorio privado: contiene material del curso. No hacerlo público.
 
@@ -20,7 +20,6 @@ El rol de tutor y las reglas se cargan solos desde `CLAUDE.md`.
 | `/parcial [temas] [n]` | Simulacro de parcial calificado sobre 5,0, con retroalimentación y diapositiva de referencia |
 | `/kahoot [n] [segundos] [temas]` | Abre el quiz estilo Kahoot en el navegador |
 | `/flashcards [temas] [n]` | Repaso con tarjetas (o exportación a Anki) |
-| `/asistente-de-arquitectura [revisar\|ayudar\|comite\|estado]` | Acompañamiento y evaluación del proyecto final (caso WallPay) |
 | `/actualizar-material` | Incorpora diapositivas nuevas o modificadas |
 
 En `temas` se puede usar `debiles` para priorizar lo que más cuesta según `progreso/progreso.md`.
@@ -85,6 +84,5 @@ Sin Claude, `python3 scripts/convertir.py` hace solo la conversión (texto + im�
 
 - [Claude Code](https://claude.com/claude-code)
 - Python 3 y `poppler-utils` (`pdftotext`, `pdftoppm`, `pdfimages`, `pdfinfo`) para convertir diapositivas
-- `/asistente-de-arquitectura` espera la carpeta del proyecto en `../course-project/` (al lado de `agente-swa/`)
 
 Para agregar o actualizar material, ver [`GUIA-MANTENIMIENTO.md`](GUIA-MANTENIMIENTO.md).
