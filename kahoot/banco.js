@@ -4572,5 +4572,185 @@ window.BANCO_PREGUNTAS = [
   "explicacion": "Árbol de decisión: ACID entre dominios + presupuesto moderado → Basada en Servicios.",
   "id": 305,
   "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "4-seleccion",
+  "diap": 4,
+  "pregunta": "Según la selección de estilos, elegir un estilo de arquitectura es…",
+  "opciones": [
+   "El punto de partida del diseño",
+   "Una elección según la tecnología disponible",
+   "La culminación del análisis de trade-offs",
+   "Una tarea que se delega al proveedor"
+  ],
+  "correcta": 2,
+  "explicacion": "No existe el mejor estilo, sino el menos malo (least worst architecture).",
+  "id": 306,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "4-seleccion",
+  "diap": 7,
+  "pregunta": "¿Qué ilustra el caso de Prime Video (2023) sobre estilos de arquitectura?",
+  "opciones": [
+   "El estilo no encajaba con el problema",
+   "Serverless es un estilo defectuoso",
+   "Los microservicios siempre reducen costos",
+   "Un monolito escala mejor en todos los casos"
+  ],
+  "correcta": 0,
+  "explicacion": "Pasó de serverless distribuido a un solo proceso y bajó el costo ~90%.",
+  "id": 307,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "4-seleccion",
+  "diap": 10,
+  "pregunta": "En la decisión sobre datos y servicios, ¿cuál es la regla?",
+  "opciones": [
+   "Una BD por servicio desde el primer día",
+   "Primero los servicios y luego los datos",
+   "BD única en cualquier arquitectura distribuida",
+   "Partición de datos antes que partición de servicios"
+  ],
+  "correcta": 3,
+  "explicacion": "La partición de datos guía la de servicios (decisión 2).",
+  "id": 308,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "4-seleccion",
+  "diap": 11,
+  "pregunta": "Catálogo exige elasticidad y Pagos auditabilidad. ¿Qué sugiere contar cuantos?",
+  "opciones": [
+   "1 cuanto: monolito modular",
+   "2+ cuantos: arquitectura distribuida",
+   "1 cuanto: arquitectura en capas",
+   "No influye en la elección del estilo"
+  ],
+  "correcta": 1,
+  "explicacion": "Conjuntos distintos de características implican varios cuantos.",
+  "id": 309,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "4-seleccion",
+  "diap": 12,
+  "pregunta": "¿Qué estrategia de datos se asocia a la arquitectura basada en servicios?",
+  "opciones": [
+   "BD única, esquema por módulo",
+   "BD por servicio + eventos",
+   "BD por dominio",
+   "BD en memoria replicada"
+  ],
+  "correcta": 2,
+  "explicacion": "Esquema por módulo es monolito modular; BD por servicio, microservicios/EDA.",
+  "id": 310,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "4-seleccion",
+  "diap": 13,
+  "pregunta": "¿En cuál criterio la comunicación síncrona supera a la asíncrona?",
+  "opciones": [
+   "Depuración y trazabilidad",
+   "Absorber caídas",
+   "Escalabilidad y throughput",
+   "Acoplamiento temporal bajo"
+  ],
+  "correcta": 0,
+  "explicacion": "Síncrona: más simple, fácil de depurar y con consistencia inmediata.",
+  "id": 311,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "4-seleccion",
+  "diap": 14,
+  "pregunta": "En el método de 6 pasos, ¿qué produce el filtrado de estilos con la matriz?",
+  "opciones": [
+   "Un único estilo definitivo",
+   "Una lista de 15 características",
+   "El ADR firmado",
+   "2 candidatos"
+  ],
+  "correcta": 3,
+  "explicacion": "Paso 3: matriz → 2 candidatos; luego datos, comunicación, ADR y validación.",
+  "id": 312,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "4-seleccion",
+  "diap": 14,
+  "pregunta": "¿Con qué se documenta la decisión en el paso 5 del método de selección?",
+  "opciones": [
+   "Diagrama de clases + backlog",
+   "ADR + fitness functions",
+   "Matriz de riesgos + Gantt",
+   "Spike + métricas de producción"
+  ],
+  "correcta": 1,
+  "explicacion": "El paso 6 (validar y evolucionar) usa escenarios, spike y métricas.",
+  "id": 313,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "4-seleccion",
+  "diap": 16,
+  "pregunta": "Sin necesidad de características distintas, plugins ni flujo secuencial, el árbol sugiere…",
+  "opciones": [
+   "Basada en servicios",
+   "Microkernel",
+   "Monolito modular",
+   "Arquitectura en capas"
+  ],
+  "correcta": 2,
+  "explicacion": "Monolito modular es la opción por defecto en 2026.",
+  "id": 314,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "4-seleccion",
+  "diap": 16,
+  "pregunta": "Características distintas por parte, sin picos extremos, flujos reactivos ni plataforma madura:",
+  "opciones": [
+   "Basada en servicios",
+   "Microservicios",
+   "Orientada a eventos",
+   "Basada en espacio"
+  ],
+  "correcta": 0,
+  "explicacion": "Es la salida 'ninguna de las anteriores' de la rama distribuida.",
+  "id": 315,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "4-seleccion",
+  "diap": 18,
+  "pregunta": "Servicios que se despliegan juntos y comparten BD son el antipatrón…",
+  "opciones": [
+   "Resume-driven",
+   "Copiar a Netflix",
+   "Decidir sin datos",
+   "Monolito distribuido"
+  ],
+  "correcta": 3,
+  "explicacion": "Paga el costo de distribuir sin ganar independencia.",
+  "id": 316,
+  "modulo": "5-estilos-de-arquitectura"
+ },
+ {
+  "mazo": "4-seleccion",
+  "diap": 20,
+  "pregunta": "Al usar IA para elegir estilo, ¿quién firma el ADR?",
+  "opciones": [
+   "La IA que generó las opciones",
+   "Un humano",
+   "El proveedor de nube",
+   "Nadie: no se requiere ADR"
+  ],
+  "correcta": 1,
+  "explicacion": "La IA genera opciones; el arquitecto evalúa y decide.",
+  "id": 317,
+  "modulo": "5-estilos-de-arquitectura"
  }
 ];

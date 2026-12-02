@@ -77,6 +77,12 @@
   "paginas": 66,
   "sha256": "7a8a1faf2e0884a33421ff2605ae1f5bd2e0699efecd51aae30e192d4de1d7f2"
  },
+ "4-seleccion": {
+  "archivo": "4-seleccion.pdf",
+  "modulo": "5-estilos-de-arquitectura",
+  "paginas": 22,
+  "sha256": "2dc7465760347b6f281fa0a655f79d00689ccc1241e74b0440548144aa13dd26"
+ },
  "5-analisis-de-riesgos": {
   "archivo": "5-analisis-de-riesgos.pdf",
   "modulo": "3-tecnicas-de-arquitectura",

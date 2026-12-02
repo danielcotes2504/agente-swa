@@ -30,3 +30,4 @@
 - `5-estilos-de-arquitectura/1-fundamentos-de-estilos.md` — 31 diapositivas, 17 visuales, 4 transcritas
 - `5-estilos-de-arquitectura/2-monoliticos.md` — 37 diapositivas, 20 visuales, 13 transcritas
 - `5-estilos-de-arquitectura/3-distribuidos.md` — 75 diapositivas, 40 visuales, 32 transcritas
+- `5-estilos-de-arquitectura/4-seleccion.md` — 22 diapositivas, 5 visuales, 12 transcritas

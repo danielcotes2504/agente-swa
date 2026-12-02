@@ -42,7 +42,7 @@ El parcial real tiene dos partes: 15 min de Kahoot de tendencias (eso se practic
   - usa el término correcto con la topología equivocada (broker cuando se necesita control del flujo → mediador).
 - Ocasionalmente (≤ 1 de cada 5) una pregunta **"Elige DOS"**.
 - Palabras clave en MAYÚSCULAS como en la certificación: MÁS adecuada, MENOR costo, MENOR esfuerzo operativo.
-- Las preguntas salen de los temas elegidos; por defecto mezcla estilos (5-estilos-de-arquitectura: ratings, cuantos, partición, falacias, árbol de decisión de 3-distribuidos diap. 71) con atributos, tácticas, técnicas y tendencias.
+- Las preguntas salen de los temas elegidos; por defecto mezcla estilos (5-estilos-de-arquitectura: ratings, cuantos, partición, falacias, árbol de decisión de 3-distribuidos diap. 71, método, matriz y árbol de 4-seleccion diap. 14–16) con atributos, tácticas, técnicas y tendencias.
 - Se presenta todo junto (como examen). Pide las respuestas en un solo mensaje (`1-B, 2-D, …`).
 - **Calificación:** 1 punto por pregunta (en "Elige DOS", las dos correctas). Por cada una: la correcta, **por qué es la más adecuada** (qué driver decide) y **por qué cada distractor no lo es**, con `(mazo, diap. N)`. Al final, nota sobre 5,0, desglose por tema y los patrones de error (p. ej. "eliges la opción más potente aunque el caso pide bajo costo").
 

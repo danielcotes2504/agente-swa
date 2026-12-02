@@ -36,6 +36,7 @@ Escala de dominio: ⬜ sin ver · 🟥 débil (<60%) · 🟨 en progreso (60–7
 | 5. Estilos | 1-fundamentos-de-estilos | ⬜ | — | — | — |
 | 5. Estilos | 2-monoliticos | ⬜ | — | — | — |
 | 5. Estilos | 3-distribuidos | ⬜ | — | — | — |
+| 5. Estilos | 4-seleccion | ⬜ | — | — | — |
 
 ## Conceptos a reforzar
 <!-- Lista concreta de lo que fallé, con la diapositiva de referencia. Se quita cuando lo acierto dos veces seguidas. -->
