@@ -1,0 +1,68 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tendencias de arquitectura — repaso interactivo</title>
+<style>
+:root{--bg:#0b1026;--p:#161d3f;--p2:#202957;--tx:#eef1ff;--mu:#9aa6d8;--ac:#7c8cff;--ok:#2fbf86;--no:#ef5b7a;--wa:#f2b84b}
+*{box-sizing:border-box;margin:0}body{font:17px/1.5 system-ui,sans-serif;background:radial-gradient(circle at 80% 0,#27307a,var(--bg) 55%) fixed;color:var(--tx);display:flex;min-height:100vh}
+button{font:inherit;color:inherit;background:var(--p2);border:1px solid #ffffff1c;border-radius:10px;padding:9px 14px;cursor:pointer;text-align:left}button:hover{border-color:var(--ac)}button:disabled{cursor:default}
+nav{width:285px;flex:none;background:#0d1330cc;padding:14px;height:100vh;position:sticky;top:0;overflow:auto}
+nav h4{color:var(--mu);font-size:12px;text-transform:uppercase;margin:14px 0 6px}nav button{display:block;width:100%;margin:3px 0;font-size:15px;padding:7px 10px}nav button.on{background:var(--ac);color:#0b1026;font-weight:700}
+main{flex:1;padding:28px 5vw 110px;max-width:1100px}h1{font-size:34px;line-height:1.2}h2{margin:18px 0 14px}.mu{color:var(--mu)}
+.card{background:var(--p);border-radius:16px;padding:18px 20px;margin:10px 0;animation:in .35s}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.flip{min-height:130px;text-align:center;font-size:18px;font-weight:600;transition:.25s;background:var(--p)}.flip.v{background:var(--ac);color:#0b1026;transform:rotateY(360deg);font-weight:500;font-size:16px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.flow button.on{background:var(--ac);color:#0b1026}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g{border-top:4px solid var(--ok)}.r{border-top:4px solid var(--no)}ul{padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--p);border-radius:12px;overflow:hidden}td,th{padding:10px 14px;border-bottom:1px solid #ffffff17;text-align:left}
+.tl{border-left:3px solid var(--ac);margin-left:8px}.tl div{padding:8px 18px;animation:in .4s}.tl b{color:var(--wa);margin-right:10px}
+.cite{font-size:13px;color:var(--mu);margin-left:8px}.tap td.h span{filter:blur(7px)}.tap td.h{cursor:pointer}
+.op{display:block;width:100%;margin:8px 0}.op.ok{background:var(--ok);color:#06251a}.op.no{background:var(--no);color:#2b0610}
+footer{position:fixed;bottom:0;left:285px;right:0;display:flex;gap:10px;align-items:center;padding:12px 5vw;background:#0b1026ee}
+#bar{flex:1;height:7px;background:var(--p2);border-radius:5px}#bar i{display:block;height:100%;background:var(--ac);border-radius:5px;transition:.3s}
+dialog{margin:auto;border:0;border-radius:14px;padding:10px;background:var(--p);color:var(--tx);max-width:94vw}dialog img{max-width:90vw;max-height:78vh;display:block}dialog::backdrop{background:#000b}
+@media(max-width:800px){body{display:block}nav{width:auto;height:auto;max-height:35vh;position:static}footer{left:0}.cols{grid-template-columns:1fr}}
+</style>
+<nav id="nav"></nav><main id="m"></main>
+<footer><button id="prev">← Anterior</button><div id="bar"><i></i></div><span id="pos" class="mu"></span><button id="next">Siguiente →</button></footer>
+<dialog id="dlg"><img id="img" alt="Diapositiva original"><p style="display:flex;gap:8px;align-items:center;margin-top:8px"><button id="a">←</button><span id="cap"></span><button id="z">→</button><button id="x" style="margin-left:auto">Cerrar</button></p></dialog>
+<script src="datos-tendencias.js"></script><script src="../../kahoot/banco.js"></script>
+<script>
+const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e},add=(p,...c)=>(p.append(...c),p);
+const PAG={"actor-model":19,"async-api":23,"cell-based-architecture":28,"edge-computing":18,graphql:13,mcp:12,microfrontends:20,"monolitos-modulares":12,"open-telemetry":15,"platform-architecture":19,"policy-as-code":18,"rag-and-vector-databases":18,slm:9};
+const KEY="swa-tendencias";let notas={};try{notas=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let d=0,s=0,quiz=null;
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const preguntas=id=>(window.BANCO_PREGUNTAS||[]).filter(q=>q.mazo===id);
+function ir(nd,ns=0){d=(nd+MAZOS.length)%MAZOS.length;s=ns;quiz=null;location.hash=MAZOS[d].id+"/"+s;pintar();scrollTo(0,0)}
+function menu(){const n=$("#nav");n.textContent="";add(n,el("h3",0,"Tendencias · 13 mazos"));let b="";
+ MAZOS.forEach((z,i)=>{if(z.b!==b){b=z.b;n.append(el("h4",0,b))}const p=notas[z.id],t=el("button",i===d?"on":"",`${z.e} ${z.n}${p==null?"":` ${p>=80?"🟩":p>=60?"🟨":"🟥"} ${p}%`}`);t.onclick=()=>ir(i);n.append(t)});
+ const c=el("button",0,"📋 Copiar resultado para Claude");c.style.marginTop="16px";c.onclick=()=>{const txt="RESULTADO PRESENTACIÓN tendencias\n"+Object.entries(notas).map(([k,v])=>`${k}: ${v}%`).join("\n")+"\nFalladas:\n"+Object.values(fallos).flat().join("\n");navigator.clipboard.writeText(txt).then(()=>c.textContent="✅ Copiado",()=>prompt("Copia:",txt))};n.append(c)}
+let fallos={};try{fallos=JSON.parse(localStorage.getItem(KEY+"-f"))||{}}catch(e){}
+function ver(id,n){const max=PAG[id],f=k=>{n=Math.min(max,Math.max(1,k));$("#img").src=`../../material/4-tendencias-de-arquitectura/img/${id}/p-${String(n).padStart(String(max).length,"0")}.png`;$("#cap").textContent=`${id}, diap. ${n}/${max}`};f(n);$("#a").onclick=()=>f(n-1);$("#z").onclick=()=>f(n+1);$("#dlg").showModal()}
+$("#x").onclick=()=>$("#dlg").close();
+function pintar(){const z=MAZOS[d],m=$("#m"),total=z.s.length+1;m.textContent="";menu();
+ add(m,el("h1",0,`${z.e} ${z.n}`),el("p","mu",z.lema));
+ $("#bar i").style.width=(s+1)/total*100+"%";$("#pos").textContent=`${s+1}/${total}`;
+ if(s===z.s.length)return pQuiz(m,z);
+ const x=z.s[s],h=el("h2",0,x.t),v=el("button","cite",`🖼 diap. ${x.d}`);v.onclick=()=>ver(z.id,parseInt(x.d));h.append(v);m.append(h);
+ const lista=(t,a,c)=>{const k=el("div","card "+c),u=el("ul");a.forEach(i=>u.append(el("li",0,i)));return add(k,el("h3",0,t),u)};
+ if(x.tipo==="idea"){const k=add(el("div","card r"),el("h3",0,"😖 Problema"),el("p",0,x.problema)),sol=el("button","op","💡 ¿Cómo lo resuelve? Piénsalo y haz clic");sol.onclick=()=>sol.replaceWith(add(el("div","card g"),el("h3",0,"💡 Idea central"),el("p",0,x.idea),el("p","mu",x.dato)));add(m,k,sol)}
+ if(x.tipo==="flujo"){const f=el("div","flow"),det=el("div","card","👆 Toca cada pieza");x.pasos.forEach(([a,b],i)=>{const t=el("button",0,a);t.onclick=()=>{f.querySelectorAll("button").forEach(q=>q.className="");t.className="on";det.textContent=`${a}: ${b}`};if(i)f.append(el("span","mu","→"));f.append(t)});add(m,f,det)}
+ if(x.tipo==="cartas"){m.append(el("p","mu","Di la respuesta en voz alta antes de voltear."));const g=el("div","grid");x.cartas.forEach(([a,b])=>{const t=el("button","flip",a);t.onclick=()=>{const v=t.classList.toggle("v");t.textContent=v?b:a};g.append(t)});m.append(g)}
+ if(x.tipo==="tiempo"){const t=el("div","tl");x.items.forEach(([a,b],i)=>{const r=add(el("div"),el("b",0,a),el("span",0,b));r.style.animationDelay=i*.12+"s";r.style.animationFillMode="backwards";t.append(r)});m.append(t)}
+ if(x.tipo==="tabla"){m.append(el("p","mu","Las columnas de la derecha están ocultas: adivina y toca para revelar."));const t=el("table","tap"),hr=el("tr");x.cab.forEach(c=>hr.append(el("th",0,c)));t.append(hr);x.filas.forEach(f=>{const r=el("tr");f.forEach((c,i)=>{const td=add(el("td",i?"h":""),el("span",0,c));if(i)td.onclick=()=>td.classList.toggle("h");r.append(td)});t.append(r)});m.append(t)}
+ if(x.tipo==="balance"){add(m,add(el("div","cols"),lista("✅ Ganas",x.pro,"g"),lista("⚠️ Pagas",x.con,"r")));if(x.nota)m.append(el("div","card",x.nota))}
+ if(x.tipo==="sino")m.append(add(el("div","cols"),lista("👍 Úsalo",x.si,"g"),lista("👎 Evítalo",x.no,"r")));
+}
+function pQuiz(m,z){if(!quiz)quiz={l:mix(preguntas(z.id)).slice(0,5),i:0,ok:0,mal:[]};const Q=quiz;m.append(el("h2",0,"🎯 Quiz relámpago"));
+ if(!Q.l.length)return m.append(el("div","card","No hay preguntas (falta kahoot/banco.js)."));
+ if(Q.i>=Q.l.length){const p=Math.round(Q.ok/Q.l.length*100);notas[z.id]=p;fallos[z.id]=Q.mal;try{localStorage.setItem(KEY,JSON.stringify(notas));localStorage.setItem(KEY+"-f",JSON.stringify(fallos))}catch(e){}menu();
+  const r=el("button","op","🔁 Repetir con otra mezcla");r.onclick=()=>{quiz=null;pintar()};const n=el("button","op","➡️ Siguiente mazo");n.onclick=()=>ir(d+1);return add(m,el("div","card",`${Q.ok}/${Q.l.length} · ${p}% ${p>=80?"¡Dominado!":"Repasa las láminas y repite."}`),r,n)}
+ const q=Q.l[Q.i],res=el("div");m.append(el("div","card",`${Q.i+1}/${Q.l.length}. ${q.pregunta}`));
+ const ops=mix(q.opciones.map((t,i)=>({t,ok:i===q.correcta}))).map(o=>{const b=el("button","op",o.t);b.onclick=()=>{ops.forEach((p,k)=>{p.b.disabled=true;if(p.ok)p.b.classList.add("ok")});if(o.ok)Q.ok++;else{b.classList.add("no");Q.mal.push(`- (${z.id}, diap. ${q.diap}) ${q.pregunta}`)}
+   const v=el("button",0,`🖼 diap. ${q.diap}`),n=el("button",0,"Continuar →");v.onclick=()=>ver(z.id,q.diap);n.onclick=()=>{Q.i++;pintar()};add(res,el("div","card",q.explicacion),v," ",n)};o.b=b;return o});
+ ops.forEach(o=>m.append(o.b));m.append(res)}
+function mover(k){const z=MAZOS[d];if(s+k>z.s.length)ir(d+1);else if(s+k<0)ir(d-1,MAZOS[(d-1+MAZOS.length)%MAZOS.length].s.length);else ir(d,s+k)}
+$("#prev").onclick=()=>mover(-1);$("#next").onclick=()=>mover(1);
+addEventListener("keydown",e=>{if($("#dlg").open)return;if(e.key==="ArrowRight")mover(1);if(e.key==="ArrowLeft")mover(-1)});
+const [hm,hs]=location.hash.slice(1).split("/"),i0=MAZOS.findIndex(z=>z.id===hm);if(i0>=0){d=i0;s=Math.min(+hs||0,MAZOS[d].s.length)}pintar();
+</script></html>
