@@ -1,0 +1,286 @@
+= 1-caracteristicas-de-arquitectura | Características de arquitectura | 2 · Atributos de calidad
+@mapa
+Característica de arquitectura
+  3 criterios (diap. 5)
+    Especifica una consideración de diseño no de dominio
+    Influye en algún aspecto estructural del diseño
+    Crítica o importante para el éxito
+  Categorías (diap. 6-12)
+    Operacionales: availability, continuity, performance, recoverability, reliability/safety, robustness, scalability
+    Estructurales: configurability, extensibility, installability, reuse, localization, maintainability, portability, upgradeability
+    Cloud: on-demand scalability y elasticity, zone-based availability, region-based privacy
+    Transversales: accessibility, archivability, authentication, authorization, legal, privacy, security, supportability, usability
+  Se descubren desde (diap. 16-20)
+    Preocupaciones del dominio
+    Requerimientos
+    Conocimiento implícito del negocio
+## ISO/IEC 25010 (diap. 13)
+|Característica|Subcaracterísticas|
+|Functional Suitability|Completeness, Correctness, Appropriateness|
+|Performance Efficiency|Time Behaviour, Resource Utilization, Capacity|
+|Compatibility|Co-existence, Interoperability|
+|Usability|Recognizability, Learnability, Operability, User Error Protection, UI Aesthetics, Accessibility|
+|Reliability|Maturity, **Availability**, Fault Tolerance, Recoverability|
+|Security|Confidentiality, Integrity, Non-repudiation, Authenticity, Accountability|
+|Maintainability|Modularity, Reusability, Analysability, Modifiability, **Testability**|
+|Portability|Adaptability, Installability, Replaceability|
+## Traducir el dominio a "-ilidades" (diap. 19)
+|Preocupación del dominio|Características|
+|Fusiones y adquisiciones|Interoperability, scalability, adaptability, extensibility|
+|Time to market|Agility, testability, deployability|
+|Satisfacción del usuario|Performance, availability, fault tolerance, testability, deployability, agility, security|
+|Ventaja competitiva|Agility, testability, deployability, scalability, availability, fault tolerance|
+|Tiempo y presupuesto|Simplicity, feasibility|
+## La arquitectura "menos mala" (diap. 15, 17, 29)
+- Cada característica cuesta diseño y afecta a otras (más seguridad → peor rendimiento)
+- Mantener la lista **corta**; antipatrón: arquitectura genérica que soporta todo (caso Vasa)
+- Worksheet: hasta 7 driving characteristics, marcar **Top 3**; implícitas: feasibility, security, maintainability, observability
+## Kata Silicon Sandwich (diap. 22-28)
+- Secciones de un kata: descripción, usuarios, requisitos, contexto adicional
+- Explícitas: reliability, diseño y desempeño, customizability, seguridad, feasibility, internationalization, usability
+- Implícitas: disponibilidad, confiabilidad, seguridad
+
+= 2-escenarios-de-atributos-de-calidad | Escenarios y tácticas | 2 · Atributos de calidad
+## Escenario de 6 partes (diap. 6-8)
+@flujo 1 Fuente > 2 Estímulo > 3 Artefacto (en 4 Ambiente) > 5 Respuesta > 6 Medida de respuesta
+|Parte|Pregunta|
+|Fuente|¿Quién o qué genera el estímulo?|
+|Estímulo|¿Qué evento llega? (falla, ataque, petición, despliegue)|
+|Artefacto|¿Qué parte del sistema lo recibe?|
+|Ambiente|¿En qué condiciones? (normal, sobrecarga, degradado)|
+|Respuesta|¿Qué hace el sistema?|
+|Medida|¿Cómo se comprueba? **Siempre cuantificable**|
+## Problemas al hablar de atributos (diap. 4-5)
+- QA = propiedad **medible o comprobable** más allá de la función
+- Definiciones no comprobables · discusión sobre a qué cualidad pertenece · vocabularios distintos (eventos, ataques, fallas, entradas)
+## Táctica, patrón y estilo (diap. 10-13)
+@flujo Estilo (Microservicios) > Patrón arquitectónico (CQRS) > Patrón de diseño (Builder, Factory)
+- **Táctica:** decisión de diseño que afecta la respuesta ante un estímulo de un atributo
+@flujo Estímulo > Tácticas que controlan la respuesta > Respuesta
+
+= 3-desempeno | Desempeño (Performance) | 2 · Atributos de calidad
+@mapa
+Tácticas de desempeño (diap. 32)
+  Controlar la demanda (diap. 33-39)
+    Manage Work Requests: SLA de llegada, frecuencia de muestreo
+    Limit Event Response: encolar o descartar sobre una tasa máxima
+    Prioritize Events: ignorar baja prioridad
+    Reduce Computational Overhead
+    Bound Execution Times: menos precisión
+    Increase Efficiency: mejores algoritmos
+  Gestionar recursos (diap. 40-47)
+    Increase Resources
+    Introduce Concurrency: reduce tiempo bloqueado
+    Multiple Copies of Computations: réplicas + load balancer
+    Multiple Copies of Data: replicación y caché
+    Bound Queue Sizes: política de desborde
+    Schedule Resources: FIFO, prioridad fija, importancia semántica, round robin, earliest-deadline-first
+## Conceptos (diap. 4-9, 27-31)
+- Desempeño = **tiempo**. Latencia = tiempo de procesamiento + tiempo bloqueado (contención, disponibilidad, dependencia)
+- **Concurrencia:** lidiar con muchas cosas (diseño). **Paralelismo:** hacerlas a la vez (ejecución) — Rob Pike
+## Métricas (diap. 11-14, 19)
+- Tiempo de respuesta · throughput · tasa de errores · usuarios simultáneos · CPU · memoria · latencia de red · métricas de BD · E/S de disco · tiempo de gestión de errores · eficiencia de balanceo · ratio de acierto de caché
+- En escenarios: latencia, throughput, solicitudes no atendidas, jitter, uso de recursos
+## Escenarios concretos (diap. 20-24)
+|Caso|Medida|
+|500 usuarios, 2.000 solicitudes en 30 s|Latencia promedio 2 s|
+|Checkout pico: 5.000/min|p95 ≤ 1,2 s, p99 ≤ 3 s|
+|Cold start tras despliegue|máx ≤ 4 s, 0 % descartes|
+|LLM + RAG|TTFT ≤ 1,5 s, TPOT ≤ 45 ms, ≥ 300 tokens/s|
+|Batch nocturno: 40 M tx|≥ 5.000 tx/s, ≤ 3 h|
+## Patrones (diap. 49-76)
+|Patrón|Qué hace|Beneficio|Costo|
+|Service Mesh|Sidecar por servicio + control plane|Separa lo transversal, canary/A-B|Más procesos y sobrecarga|
+|Load Balancer|Punto único que reparte entre instancias|Oculta fallas, escala fácil|Cuello de botella / SPOF, se replica|
+|Throttling|Regula la tasa de entrada|Nunca sobrecarga el servicio|Buffers grandes o pérdida; difícil de añadir|
+|Map-Reduce|Map → shuffle → Reduce sobre datos masivos|Paralelismo, falla aislada|No vale con pocos datos o particiones desiguales|
+|CQRS|Separa comandos y consultas|Escala y optimiza cada lado, seguridad|Complejidad, **consistencia eventual**|
+## CQRS en diagrama (diap. 69-73)
+@flujo Commands > Domain logic > Write store > sincroniza > Read store > Queries (DTOs)
+- Básico: dos modelos en un mismo data store. Avanzado: dos data stores.
+## Map-Reduce (diap. 61-65)
+@flujo Input > Split > Map (clave, valor) > Combine / Partition > Reduce
+## Core Web Vitals (diap. 79)
+|Métrica|Bueno|Pobre|
+|LCP (carga)|≤ 2,5 s|> 4,0 s|
+|INP (interactividad)|≤ 200 ms|> 500 ms|
+|CLS (estabilidad visual)|≤ 0,1|> 0,25|
+## Tipos de pruebas (diap. 80)
+|Prueba|Objetivo|
+|Load|Carga esperada|
+|Endurance / soak|Estabilidad prolongada|
+|Stress|Encontrar el punto de quiebre|
+|Peak / spike|Picos súbitos|
+
+= 4-disponibilidad | Disponibilidad (Availability) | 2 · Atributos de calidad
+@mapa
+Tácticas de disponibilidad (diap. 21)
+  Detectar fallas (diap. 22-30)
+    Monitor
+    Ping/Echo: el monitor pregunta
+    Heartbeat: el componente avisa
+    Timestamp: secuencias incorrectas
+    Condition Monitoring: checksums
+    Sanity Checking: salidas razonables
+    Voting: comparar varias fuentes
+    Exception Detection
+    Self-Test
+  Recuperar: preparación y reparación (diap. 31-36)
+    Redundant Spare
+    Rollback: volver a un checkpoint
+    Exception Handling
+    Software Upgrade: sin afectar el servicio
+    Retry: fallas transitorias, con límite
+    Ignore Faulty Behavior
+    Graceful Degradation: conservar lo crítico
+    Reconfiguration: reasignar responsabilidades
+  Recuperar: reintroducción (diap. 37-38)
+    Shadow: operar oculto antes de activar
+    State Resynchronization
+    Escalating Restart
+    Nonstop Forwarding
+  Prevenir (diap. 39-42)
+    Removal from Service: reinicio terapéutico
+    Transactions: ACID, 2PC
+    Predictive Model
+    Exception Prevention
+    Increase Competence Set
+## Defecto → error → falla (diap. 4-6)
+@flujo Fault (defecto: la causa) > Error (estado intermedio) > Failure (falla: desviación visible)
+- Disponibilidad = enmascarar o reparar defectos para que no sean fallas. Los defectos se previenen, toleran, eliminan o pronostican.
+## Métricas (diap. 9-11, 15)
+- **A = MTBF / (MTBF + MTTR)** = uptime / (uptime + downtime) × 100
+- MTTR ≈ MTTD (detección) + reparación. El downtime **programado** no cuenta. SLA = nivel garantizado + penalizaciones
+## Los nueves (diap. 12-13)
+|Disp.|Año|Mes|Ejemplo|
+|99 %|3,65 días|7,2 h|Batch, ETL|
+|99,9 %|8,76 h|43,8 min|Herramientas internas|
+|99,95 %|4,38 h|21,6 min|E-commerce, POS|
+|99,99 %|52,6 min|4,32 min|Video, broadcast|
+|99,999 %|5,26 min|25,9 s|ATM, telecom|
+## Redundant Spare (diap. 44-48)
+|Tipo|Cómo|Recuperación|Costo|
+|Activa (hot)|Todos procesan las mismas entradas|milisegundos|mayor|
+|Pasiva (warm)|Solo el activo procesa y envía estado periódico|intermedia|medio|
+|Spare (cold)|Apagado hasta el failover|lenta (MTTR alto)|menor|
+## Circuit Breaker (diap. 50-54)
+@html
+<div class="estados"><span class="v">CLOSED<small>pasan las llamadas y cuenta fallas</small></span><em>umbral de fallas →</em><span class="r">OPEN<small>falla de inmediato; corre un timer</small></span><em>vence el timer →</em><span class="a">HALF-OPEN<small>prueba: éxito → Closed · falla → Open</small></span></div>
+@fin
+- Evita reintentos infinitos y fallas en cascada. Riesgo: timeout largo = latencia; corto = falsos positivos.
+## RPO y RTO (diap. 56)
+@flujo ← RPO: datos que puedo perder > DESASTRE > RTO: tiempo para recuperarme →
+## Estrategias de DR (diap. 57-61)
+|Estrategia|RPO/RTO|Estado secundario|Costo|
+|Backup & Restore|horas|solo respaldos|$|
+|Pilot Light|decenas de min|datos vivos, servicios apagados|$$|
+|Warm Standby|minutos|servicios a capacidad reducida|$$$|
+|Multi-site activo/activo|casi tiempo real|todo vivo|$$$$|
+## Extras (diap. 14, 62-63)
+- Durabilidad ≠ disponibilidad; el SLA es menor que la disponibilidad de diseño (S3)
+- **Chaos engineering:** inyectar fallos y aprender; Netflix Chaos Monkey
+
+= 5-seguridad | Seguridad (Security) | 2 · Atributos de calidad
+@mapa
+Tácticas de seguridad (diap. 19)
+  Detectar ataques (diap. 20-23)
+    Detect Intrusion: firmas conocidas
+    Detect Service Denial: perfiles de DoS
+    Verify Message Integrity: checksum, hash
+    Detect Message Delivery Anomalies: man-in-the-middle
+  Resistir (diap. 24-32)
+    Identify Actors
+    Authenticate Actors: 2FA, certificados, CAPTCHA
+    Authorize Actors: permisos
+    Limit Access: DMZ, firewalls
+    Limit Exposure: menos datos por punto de acceso
+    Encrypt Data
+    Separate Entities
+    Validate Input: SQLi, XSS
+    Change Credential Settings
+  Reaccionar (diap. 33-35)
+    Revoke Access
+    Restrict Login: bloqueo tras intentos fallidos
+    Inform Actors
+  Recuperarse (diap. 36-37)
+    Audit: rastro de acciones
+    Nonrepudiation: firmas digitales
+## CIA y privacidad (diap. 4-9)
+|Propiedad|Significado|
+|Confidencialidad|Sin acceso no autorizado|
+|Integridad|Sin manipulación no autorizada|
+|Disponibilidad|Disponible para uso legítimo|
+- Privacidad: limitar el acceso a **PII**; GDPR; definición NIST
+## Escenario (diap. 11-16)
+- Empleado descontento remoto intenta modificar la tabla de pagos en operación normal → se detecta y audita → datos restaurados en **un día**
+## Patrones (diap. 39-50)
+|Patrón|Qué hace|Costo|
+|Intercepting Validator|Envoltorio entre origen y destino que valida mensajes|Latencia; actualizar patrones|
+|IPS|Analiza y **bloquea** actividad sospechosa|Base de firmas, rendimiento|
+|Security Gateway|Punto central: authN, authZ, validación, TLS, auditoría|SPOF y latencia|
+## IDS vs IPS (diap. 43)
+|IDS|IPS|
+|Fuera de línea (copia del tráfico)|En línea|
+|Detecta y **alerta**|Detecta y **bloquea**|
+## Cifrado (diap. 53)
+|Simétrico|Asimétrico|
+|Misma llave|Pública cifra, privada descifra|
+|Rápido, masivo (PII, tokenización)|Lento (TLS handshake)|
+|Problema: gestión de llaves|Riesgo: perder la privada|
+## Zero Trust y nube (diap. 54-57)
+- Sin confianza implícita por ubicación o propiedad; autenticar y autorizar sujeto y dispositivo antes de cada sesión (NIST 800-207)
+@flujo Usuario + dispositivo > Punto de decisión (IdP, políticas) > Punto de aplicación > Recurso
+- AWS: cliente = seguridad **en** la nube (datos, IAM, SO, red); AWS = seguridad **de** la nube (hardware, regiones)
+## OWASP Top 10 2025 (diap. 59)
+- A01 Broken Access Control · A02 Security Misconfiguration · A03 Software Supply Chain · A04 Cryptographic Failures · A05 Injection · A06 Insecure Design · A07 Authentication Failures · A08 Software/Data Integrity · A09 Logging & Alerting · A10 Exceptional Conditions
+## OWASP LLM (diap. 60)
+- 01 Prompt Injection · 02 Info Disclosure · 03 Supply Chain · 04 Data/Model Poisoning · 05 Output Handling · 06 Excessive Agency · 07 System Prompt Leakage · 08 Vector/Embedding · 09 Misinformation · 10 Unbounded Consumption
+## SAST vs DAST (diap. 61-65)
+||SAST|DAST|
+|Caja|Blanca|Negra|
+|Necesita|Código, sin ejecutar|App corriendo, sin código|
+|Cuándo|Temprano, barato de corregir|Tarde, caro|
+|Detecta runtime|No|Sí|
+
+= 6-desplegabilidad | Desplegabilidad (Deployability) | 2 · Atributos de calidad
+@mapa
+Desplegabilidad
+  Tácticas (diap. 14-20)
+    Gestionar el pipeline
+      Scale Rollouts: gradual por subconjuntos
+      Script Deployment Commands: como código
+      Rollback
+    Gestionar el sistema desplegado
+      Manage Service Interactions: varias versiones
+      Package Dependencies: contenedores, pods, VM
+      Toggle Features: apagar en runtime
+  Patrones (diap. 24-52)
+    Estructurar: microservicios
+    Reemplazo total: blue/green, rolling upgrade
+    Reemplazo parcial: canary, A/B
+## Definición (diap. 5-7)
+- Desplegar **y revertir** con tiempo y esfuerzo predecibles y aceptables. Despliegues **granulares, controlables, eficientes**
+- Escenario: nueva versión de authN en producción en ≤ 40 h y ≤ 120 horas-persona, sin defectos ni violar SLA (diap. 12)
+## Feature toggles (diap. 21-22)
+|Tipo|Vida|Cambia|
+|Release|días-semanas|con despliegue|
+|Experiment (A/B)|semanas-meses|por solicitud|
+|Ops|meses-años|reconfiguración en runtime|
+|Permission|años|por solicitud/usuario|
+@flujo Toggle point > Toggle router (+ context) > Toggle configuration
+## Blue/green vs rolling vs canary (diap. 32-47)
+@html
+<div class="deploy"><div><b>Blue/green</b><p><i class="old">v1</i><i class="old">v1</i><i class="old">v1</i></p><p>⇅ el balanceador cambia todo de una vez</p><p><i class="new">v2</i><i class="new">v2</i><i class="new">v2</i></p></div><div><b>Rolling upgrade</b><p><i class="new">v2</i><i class="old">v1</i><i class="old">v1</i></p><p>reemplaza instancias una a una</p></div><div><b>Canary</b><p><i class="old">v1 · 95 %</i><i class="new">v2 · 5 %</i></p><p>sube el tráfico si va bien</p></div></div>
+@fin
+||Blue/green|Rolling|
+|Recursos máx.|2N|N+1|
+|Versiones activas|una a la vez|ambas (inconsistencia temporal, desajuste de interfaz)|
+- Inconsistencia temporal → Manage Service Interactions. Desajuste de interfaz → extender sin romper + mediador (diap. 41-42)
+## Canary vs A/B (diap. 44-52)
+|Canary|A/B|
+|Control de calidad: ¿falla?|Negocio: ¿cuál alternativa rinde más?|
+|Pocos usuarios; costo mínimo; requiere estrategia de evaluación|Implementar alternativas (una se descarta)|
+- A/B en 4 pasos: hipótesis → cambios → métricas → duración
+## Microservicios para desplegar (diap. 25-30)
+- + despliegue independiente, tecnología por equipo, escala fácil
+- − sobrecarga de red, discovery, transacciones complejas, control intelectual, diseñar granularidad

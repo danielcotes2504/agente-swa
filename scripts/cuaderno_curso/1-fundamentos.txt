@@ -1,0 +1,92 @@
+= 1-fundamentos | Fundamentos I | 1 · Fundamentos
+@mapa
+Arquitectura de software
+  4 dimensiones (diap. 12-16)
+    Características: las "-ilidades"
+    Estilo: punto de partida estructural
+    Componentes lógicos: comportamiento
+    Decisiones: reglas de construcción
+  3 leyes (diap. 19)
+    Todo es un trade-off
+    El porqué importa más que el cómo
+    Las decisiones son un espectro, no binarias
+  Ley de Conway (diap. 17-18)
+    El diseño copia la comunicación de la organización
+## Definiciones (diap. 5-9)
+|Fuente|Idea clave|
+|Kruchten / RUP|Conjunto de decisiones significativas sobre organización, elementos, interfaces, comportamiento y estilo|
+|Ralph Johnson|"Es sobre lo importante… sea lo que sea"|
+|IEEE 42010|Conceptos o propiedades fundamentales del sistema en su entorno: elementos, relaciones y principios de diseño y evolución|
+|Bass et al. (SAiP 4ª ed.)|Conjunto de **estructuras** necesarias para razonar sobre el sistema: elementos, relaciones y propiedades|
+## Implicaciones de la definición (diap. 10)
+- Es un conjunto de estructuras y es una **abstracción**
+- Todo sistema tiene arquitectura; no todas son buenas
+- Incluye el comportamiento · arquitectura ≠ diseño
+## Las 4 dimensiones como edificio (diap. 12-16)
+@html
+<div class="marco"><div class="arr">Características (availability, scalability, security…)</div><div class="izq">Decisiones (p. ej. capas cerradas)</div><div class="cen">Sistema</div><div class="der">Estilo (capas, microservicios…)</div><div class="aba">Componentes lógicos (dominios, entidades, workflows)</div></div>
+@fin
+## Capas cerradas y abiertas: ejemplo de decisión (diap. 16)
+@capas Presentation :cerrada > Business :cerrada > Services :abierta > Persistence :cerrada > Database :cerrada
+- Regla: solo Business y Services acceden a Persistence. Presentation **no** puede saltar una capa cerrada.
+## Por qué importa la arquitectura: 13 razones (diap. 22-25)
+- Inhibe o habilita atributos de calidad · gestiona el cambio · predice cualidades temprano · mejora la comunicación
+- Contiene las decisiones más tempranas y difíciles de cambiar · impone restricciones · se relaciona con la estructura organizacional
+- Base para desarrollo incremental · razonar sobre costo y cronograma · modelo reutilizable (línea de productos)
+- Centra en ensamblar componentes · reduce complejidad al limitar alternativas · sirve para formar nuevos miembros
+
+= 2-fundamentos | Fundamentos II: el arquitecto | 1 · Fundamentos
+@mapa
+Rol del arquitecto
+  8 expectativas (diap. 6-9)
+    Tomar decisiones
+    Analizar continuamente la arquitectura
+    Estar al día con tendencias
+    Velar por el cumplimiento
+    Exposición y experiencia diversa
+    Conocer el dominio de negocio
+    Habilidades interpersonales
+    Navegar la política
+  Pensamiento arquitectónico
+    Arquitectura vs diseño (diap. 19-21)
+    Amplitud > profundidad (diap. 22-25)
+    Analizar trade-offs (diap. 27-28)
+    Entender el negocio (diap. 29)
+    Equilibrar con la codificación (diap. 30)
+## Arquitectura ↔ diseño (diap. 19-21)
+@html
+<div class="espectro"><span><b>Arquitectura</b><br>trade-offs significativos · alto esfuerzo · estratégico</span><i></i><span><b>Diseño</b><br>trade-offs insignificantes · bajo esfuerzo · táctico</span></div>
+@fin
+- Es un **continuo**, no dos cajas. El modelo "por encima del muro" falla; se necesita colaboración, liderazgo y mentoría.
+## Pirámide del conocimiento (diap. 22-26)
+@html
+<div class="piramide"><div style="width:35%">Lo que sabes (hay que mantenerlo)</div><div style="width:60%">Lo que sabes que no sabes</div><div style="width:90%">Lo que no sabes que no sabes</div></div>
+@fin
+- El arquitecto privilegia **amplitud técnica** sobre profundidad. Técnica de los 20 minutos diarios (InfoQ, DZone, Tech Radar).
+## Cuándo diseñar (diap. 12)
+|Enfoque|Esfuerzo de diseño|
+|BDUF|Gran pico al inicio, luego casi nada|
+|Emergente|Poco y constante, sin diseño inicial|
+|Iteración 0|Pico moderado al inicio y luego decrece|
+## Continuous Architecture: 7 principios (diap. 13)
+- Productos, no solo proyectos · actividad de equipo · visión holística
+- Decidir en el **último momento responsable** · validar **implementando** · priorizar por riesgo · responsabilidad compartida (operabilidad)
+## Trade-off clásico: colas vs tópico (diap. 27-28)
+|Colas (point-to-point)|Tópico (publish-subscribe)|
+|El productor envía a cada cola|Publica una vez|
+|Contratos, seguridad, monitoreo y escalado por consumidor (_libro_)|Más extensible: agregar consumidores sin tocar el productor (_libro_)|
+- "Programmers know the benefits of everything and the trade-offs of nothing. Architects need to understand both."
+## Roles de arquitecto (diap. 18)
+|Rol|Tecnológico|Estratégico|
+|Business Architect|bajo|máximo|
+|Enterprise Architect (TOGAF, Zachman)|medio|alto|
+|Solution Architect|medio|medio|
+|Technical Architect|máximo|mínimo|
+## TOGAF: 4 dominios (diap. 17)
+@capas Business > Data > Application > Technology
+- Pilares: Governance y Standards
+## POC vs Prototipo vs Piloto vs MVP (diap. 31)
+||POC|Prototipo|Piloto|MVP|
+|Objetivo|Demostrar factibilidad|Visualizar la idea|Probar en contexto real|Adaptarse al feedback|
+|Tiempo|Días-semanas|Varias semanas|Semanas a 2 meses|Varios meses|
+|Audiencia|Equipo técnico|Devs y stakeholders|Usuarios, decisores|Usuarios finales|

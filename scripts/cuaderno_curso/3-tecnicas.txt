@@ -1,0 +1,127 @@
+= 1-asr | ASR, QAW y árbol de utilidad | 3 · Técnicas
+@mapa
+ASR: requisito que cambiaría drásticamente la arquitectura (diap. 10)
+  Decisión arquitectónicamente significativa, Nygard (diap. 5-8)
+    Estructura
+    Características no funcionales
+    Dependencias
+    Interfaces
+    Técnicas de construcción
+  Cómo recolectar (diap. 11-33)
+    Documentos de requisitos
+    Entrevistas y QAW
+    Objetivos de negocio
+    Árbol de utilidad
+## QAW en 7 pasos (diap. 18-24)
+@flujo 1 Misión de negocio > 2 Plano arquitectónico > 3 Drivers > 4 Lluvia de escenarios > 5 Consolidar > 6 Priorizar (votos = 30 % de escenarios) > 7 Refinar a 6 partes
+- Se hace **antes** de que la arquitectura esté completa
+## Árbol de utilidad (diap. 28-33)
+@mapa
+Utilidad
+  Performance
+    Latency (M,M): historial 24 h en < 1 s
+    Peak load (H,H): recolectar datos en 5 min
+  Usability
+    Learnability (L,L): operar con < 8 h de capacitación
+  Availability
+    SW failure (H,H): reanudar en < 30 s
+  Security
+    Authentication (H,M): detectar 99,999 % de intentos no autorizados
+- Estructura: Utilidad → atributo → refinamiento → escenario (**valor de negocio, riesgo técnico**) en H/M/L
+- (H,H) primero. Rama sin escenario → investigar. Demasiados (H,H) → ¿es alcanzable?
+## Objetivos de negocio (diap. 26-27)
+- Pueden generar requisitos de calidad, afectar la arquitectura sin QA, o no influir
+## Qué buscar en documentos (diap. 13-15)
+- Uso, tiempo, externos, redes, orquestación, seguridad, datos, recursos, gestión de proyecto, hardware, flexibilidad, tecnologías nombradas
+
+= 2-diseño-add | Attribute-Driven Design (ADD) | 3 · Técnicas
+## ADD 3.0 en 7 pasos (diap. 8-23)
+@flujo 1 Revisar entradas > 2 Objetivo de la iteración (drivers) > 3 Elegir elementos a refinar > 4 Elegir conceptos de diseño > 5 Instanciar, asignar responsabilidades, interfaces > 6 Bocetar vistas y registrar decisiones > 7 Analizar y revisar el objetivo
+- Se itera del **2 al 7**. Que el riesgo guíe cuántas iteraciones (diap. 24)
+- Las decisiones se toman sobre todo en los pasos **4 y 5**; el 4 es probablemente el más difícil
+@mapa
+ADD
+  Drivers (entradas, diap. 6 y 9)
+    Propósito del diseño
+    Funcionalidad primaria
+    Escenarios de calidad
+    Restricciones
+    Preocupaciones
+  Conceptos de diseño
+    Arquitecturas de referencia
+    Componentes externos
+    Tácticas
+    Patrones
+  Estructuras (salida)
+    Module
+    Component-and-Connector
+    Allocation
+## Detalles que preguntan (diap. 11-14, 19-22)
+- Refinar = descomponer (top-down), combinar (bottom-up) o mejorar. Greenfield: se parte del sistema completo
+- En sistemas totalmente nuevos se puede invertir el orden de pasos 2 y 3
+- "Bocetar" = documentación preliminar. Mejor que **otra persona** revise el diseño
+
+= 3-diagramacion | Diagramación: UML, 4+1, C4, ArchiMate | 3 · Técnicas
+- **Consistencia representacional:** mostrar la relación de la parte con el todo antes de cambiar de vista (diap. 4)
+## UML (diap. 6-10)
+@mapa
+UML
+  Estructura
+    Class, Component, Object, Profile
+    Composite Structure, Deployment, Package
+  Comportamiento
+    Activity, Use Case, State Machine
+    Interaction: Sequence, Communication, Overview, Timing
+## 4+1 de Kruchten, 1995 (diap. 13-17)
+@html
+<div class="cuatro"><div><b>Lógica</b>usuario final · funcionalidad<small>Class, Object, Component, Package</small></div><div><b>Desarrollo (implementación)</b>programadores · gestión del software<small>Component, Package</small></div><span>+1 Escenarios<small>Use Case</small></span><div><b>Proceso</b>integradores · desempeño, escalabilidad<small>Activity, Sequence, Timing, State</small></div><div><b>Física (despliegue)</b>ing. de sistemas · topología<small>Deployment</small></div></div>
+@fin
+## C4 de Simon Brown (diap. 19-29)
+@flujo 1 Contexto: personas y sistemas > 2 Contenedores: apps y almacenes desplegables > 3 Componentes dentro de un contenedor > 4 Código: clases UML
+- Diagramas complementarios: **dinámico** (flujo numerado) y de **despliegue** (nodos)
+- Contenedor ≠ Docker: es una app o almacén de datos (SPA, API, esquema BD, bucket)
+## ArchiMate (diap. 31-39)
+- Estándar de The Open Group, arquitectura **empresarial**; "lo más pequeño posible"; alineado con TOGAF ADM
+|Capa|Estructura activa|Comportamiento|Estructura pasiva|
+|Business|Actor, role, collaboration|Process, function, service, event|Business object, contract, product|
+|Application|Component, interface|Application service, function|Data object|
+|Technology|Node, device, system software, network|Infrastructure service|Artifact|
+
+= 4-decisiones-de-arquitectura | Decisiones y ADR | 3 · Técnicas
+## Antipatrones de decisión (diap. 6-11)
+|Antipatrón|Problema|Solución|
+|Covering Your Assets|Evita o difiere decidir por miedo|Último momento responsable + colaborar con devs|
+|Groundhog Day|Se rediscute porque no se justificó|Justificación técnica **y de negocio** (costo, time to market, satisfacción, estrategia)|
+|Email-Driven Architecture|La decisión se pierde en correos|Único sistema de registro + enlace; avisar solo a interesados|
+## Plantilla ADR, Nygard 2011 (diap. 12-24)
+@html
+<div class="adr"><p><b>Título</b>numerado y corto: "42. Mensajería asíncrona entre pedido y pago"</p><p><b>Estado</b>Proposed · Accepted · Superseded (by N)</p><p><b>Contexto</b>¿qué me obliga a decidir? fuerzas y alternativas</p><p><b>Decisión</b>voz afirmativa ("usaremos…") + el <u>porqué</u></p><p><b>Consecuencias</b>impactos buenos y malos, trade-offs</p><p><b>Cumplimiento</b>(recomendado) manual o fitness function</p><p><b>Notas</b>(recomendado) autor, aprobado por, fechas</p></div>
+@fin
+## Ciclo de un ADR, AWS (diap. 28)
+@flujo Identificar decisión > Dueño redacta (Proposed) > Revisión del equipo > Accepted / Rejected (con razón) / acciones y nueva revisión
+## Almacenamiento (diap. 25-27)
+- Un archivo por decisión; en Git o wiki. Carpetas: application/, integration/, enterprise/. Sirve como documentación
+## Ejemplo ADR 76 (diap. 29-36)
+- Subastas: **pub/sub asíncrono** entre Bid Capture, Streamer y Tracker. Consecuencia: colas en cluster y HA; eventos saltan la seguridad de la API (aceptado por el ARB)
+
+= 5-analisis-de-riesgos | Análisis de riesgos | 3 · Técnicas
+@mapa
+Riesgo de arquitectura
+  Ciclo (diap. 9)
+    Identificar, analizar, priorizar, tratar, monitorear
+  Tratamiento
+    Evitar, mitigar, transferir, aceptar (ADR)
+  Risk storming (diap. 19-30)
+    Identificación individual
+    Consenso colaborativo
+    Mitigación con stakeholders
+## Matriz impacto × probabilidad (diap. 11-12)
+@html
+<table class="matriz"><tr><th>Impacto \ Prob.</th><th>Baja 1</th><th>Media 2</th><th>Alta 3</th></tr><tr><th>Bajo 1</th><td class="v">1</td><td class="v">2</td><td class="a">3</td></tr><tr><th>Medio 2</th><td class="v">2</td><td class="a">4</td><td class="r">6</td></tr><tr><th>Alto 3</th><td class="a">3</td><td class="r">6</td><td class="r">9</td></tr></table>
+@fin
+@guia riesgos-y-evaluacion A
+
+= 6-evaluacion-de-arquitectura | Evaluación de arquitectura (ATAM) | 3 · Técnicas
+## Los 9 pasos de ATAM (diap. 12-17)
+@flujo 1 Presentar ATAM > 2 Drivers de negocio > 3 Arquitectura > 4 Identificar enfoques > 5 Árbol de utilidad > 6 Analizar enfoques > 7 Lluvia y voto de escenarios > 8 Analizar otra vez > 9 Resultados
+@guia riesgos-y-evaluacion B
