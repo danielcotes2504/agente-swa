@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuaderno de Tendencias · Arquitectura de Software</title>
+<style>
+:root{--papel:#f6f1e7;--hoja:#fffdf8;--tinta:#25222b;--suave:#6d6876;--linea:#e4dccb;--acento:#5b45d6;--marca:#ffe066;--sombra:0 1px 2px #0000000d,0 8px 24px #4a3b1a12}
+@media(prefers-color-scheme:dark){:root{--papel:#15141a;--hoja:#1e1c25;--tinta:#ebe8f2;--suave:#9d98ab;--linea:#322f3d;--acento:#a595ff;--marca:#ffd43b;--sombra:0 8px 24px #0006}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--papel);color:var(--tinta);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Ubuntu,sans-serif}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--papel) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea);padding:14px 20px 10px}
+.w{max-width:1040px;margin:auto}
+h1{font:700 21px Georgia,"Times New Roman",serif;margin-bottom:10px}
+h1 small{font:400 13px system-ui;color:var(--suave);margin-left:8px}
+.busca{position:relative}
+input{width:100%;font:inherit;font-size:19px;padding:13px 90px 13px 18px;border-radius:14px;border:2px solid var(--linea);background:var(--hoja);color:var(--tinta);box-shadow:var(--sombra);outline:0}
+input:focus{border-color:var(--acento)}
+input::-webkit-search-cancel-button{display:none}
+#limpiar{position:absolute;right:10px;top:50%;translate:0 -50%}
+button{font:inherit;cursor:pointer;color:inherit}
+#limpiar,.chip{border:1px solid var(--linea);background:var(--hoja);border-radius:99px;padding:3px 11px;font-size:12.5px;white-space:nowrap}
+#chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 2px}
+@media(max-width:700px){#chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}}
+.chip{--c:var(--acento)}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+main{max-width:1040px;margin:auto;padding:20px}
+h2{font:700 17px Georgia,serif;margin:22px 0 10px;display:flex;gap:8px;align-items:baseline}
+h2 span{font:12px system-ui;color:var(--suave)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{background:var(--hoja);border:1px solid var(--linea);border-left:5px solid var(--c);border-radius:12px;padding:12px 14px;box-shadow:var(--sombra);text-align:left}
+button.card:hover{translate:0 -2px;border-color:var(--c)}
+.eti{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c);margin-bottom:4px;background:none;border:0;padding:0}
+.lista{display:grid;gap:9px}
+mark{background:var(--marca);color:#201c10;border-radius:3px;padding:0 1px}
+code{font-size:.9em;background:var(--linea);border-radius:4px;padding:0 4px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13.5px;margin-top:7px}
+dt{color:var(--suave)}
+.diap{display:grid;grid-template-columns:230px 1fr;gap:14px;cursor:pointer;width:100%}
+.diap img{width:100%;border-radius:7px;border:1px solid var(--linea);background:#fff}
+.diap p{font-size:13.5px;color:var(--suave);white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:620px){.diap{grid-template-columns:1fr}}
+.vacio{text-align:center;color:var(--suave);padding:36px}
+.aviso{font-size:13px;color:var(--suave);margin-bottom:8px}
+dialog{margin:auto;width:min(1100px,96vw);max-height:94vh;border:1px solid var(--linea);border-radius:16px;background:var(--hoja);color:var(--tinta);padding:16px}
+dialog::backdrop{background:#000a}
+dialog img{width:100%;max-height:66vh;object-fit:contain;background:#fff;border-radius:8px}
+.barra{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.barra b{flex:1}
+#vtxt{white-space:pre-line;font-size:14px;margin-top:10px}
+@media print{header,dialog,.noimp{display:none}body{background:#fff;color:#000;font-size:11px}.grid{display:block}.card{box-shadow:none;break-inside:avoid;margin-bottom:6px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>📓 Cuaderno de Tendencias<small>Arquitectura de Software · PUJ</small></h1>
+<div class="busca"><input id="q" type="search" placeholder="Busca: rego, supervisión, N+1, cell router, 120 ms…" autocomplete="off" autofocus><button id="limpiar">Esc ✕</button></div>
+<nav id="chips"></nav>
+</div></header>
+<main id="m"></main>
+<dialog id="v"><div class="barra"><b id="vtit"></b><button class="chip" id="ant">← anterior</button><button class="chip" id="sig">siguiente →</button><button class="chip" id="cerrar">cerrar</button></div><img id="vimg" alt=""><div id="vtxt"></div></dialog>
+<script>
+const D=/*DATOS*/null;
+const $=s=>document.querySelector(s);
+const COL=["#5b45d6","#d6455d","#0f8a7e","#c2710c","#2574c9","#a63fb0","#4d8a1f","#c44a1c","#0b7fa3","#7a5c2e","#b83280","#3b5bdb","#5c7c0a"];
+D.fichas.forEach((f,i)=>f.c=COL[i%COL.length]);
+/* sin tildes ni mayúsculas, conservando la longitud para poder resaltar */
+const norm=s=>Array.from({length:s.length},(_,i)=>(s[i].normalize("NFD")[0]||s[i]).toLowerCase()[0]).join("");
+const SIN=[["celda","cell"],["traza","trace"],["buzon","mailbox"],["fragmento","chunk"],["cuantizacion","quantization"],["destilacion","distillation"],["latencia","latency"],["politica","policy"],["microfrontend","micro frontend","mfe"],["desventaja","trade-off"],["ventaja","trade-off"],["disponibilidad","availability"],["otel","opentelemetry"]];
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+/* coincide al inicio de palabra; con 5+ letras también en medio */
+const patron=t=>new RegExp((t.length<5&&/^\w/.test(t)?"(?<![a-z0-9])":"")+reEsc(t),"g");
+function terminos(q){return norm(q).split(/\s+/).filter(Boolean).map(t=>{
+ const g=SIN.find(g=>g.includes(t));return (g?[t,...g]:[t]).map(patron)})}
+function puntuar(texto,ts,todos){let p=0,h=0;for(const g of ts){let c=0;for(const r of g){r.lastIndex=0;c+=(texto.match(r)||[]).length}if(c){h++;p+=10+Math.min(c,5)}}
+ return (todos?h===ts.length:h>0)?p+h*100:0}
+function resaltar(s,ts){const n=norm(s),z=[];for(const g of ts)for(const r of g)for(const m of n.matchAll(r))z.push([m.index,m.index+m[0].length]);
+ z.sort((a,b)=>a[0]-b[0]);let o="",u=0;for(const[a,b]of z){if(b<=u)continue;const i=Math.max(a,u);o+=esc(s.slice(u,i))+"<mark>"+esc(s.slice(i,b))+"</mark>";u=b}return o+esc(s.slice(u))}
+function md(s,ts){return s.split(/(\*\*.+?\*\*|`.+?`|_.+?_)/).map(p=>{
+ if(p.startsWith("**"))return"<b>"+md(p.slice(2,-2),ts)+"</b>";
+ if(p.startsWith("`"))return"<code>"+resaltar(p.slice(1,-1),ts)+"</code>";
+ if(/^_.+_$/.test(p))return"<i>"+md(p.slice(1,-1),ts)+"</i>";
+ return resaltar(p,ts)}).join("")}
+const plano=s=>norm(s.replace(/\*\*|`/g,""));
+const notas=[],diaps=[];
+D.fichas.forEach(f=>{
+ f.notas.forEach(x=>notas.push({f,texto:x,tipo:f.nombre,b:plano(x),extra:plano(f.nombre+" "+f.id)}));
+ f.diaps.forEach((d,i)=>diaps.push({f,d,i,b:norm(d.t),extra:plano(f.nombre+" "+f.id)}))});
+D.extras.forEach(e=>notas.push({f:null,texto:e.texto,tipo:e.tipo,b:plano(e.texto),extra:norm(e.tipo)}));
+let filtro=null;
+function buscar(lista,ts,todos){return lista.filter(x=>!filtro||x.f===filtro||(!x.f&&x.b.includes(norm(filtro.nombre.split(" ")[0])))).map(x=>{
+ const cuerpo=puntuar(x.b,ts,false);if(!cuerpo)return[0,x];const p=puntuar(x.b+" "+x.extra,ts,todos);return[p?p+cuerpo:0,x]}).filter(a=>a[0]).sort((a,b)=>b[0]-a[0]).map(a=>a[1])}
+function fragmento(t,ts){const l=t.split("\n"),n=l.map(norm);let i=n.findIndex(x=>ts.some(g=>g.some(r=>(r.lastIndex=0,r.test(x)))));i=Math.max(0,i-2);return(i?"…\n":"")+l.slice(i,i+7).join("\n")+(l.length>i+7?"\n…":"")}
+const tarjeta=(x,ts)=>`<article class="card" style="--c:${x.f?x.f.c:"var(--suave)"}"><button class="eti" ${x.f?`data-f="${x.f.id}"`:""}>${esc(x.tipo)}</button><div>${md(x.texto,ts)}</div></article>`;
+const tdiap=(x,ts)=>`<button class="card diap" style="--c:${x.f.c}" data-d="${x.f.id}:${x.i}">${x.d.img?`<img loading="lazy" src="${x.d.img}" alt="">`:"<span></span>"}<span><span class="eti">${esc(x.f.nombre)} · diap. ${x.d.n}</span><p>${resaltar(fragmento(x.d.t,ts),ts)}</p></span></button>`;
+const resumen=f=>`<dl><dt>Problema</dt><dd>${md(f.problema||"",[])}</dd><dt>Idea</dt><dd>${md(f.idea||"",[])}</dd><dt>Mejora</dt><dd>${md(f.mejora||"",[])}</dd><dt>Cuesta</dt><dd>${md(f.cuesta||"",[])}</dd></dl>`;
+const seccion=(t,n,h,cl="lista")=>`<h2>${t}<span>${n}</span></h2><div class="${cl}">${h}</div>`;
+function pintar(){
+ const q=$("#q").value.trim(),ts=terminos(q);let h="";
+ if(q){
+  let N=buscar(notas,ts,true),S=buscar(diaps,ts,true);
+  if(!N.length&&!S.length&&ts.length>1){N=buscar(notas,ts,false);S=buscar(diaps,ts,false);if(N.length||S.length)h='<p class="aviso">No hay nada con todas las palabras; muestro coincidencias parciales.</p>'}
+  if(N.length)h+=seccion("⚡ Respuesta rápida",N.length,N.slice(0,20).map(x=>tarjeta(x,ts)).join(""));
+  if(S.length)h+=seccion("🖼️ En las diapositivas",S.length,S.slice(0,30).map(x=>tdiap(x,ts)).join(""));
+  if(!N.length&&!S.length)h='<p class="vacio">Sin resultados. Prueba con menos letras o con el término en inglés.</p>';
+ }else if(filtro){
+  const f=filtro;
+  h=`<h2>${esc(f.nombre)}</h2><article class="card" style="--c:${f.c}">${resumen(f)}</article>`+
+   seccion("📝 Ficha",f.notas.length,notas.filter(x=>x.f===f).map(x=>tarjeta(x,[])).join(""))+
+   `<div class="noimp">${seccion("🖼️ Diapositivas",f.diaps.length,diaps.filter(x=>x.f===f).map(x=>tdiap(x,[])).join(""))}</div>`;
+ }else{
+  h=seccion("🗺️ Mapa rápido",D.fichas.length,D.fichas.map(f=>`<button class="card" style="--c:${f.c}" data-f="${f.id}"><span class="eti">${esc(f.nombre)}</span>${resumen(f)}</button>`).join(""),"grid")+
+   ["Confusión","Números"].map(t=>{const l=notas.filter(x=>!x.f&&x.tipo===t);return seccion(t==="Números"?"🔢 Números que suelen salir":"🤔 Confusiones probables",l.length,l.map(x=>tarjeta(x,[])).join(""),"grid")}).join("");
+ }
+ $("#m").innerHTML=h;
+ $("#chips").querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===(filtro?filtro.id:"")));
+}
+$("#chips").innerHTML=`<button class="chip" data-f="">Todas</button>`+D.fichas.map(f=>`<button class="chip" style="--c:${f.c}" data-f="${f.id}">${esc(f.nombre.split(" — ")[0])}</button>`).join("");
+let act=null;
+function ver(f,i){act=[f,i];const d=f.diaps[i];$("#vtit").textContent=`${f.nombre} · diap. ${d.n} / ${f.diaps.length}`;$("#vimg").src=d.img;$("#vimg").hidden=!d.img;$("#vtxt").innerHTML=resaltar(d.t,terminos($("#q").value));if(!$("#v").open)$("#v").showModal()}
+const mover=k=>{const[f,i]=act;ver(f,Math.min(f.diaps.length-1,Math.max(0,i+k)))};
+$("#ant").onclick=()=>mover(-1);$("#sig").onclick=()=>mover(1);$("#cerrar").onclick=()=>$("#v").close();
+document.addEventListener("click",e=>{
+ const d=e.target.closest("[data-d]"),f=e.target.closest("[data-f]");
+ if(d){const[id,i]=d.dataset.d.split(":");ver(D.fichas.find(x=>x.id===id),+i)}
+ else if(f){filtro=D.fichas.find(x=>x.id===f.dataset.f)||null;if(!f.closest("#chips"))$("#q").value="";pintar();scrollTo(0,0)}});
+const limpiar=()=>{$("#q").value="";filtro=null;pintar();$("#q").focus();scrollTo(0,0)};
+$("#limpiar").onclick=limpiar;
+let espera;$("#q").oninput=()=>{clearTimeout(espera);espera=setTimeout(()=>{pintar();scrollTo(0,0)},90)};
+document.addEventListener("keydown",e=>{
+ if($("#v").open){if(e.key==="ArrowLeft")mover(-1);if(e.key==="ArrowRight")mover(1);return}
+ if(e.key==="Escape"){e.preventDefault();limpiar()}
+ else if(document.activeElement!==$("#q")&&e.key.length===1&&e.key!==" "&&!e.ctrlKey&&!e.metaKey&&!e.altKey){$("#q").value="";$("#q").focus()}});
+pintar();
+</script>
+</body>
+</html>
